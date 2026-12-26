@@ -1,7 +1,0 @@
-\begin{tikzpicture}[x=1cm,y=1cm]
-\node[box=awRed,text width=2.3cm] (t) at (0,0) {\textbf{Complete source}\\$T^{00},T^{0i},T^{ij}$};
-\node[box=awBlue,text width=2.9cm] (h) at (4.65,0) {\textbf{Host tensor}\\$\Hh^{00}=-C$, $\Hh^{0i}=s^i$\\$\Hh^{ij}=D^{ij}$};
-\node[box=awNavy,text width=3.3cm] (g) at (9.25,0) {\textbf{Metric}\\$g_{\mu\nu}=\sqrt{-\det\Hh}\,(\Hh^{-1})_{\mu\nu}$};
-\draw[openflow] (t)--node[lab,above]{response}(h); \draw[flow=awGreen] (h)--node[lab,above]{exact}(g);
-\foreach \y/\n/\t in {1.45/k/{clocks: $\sqrt{-g_{00}}$},.48/o/{orbits: geodesics},-.48/r/{rays: null geodesics},-1.45/d/{gyroscopes: $g_{0i}$}}{\node[box=awSlate,text width=2.55cm] (\n) at (13.25,\y) {\t}; \draw[flow=awGreen] (g.east) to[out=0,in=180] (\n.west);}
-\end{tikzpicture}

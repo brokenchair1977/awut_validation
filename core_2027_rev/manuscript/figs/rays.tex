@@ -1,8 +1,0 @@
-\begin{tikzpicture}
-\begin{axis}[awfield,width=9.0cm,height=6.9cm,title={A\enspace Tensor completion (Schwarzschild)},xlabel={$x/m$},ylabel={$y/m$},xmin=-18,xmax=18,ymin=-13,ymax=13,name=a]
-\addplot[awTime,line width=.7pt] table {rays_tensor.dat}; \fill[awNavy] (axis cs:0,0) circle[radius=.5]; \draw[awRed,dashed,line width=.8pt] (axis cs:0,0) circle[radius=1.866];
-\end{axis}
-\begin{axis}[awfield,width=9.0cm,height=6.9cm,at={(a.outer north east)},anchor=outer north west,title={B\enspace Scalar completion (exponential)},xlabel={$x/m$},yticklabels={},xmin=-18,xmax=18,ymin=-13,ymax=13]
-\addplot[awTime,line width=.7pt] table {rays_scalar.dat}; \draw[awRed,dashed,line width=.8pt] (axis cs:0,0) circle[radius=2];
-\end{axis}
-\end{tikzpicture}

@@ -1,9 +1,0 @@
-\begin{tikzpicture}
-\begin{axis}[aw,height=5cm,width=.52\linewidth,title={A\enspace Rest energy is not one kind of energy},xlabel={mass number $A$},ylabel={fraction of $Mc^2$ $(10^{-3})$},xmin=0,xmax=205,ymin=0,ymax=10.8,name=a]
-\addplot[awNavy,mark=*,mark size=1.7pt,only marks] table[x=A,y=nb] {binding.dat}; \addplot[awTime,mark=square*,mark size=1.6pt,only marks] table[x=A,y=coul] {binding.dat}; \addplot[awGreen,mark=triangle*,mark size=2pt,only marks] table[x=A,y=el] {binding.dat};
-\node[lab,anchor=north] at (axis cs:125,8.5) {nuclear binding (deficit)}; \node[lab,text=awTime!80!black,anchor=north west] at (axis cs:110,3.0) {Coulomb (estimate)}; \node[lab,text=awGreen!70!black,anchor=south] at (axis cs:75,.35) {electrons};
-\end{axis}
-\begin{axis}[aw,height=5cm,width=.48\linewidth,at={(a.outer north east)},anchor=outer north west,xmode=log,title={B\enspace Permitted miscount in the source},xlabel={largest fractional error allowed, $|\epsilon_k|$},xmin=1e-12,xmax=1e-8,ymin=.4,ymax=5.6,ytick={1,...,5},yticklabels={Coulomb,nuclear binding,nucleon rest,electron rest,atomic binding},grid=none,log origin=infty]
-\addplot[xcomb,awBlue,line width=5pt] coordinates {(3.55e-12,1)(9.08e-12,2)(9.49e-12,3)(2.27e-10,4)(3.31e-9,5)};
-\end{axis}
-\end{tikzpicture}
