@@ -1,0 +1,213 @@
+\chapter{PSCE: the conservative realization branch}\label{s:psce}
+
+This chapter proves the results of \cref{ch:psce} in full. Throughout, a complete local pending/realized ledger is normalized to one, $x$ is the pending amplitude, $y$ the realized response, $R=x^{\dagger} x$, $O=y^{\dagger} y$ and $R+O=1$ by \cref{thm:norm}. Exposure is the dimensionless accumulated coupling $u=\int a\sqrt w\,dt$; a prime denotes $d/du$. No result here is a spatial trajectory or a dimensional rate.
+
+\section{Proof chain}\label{sec:p2-4-1}
+\input{carried/chain_04}
+
+\section{Exclusive participation and ring-down}\label{s:ringdown}
+\begin{restate}{thm:cauchy}[Exclusive retention]
+Let $q=f(R)\ge0$ on $[0,1]$ with $f(1)=1$ and $f(r+s)=f(r)+f(s)$ whenever $r+s\le1$. Then $f(R)=R$.
+\end{restate}
+\begin{proof}
+$f(0)=2f(0)$ gives $f(0)=0$. Induction gives $f(nr)=nf(r)$ for $nr\le1$, so $f(1/m)=1/m$ and $f(k/m)=k/m$. For $r<s$, $f(s)=f(r)+f(s-r)\ge f(r)$, so $f$ is monotone. For any $R$ and rationals $k/m\le R\le k'/m$ with $k'-k=1$, $k/m\le f(R)\le k'/m$; let $m\to\infty$.
+\end{proof}
+Equivalent subdivision is the only input: a fully available exclusive relation must count a share the same however it is subdivided. For independently partitioned shares $I_j$ this gives $q_j=I_jR_j$. The theorem does not decide which of several overlapping relations is exclusive; that is part of the interface.
+
+\begin{restate}{thm:ringdown}[Aligned ring-down]
+For a fixed coherent unit response direction, initially pure pending, the rank-one real reduction gives $x'=-xy$, $y'=x^2$, and
+\begin{equation}
+x=\sech u,\quad y=\tanh u,\qquad R=\sech^2u,\quad O=\tanh^2u .
+\end{equation}
+\end{restate}
+\begin{proof}
+With $A=a\sqrt w\,x$ acting on the scalar realized response, M2 in exposure order reads $x'=-xy$, $y'=x\cdot x$. Conservation gives $x^2=1-y^2$, so $y'=1-y^2$ with $y(0)=0$, whose solution is $\tanh u$; then $x=\sqrt{1-\tanh^2u}=\sech u$. The release check confirms both residuals vanish symbolically.
+\end{proof}
+At finite exposure the pending share is positive: it is redistributed, never lost into Nothing. On exact opposition with zero detuning and fixed memory time, $w=w_0e^{-t/\tau}$ gives total exposure $\int_0^\infty a\sqrt{w_0}e^{-t/2\tau}dt=2a\tau\sqrt{w_0}$ and retained share $\sech^2(2a\tau\sqrt{w_0})>0$. Reversible transfer can return realized participation, so accumulated positive flux is not net inventory. The traditional inverse-realization measure $C=I/O$ and retained share $R/I=1-1/C$ are fractional ledgers; equating them with an event count would need an independently established equal-energy counting representation, which is not assumed.
+
+\section{Two-sided exchange}\label{s:twosided}
+The original Ka history carries inward and outward participation together. Write the signed transfer $\mathcal J=2\operatorname{Re}(y^{\dagger} Ax)$. Then $\dot O=\mathcal J=-\dot R$ and
+\begin{equation}
+\dot{\mathcal J}=2\norm{Ax}^2-2\norm{A^{\dagger} y}^2+2\operatorname{Re}(y^{\dagger}\dot Ax),
+\end{equation}
+by differentiating and using M2; the last term is the changing-contact contribution and cannot be dropped.
+
+\begin{restate}{thm:twosided}[Two-sided invariant]
+On the exclusive fixed scalar response with both amplitudes nonzero, $x'=-\abs xy$, $y'=\abs xx$. With $v=\operatorname{Re}(x^*y)$ and $j=\operatorname{Im}(x^*y)$,
+\begin{equation}
+j'=0,\qquad v'=\sqrt R\,(2R-1),\qquad R'=-2\sqrt R\,v,\qquad v^2+j^2=R(1-R).
+\end{equation}
+On an opposing exchange ($v<0$) the pending share rises to the first accessible maximum $R_+=\tfrac12\big(1+\sqrt{1-4j^2}\big)$, where $O_{\min}=\tfrac12\big(1-\sqrt{1-4j^2}\big)$.
+\end{restate}
+\begin{proof}
+$(x^*y)'=(x')^*y+x^*y'=-\abs x\abs y^2+\abs x\abs x^2=\abs x(R-O)$, which is real; hence $j'=0$ and $v'=\sqrt R(2R-1)$. $R'=2\operatorname{Re}(x^*x')=-2\abs x\operatorname{Re}(x^*y)=-2\sqrt Rv$. $\abs{x^*y}^2=RO$ gives the last identity. So $R'^2=4R[R(1-R)-j^2]$, which vanishes first, starting from $v<0$, at the larger root of $R(1-R)=j^2$. There $v'=\sqrt{R_+}(2R_+-1)>0$, so the branch turns and returns participation to the realized side if exposure continues.
+\end{proof}
+The invariant $j$ is the quadrature of the admitted pair. It is not a new constant and not automatically the contact phase of M3.
+
+\paragraph{Energy form (\cref{cor:emin}).} For incoming routes with shares $E_1,E_2$, total $I=E_1+E_2$ and relative coherent phase $\phi$, the sum and difference projections are $E_\pm=\tfrac12(E_1+E_2\pm2\sqrt{E_1E_2}\cos\phi)$ with $E_++E_-=I$, and the ledger fixes $j=\sqrt{E_1E_2}\sin\phi/I$. Multiplying $O_{\min}$ by $I$,
+\begin{equation}
+E_{\min}=\tfrac12\Big(I-\sqrt{I^2-4E_1E_2\sin^2\phi}\Big).
+\end{equation}
+This is a dimensional energy only where the normalized ledger has a common physical energy map; otherwise it is the participation-weighted share. It does not say that total energy vanishes or that all retained participation becomes a bound survivor.
+
+\begin{restate}{cor:exposure}[Finite reachability]
+On the signed real opposed branch with $x_0>0$, $-1<y_0<0$, $x=\sech(u-u_*)$ and $y=\tanh(u-u_*)$ with $u_*=\operatorname{artanh}(-y_0)$; the first turn ($R=1$) is at $u=u_*$. With $\theta=\pi$, $\delta=0$ and constant $a,\tau$, M3 and M4 give $w=w_0e^{-t/\tau}$ and $u(t)=2a\tau\sqrt{w_0}\,(1-e^{-t/2\tau})$. A finite turning event occurs if and only if $2a\tau\sqrt{w_0}>u_*$, at
+\begin{equation}
+t_*=-2\tau\ln\!\Big(1-\frac{u_*}{2a\tau\sqrt{w_0}}\Big).
+\end{equation}
+\end{restate}
+\begin{proof}
+Substitution verifies the solution and the initial value $\tanh(-u_*)=y_0$. Integrate $du/dt=a\sqrt{w_0}e^{-t/2\tau}$; the supremum of $u$ is $2a\tau\sqrt{w_0}$, and solving $u(t_*)=u_*$ gives $t_*$. At equality the root is reached only asymptotically.
+\end{proof}
+The boundary gate separates 64 finite accessible turns from 64 insufficient-exposure controls exactly, with trajectory residual below $3\times10^{-12}$ (\cref{s:records}).
+
+\paragraph{Shell and body relative retention.} For a real rotating relation $R'=-2Rv$, two histories with equal initial retention satisfy $R_b/R_s=\exp[-2(W_b-W_s)]$ with $W_i=\int v_i\,du$; unequal initial retentions multiply by $R_b(0)/R_s(0)$. Returning response can change the sign of $W$, so exposure ordering alone does not order retention. \cref{s:certificate} gives a sufficient certificate.
+
+\section{Persistently rotating response}\label{s:rotating}
+With a changing response direction $n(u)$, $\norm n=1$, write $v=n^{\T}y$ and $b=y-vn$. The rank-one branch gives
+\begin{equation}
+x'=-xv,\qquad y'=Rn,\qquad v'=R+n'^{\T}b,\qquad R+v^2+\norm b^2=1.\label{eq:s-rot}
+\end{equation}
+In a plane, $n=(\cos\phi,\sin\phi)$, $X=\phi'$ constant, $b_s=n_{\perp}^{\T}y$ and $b_s'=-Xv$.
+
+\begin{restate}{prop:Rstar}[Rotating fixed point]
+The persistent relative equilibrium has $v=0$, $b_s=-R/X$ and the unique positive share
+\begin{equation}
+R_*=\frac{2}{1+\sqrt{1+4/X^2}},\qquad R_*+\frac{R_*^2}{X^2}=1 .
+\end{equation}
+In any finite response dimension a constant $R>0$ requires $R=-n'^{\T}b\le\norm{n'}\sqrt{1-R}$, with equality only for antiparallel transverse response and turning; the planar equilibrium is the minimum-turning case.
+\end{restate}
+\begin{proof}
+$v'=0$ with $v=0$ gives $R=-n'^{\T}b=Xb_s$ up to sign convention, so $b_s=-R/X$; the ledger gives $R+R^2/X^2=1$, a quadratic with one positive root. Cauchy--Schwarz gives the inequality.
+\end{proof}
+At the least-return reference $X_0$ below, $R_*=0.4931435602$ (record \rec{awut2027_proof_checks}).
+
+\paragraph{Bounded stability.} For constant planar $X$ put $z=-\ln x$. Then $C_0=b_s+Xz$ is invariant ($C_0'=-Xv+Xv=0$) and the ledger becomes $z'^2+e^{-2z}+(C_0-Xz)^2=1$. The potential $e^{-2z}+(C_0-Xz)^2$ is strictly convex and coercive for $X\ne0$, so every trajectory is bounded between two simple turning points. This proves bounded stability, not attraction.
+
+\begin{restate}{thm:advance}[Oriented advance]
+From pure pending ($C_0=0$) the upper turning point $Z_+$ satisfies $X^2Z_+^2=1-e^{-2Z_+}$, and the period $T_u$ obeys
+\begin{equation}
+XT_u=2\int_0^1\frac{dt}{\sqrt{W(t)-t^2}},\qquad W(t)=\frac{1-e^{-2Z_+t}}{1-e^{-2Z_+}}.\label{eq:s-advance}
+\end{equation}
+The advance rises strictly from $\pi$ to $2\pi$ as $X$ rises from $0$ to $\infty$.
+\end{restate}
+\begin{proof}
+At pure pending $x=1$, $y=0$, so $z=0$ and $z'=0$: the lower turning point is $0$. The period is $T_u=2\int_0^{Z_+}dz/\sqrt{1-e^{-2z}-X^2z^2}$. Substitute $z=Z_+t$ and factor $1-e^{-2Z_+}=X^2Z_+^2$ from the radicand:
+\[
+T_u=\frac{2Z_+}{\sqrt{1-e^{-2Z_+}}}\int_0^1\frac{dt}{\sqrt{W(t)-t^2}}=\frac2X\int_0^1\frac{dt}{\sqrt{W(t)-t^2}} .
+\]
+\emph{Monotonicity.} With $\varphi(s)=s/(e^s-1)$, strictly decreasing for $s>0$, $Z_+\partial_{Z_+}\ln W=\varphi(2Z_+t)-\varphi(2Z_+)>0$ for $0<t<1$. So $W$ increases with $Z_+$ and the integral decreases strictly. Since $X=\sqrt{1-e^{-2Z_+}}/Z_+$ decreases strictly with $Z_+$, the advance increases strictly with $X$.
+\emph{Limits.} As $Z_+\to0$ ($X\to\infty$), $W(t)\to t$ and $2\int_0^1dt/\sqrt{t-t^2}=2\pi$. As $Z_+\to\infty$ ($X\to0$), $W\to1$ on $(0,1]$ and $2\int_0^1dt/\sqrt{1-t^2}=\pi$; dominated convergence applies on both ends because the integrable endpoint singularities are uniform.
+\end{proof}
+The release check evaluates \eqref{eq:s-advance} at 60 values of $Z_+$ from $10^{-3}$ to $10^2$: $6.280046$ and $3.155456$ at the ends, strictly monotone throughout.
+
+\begin{restate}{cond:leastreturn}[Least return]
+The least positive number of full retention returns that also returns an oriented vector is three, with two orientation revolutions, $3XT_u=4\pi$. The unique solution is
+\[
+X_0=0.69267718267590,\qquad R_{\min}=0.06093181755,\qquad T_u=6.047247274 .
+\]
+\end{restate}
+\begin{proof}
+One return of an oriented vector requires an advance that is an integer multiple of $2\pi$ after an integer number $k$ of periods: $kXT_u=2\pi\ell$. Since $\pi<XT_u<2\pi$, $k=1$ and $k=2$ admit no integer $\ell$, and $k=3$ admits only $\ell=2$, $XT_u=4\pi/3$. Strict monotonicity makes the solution unique. Root-finding on \eqref{eq:s-advance} gives $X_0=0.6926771826764$ (release check, quadrature tolerance) against the canonical record $0.6926771826759$; the difference is $5\times10^{-13}$.
+\end{proof}
+The least-return condition is a declared condition, not a dynamical law. It does not imply a physical three-dimensional embedding or three simultaneous wells.
+
+\section{The first-pass certificate}\label{s:certificate}
+\begin{restate}{prop:certificate}[First-pass certificate]
+On the first positive-conversion segment of a pure-pending history with $\norm{n'}\le\kappa$, $\norm b\le\kappa z$ and $1-e^{-2z}-\kappa^2z^2\le v^2\le1-e^{-2z}$. For $\kappa>0$ let $z_*>0$ solve $\kappa^2z_*^2=1-e^{-2z_*}$. No first return occurs before $u_{\rm safe}=\operatorname{arcosh}(e^{z_*})$, and on $[0,u_{\rm safe}]$, $z_P(u)\le z(u)\le\ln\cosh u$, where $z_P''=e^{-2z_P}-\kappa^2z_P$ with $z_P(0)=z_P'(0)=0$.
+\end{restate}
+\begin{proof}
+From \eqref{eq:s-rot}, $b'=y'-v'n-vn'=Rn-(R+n'^{\T}b)n-vn'=-(n'^{\T}b)n-vn'$. The first term is orthogonal to $b$, so $\tfrac{d}{du}\tfrac12\norm b^2=-v\,n'^{\T}b\le\kappa v\norm b$ while $v\ge0$; hence $\norm b'\le\kappa z'$ and $\norm b\le\kappa z$ since $b(0)=0$. The ledger with $R=e^{-2z}$ gives $v^2=1-e^{-2z}-\norm b^2$, hence the two-sided bound. While $1-e^{-2z}-\kappa^2z^2>0$, $v>0$, so no return occurs before $z=z_*$. Write the bounds as $G(z)\le z'\le F(z)$ with $F=\sqrt{1-e^{-2z}}$ and $G=\sqrt{1-e^{-2z}-\kappa^2z^2}$. The aligned solution $z=\ln\cosh u$ solves $z'=F(z)$ ($\tanh u=\sqrt{1-\sech^2u}$), and $z_P$ solves $z_P'=G(z_P)$, which is the first integral of $z_P''=e^{-2z_P}-\kappa^2z_P$ from rest. The comparison principle for these first-order equations, all starting at $z=0$, gives $z_P\le z\le\ln\cosh u$, and $\ln\cosh u_{\rm safe}=z_*$.
+\end{proof}
+\begin{corollary*}
+If a shell history and a body history both remain in their certified windows and $z_P(u_b)>\ln\cosh u_s$, then $R_b<R_s$, since $R=e^{-2z}$ decreases in $z$.
+\end{corollary*}
+The certificate is sufficient, not necessary, and does not assert that physical Ka has the cap $\kappa$. In the canonical bounded-direction controls all 167 certified comparisons satisfied the inequality; the same recurrent trajectory beyond its first turn is the negative control.
+
+\paragraph{State-space metric.} The aligned comparison induces $d\sigma^2=\sech^2u\,du^2+\tanh^2u\,dn\cdot dn$, regular at $y=0$ in the coordinates $y=\tanh(u)n$: $d\sigma^2=dy\cdot dy+(y\cdot dy)^2/(1-\norm y^2)$. The angular degeneracy at $u=0$ is a coordinate effect, not the creation of a dimension. The overlap of two normalized histories is $p_{\rm pair}=\tfrac12[1-\sech u_i\sech u_j-\tanh u_i\tanh u_j\,(n_i\cdot n_j)]$; only actual paired native--host contacts use it as M1 opposition.
+
+\section{State-consistent recurrence and directional moments}\label{s:recurrence}
+Keep the oriented response plane with orthonormal $n,m$ and a constant orthogonal response $h$. With $b_s=m^{\T}y$, $v=n^{\T}y$, $z=-\ln x$, $C_0=b_s+Xz$ and $\Lambda_{\parallel}=1-\norm h^2$, constant $X>0$ gives
+\begin{equation}
+\begin{gathered}
+n'=Xm,\quad m'=-Xn,\quad v'=e^{-2z}+Xb_s,\quad b_s'=-Xv,\quad z'=v,\quad C_0'=0,\\
+v^2+e^{-2z}+(C_0-Xz)^2=\Lambda_{\parallel} .
+\end{gathered}
+\end{equation}
+A nondegenerate trajectory between simple turning points $z_-<z_+$ has advance
+\begin{equation}
+\mathcal F(X,C_0,\Lambda_{\parallel})=2X\int_{z_-}^{z_+}\frac{dz}{\sqrt{\Lambda_{\parallel}-e^{-2z}-(C_0-Xz)^2}} .
+\end{equation}
+
+\begin{restate}{thm:recurrence}[Recurrence branch]
+The equation $\mathcal F(X,b_{s,0}+Xz_0,\Lambda_{\parallel})=4\pi/3$ has, near the pure-pending reference, a locally unique continuous branch $X(z_0,b_{s,0},\Lambda_{\parallel})$.
+\end{restate}
+\begin{proof}
+Near the reference the turning points are simple roots of a smooth function of the parameters, so they depend smoothly on them. Substituting $z=z_-+(z_+-z_-)t$ removes the endpoint singularities into a fixed integrable weight, and the regularized integral is smooth in $(X,C_0,\Lambda_{\parallel})$. At birth ($z_0=b_{s,0}=0$, $\Lambda_{\parallel}=1$) the advance reduces to \eqref{eq:s-advance}, whose derivative in $X$ is strictly positive by \cref{thm:advance}. The implicit-function theorem gives the branch. Along a selected orbit $C_0$ and $\Lambda_{\parallel}$ are constant, so the rate need not be reset at later passes.
+\end{proof}
+This is a conditional boundary-value rule. It does not prove that free dynamics is attracted to the rule, and it assumes the inherited plane. The recurrence gate verifies the branch from 128 near-birth inherited states with maximum return residual $1.78\times10^{-10}$, ledger residual $7.00\times10^{-11}$ and invariant deviation $9.76\times10^{-11}$; fixed-rate negative controls miss the orientation return by up to $0.155$~rad (\cref{s:records}).
+
+\begin{restate}{prop:cyclic}[Cyclic projection]
+Let $J=mn^{\T}-nm^{\T}$ and $P=-J^2=nn^{\T}+mm^{\T}$, and let $n_k,m_k$ be the frames advanced by $4\pi k/3$, $k=0,1,2$. Then $\tfrac13\sum_kn_k=\tfrac13\sum_km_k=0$, $\tfrac13\sum_kn_kn_k^{\T}=\tfrac13\sum_km_km_k^{\T}=P/2$ and $\tfrac13\sum_km_kn_k^{\T}=J/2$. The mean of a harmonic of order $j$ at these phases vanishes unless $3\mid j$.
+\end{restate}
+\begin{proof}
+$\sum_{k=0}^2e^{i4\pi kj/3}=0$ unless $3\mid j$. First moments are first harmonics. Second moments are constant plus second harmonics; the constant parts are $P/2$ and, for the mixed moment, $J/2$.
+\end{proof}
+Even moments do not distinguish $J\mapsto-J$; the mixed moment does, so coherent orientation survives averaging although mean vectors vanish. With unequal exposure weights the actual weighted moments must be used: the directional gate's unequal-weight control fails the symmetric formula by $0.436$. Three sequential phases of one interface are not three simultaneous wells, and a bivector is not by definition a charge, spin or source.
+
+\section{The joint collective law}\label{s:joint}
+For disjoint fixed portions $I_j\ge0$, $\sum I_j=1$, and exposure rates $k_j=a_j\sqrt{w_j}$, let $\mathcal U=\sum_jI_j\int k_jdt$, $\langle f\rangle=\mathcal U^{-1}\sum_jI_j\int k_jf_jdt$, $D=\sum_jI_j[v_j]_{t_0}^{t_1}/\mathcal U$, $\bar R=\langle R\rangle$ and $H_X=\langle\norm{n'}^2\rangle>0$.
+
+\begin{restate}{thm:joint}[Joint law]
+\begin{equation}
+\bar R+\frac{(\bar R-D)^2}{H_X}+\mathcal V=1,\qquad \mathcal V=\langle v^2\rangle+\langle\norm{b_{\perp}}^2\rangle\ge0,\qquad \abs D\le\frac2{\mathcal U},
+\end{equation}
+where $b_{\perp}=b+\frac{\bar R-D}{H_X}n'$ satisfies $\langle n'^{\T}b_{\perp}\rangle=0$.
+\end{restate}
+\begin{proof}
+Since $du=k\,dt$, $\langle v'\rangle=\mathcal U^{-1}\sum_jI_j\int v_j'du_j=D$; averaging $v'=R+n'^{\T}b$ gives $\langle n'^{\T}b\rangle=D-\bar R$. Define $\beta=(D-\bar R)/H_X$ and $b_{\perp}=b-\beta n'$; then $\langle n'^{\T}b_{\perp}\rangle=0$ and $\langle\norm b^2\rangle=\beta^2H_X+\langle\norm{b_{\perp}}^2\rangle$. Averaging the ledger $R+v^2+\norm b^2=1$ gives the law. $\abs{v}\le1$ and $\sum I_j=1$ give the bound on $D$.
+\end{proof}
+At $H_X=0$ the undivided ledger is kept and $\bar R=D$. $\mathcal V$ records motion and correlation, not missing energy. For one planar recurrent orbit $D=0$; the reference orbit has $\bar R=0.3560108534$, $\bar O=0.6439891466$ and $\mathcal V=0.3798305717$, normalized orbit shares and not masses or cosmic fractions. For moving weights $I_j(t)$ integration by parts adds the measure-transport term,
+\begin{equation}
+D=\frac{\big[\sum_jI_jv_j\big]_{t_0}^{t_1}-\int_{t_0}^{t_1}\sum_j\dot I_jv_j\,dt}{\mathcal U},\qquad \abs D\le\frac{2+\int\sum_j\abs{\dot I_j}dt}{\mathcal U},
+\end{equation}
+which cannot be omitted: in the matched control omitting it gives error $8.58\times10^{-4}$ against a joint residual of $1.15\times10^{-11}$ (record \rec{01_upstream_verify}). Across 7{,}601 samples the exclusive budget $\mu+\sum I_j\le1$ gives $S\le0.694$ without imposing uniform phase or recurrence.
+
+\section{Turning with live phase and memory}\label{sec:p2-4-free}
+\begin{restate}{prop:freeturning}[A freely turning lock does not persist]
+Every equilibrium of \eqref{eq:freeturn} with $0<R<1$, $0<p<\tfrac13$ at fixed $K_\phi,\Delta$ is unstable for every $T>0$, with exactly two characteristic roots, a complex pair, in the right half plane. With $\Delta=\Delta(R)$ and $\beta=d\ln\Delta/d\ln R$ it is asymptotically stable if and only if \eqref{eq:betawindow} holds.
+\end{restate}
+\begin{proof}
+\emph{Equations.} On the exclusive branch $q=IR$, so $\norm A=\sqrt{qw}\,\norm B=a\sqrt{Rw}$, and in the time $at$ M2 gives $\dot y=\sqrt w\,Rn$. With $\dot n=K_\phi n_\perp$ and $\dot n_\perp=-K_\phi n$, differentiating $v=n^\T y$ and $b=n_\perp^\T y$ gives the first two equations of \eqref{eq:freeturn}; M3 and M4 give the others.
+
+\emph{Equilibria.} $\dot b=0$ gives $v=0$; $\dot v=0$ gives $K_\phi b=-\sqrt w\,R$, so $b=-\sqrt{1-R}$ for $K_\phi>0$ and $K_\phi^2(1-R)=wR^2$. M4 gives $w=1-p$, and M3 gives $\Delta=\sqrt{Rw}\,\sin\theta=2\sqrt{Rp}\,(1-p)$ with $\sin\theta=2\sqrt{p(1-p)}$.
+
+\emph{Linearization.} In the order $(v,b,\theta,w)$ the Jacobian is
+\[
+\begin{pmatrix}0&\mathsf L&0&h\\-K_\phi&0&0&0\\0&j&-f&-g\\0&0&-l&-1/T\end{pmatrix},\qquad
+\begin{aligned}
+\mathsf L&=K_\phi+2\sqrt{w(1-R)},&h&=\tfrac{R}{2\sqrt w},&j&=\tfrac{b\Delta}R,\\
+f&=\sqrt{Rw}\,(1-2p),&g&=\sqrt{Rp},&l&=\tfrac{\sqrt{pw}}T .
+\end{aligned}
+\]
+Its characteristic polynomial is $(z^2+\mathsf W)(z^2+\mathsf Az+\mathsf B)+\mathsf E$ with
+\[
+\mathsf A=f+\tfrac1T,\qquad \mathsf B=\tfrac fT-gl=\tfrac{\sqrt{Rw}(1-3p)}T,\qquad \mathsf W=K_\phi\mathsf L=\tfrac{wR(2-R)}{1-R},\qquad \mathsf E=-K_\phi hlj=\tfrac{R^{3/2}p\,w^{3/2}}T .
+\]
+All four are positive for $0<p<\tfrac13$.
+
+\emph{Instability.} The coefficients of $z^4+a_1z^3+a_2z^2+a_3z+a_4$ are $a_1=\mathsf A$, $a_2=\mathsf B+\mathsf W$, $a_3=\mathsf{AW}$ and $a_4=\mathsf{BW}+\mathsf E$. The Hurwitz determinants are $\mathsf A$, $a_1a_2-a_3=\mathsf{AB}$, $a_1a_2a_3-a_3^2-a_1^2a_4=-\mathsf A^2\mathsf E$ and $-a_4\mathsf A^2\mathsf E$. The first column of the Routh array is $1,\ \mathsf A,\ \mathsf B,\ -\mathsf{AE}/\mathsf B,\ a_4$, with two changes of sign, so exactly two roots lie in the right half plane. All coefficients are positive, so no root is real and nonnegative, and the two are a complex pair. The wake $m/I$ is driven only and adds the root $-1/T$. At $p=0$ one has $\mathsf E=0$ and the pair $z=\pm i\sqrt{\mathsf W}$ is marginal.
+
+\emph{State-dependent detuning.} At $v=0$ the share depends on the state only through $\partial R/\partial b=-2b$. The entry $j$ becomes $j(1-2\beta)$, and hence $\mathsf E$ becomes $\mathsf E(1-2\beta)$. The third Hurwitz determinant $-\mathsf A^2\mathsf E(1-2\beta)$ is positive exactly for $\beta>\tfrac12$, and $a_4=\mathsf{BW}+\mathsf E(1-2\beta)$ is positive exactly for $2\beta-1<\mathsf{BW}/\mathsf E=(1-3p)(2-R)/[p(1-R)]$. These are the necessary and sufficient conditions, \eqref{eq:betawindow}.
+
+\emph{Wake along the branch.} From $2\ln\Delta=\ln4+\ln R+\ln p+2\ln(1-p)$, $2\beta-1=\frac{1-3p}{1-p}\,\frac{d\ln p}{d\ln R}$. Since $m/I=Rp$, $d\ln(m/I)/d\ln R=1+(2\beta-1)(1-p)/(1-3p)=2[(1-p)\beta-p]/(1-3p)$. It is $1$ at $\beta=\tfrac12$ and increases with $\beta$. A negative value needs $\beta<p/(1-p)<\tfrac12$, which lies outside the stable window.
+\end{proof}
+This does not contradict \cref{prop:Rstar}. There the rate per exposure $X=K_\phi/\sqrt w$ is held fixed and the motion is bounded; here the rate in time is fixed and $w$ responds with a delay. The gate evaluates 729 states ($R$ from $0.05$ to $0.95$, $p$ from $0.001$ to $0.333$, $T$ from $0.01$ to $100$). All have exactly two unstable roots, with growth rates from $1.1\times10^{-8}$ to $3.2\times10^{-2}$, and the polynomial above agrees with the matrix to $5.3\times10^{-14}$. Seven nonlinear trajectories were integrated in the rotating and in the laboratory frame; the two agree to $6.8\times10^{-11}$. For the window, 1{,}350 cases are classified correctly: 450 are stable, 475 have a falling wake, and no case has both.
+
+\begin{restate}{prop:conebound}[Directed drive exhausts the pending share]
+If $y'=Rn$ and $e\cdot n\ge\eta>0$ over an exposure $U$, then $\int_0^UR\,du\le(1-e\cdot y(0))/\eta$.
+\end{restate}
+The proof is given with the proposition. In 21 conical histories ($n$ rotating about $e$ with $e\cdot n=\eta$ from $0$ to $1$, at three turning rates, with live phase and memory) the identity $e\cdot y(U)=\eta\int R\,du$ holds to $7.7\times10^{-15}$. The cases $\eta=0$, where the directions cancel, carry no such bound (record \rec{sgh_update}).
+
+\section{Executable evidence}\label{sec:p2-4-8}
+\rec{awut2027_proof_checks.py} (ring-down, turning root, advance limits and monotonicity, $X_0$, $R_*$, cyclic moments); \rec{boundary_history_gate.py} (two-sided histories, reachability); \rec{recurrence_gate.py} (state-consistent branch and fixed-rate controls); \rec{directional_gate.py} (moments, unequal-weight and dilation controls); \rec{01_upstream_verify.py} (joint law, measure transport, admissible partitions); \rec{verification/sgh_update/native_turning} (turning with live phase and memory, stability window, directed drive). Records in \cref{s:records}.

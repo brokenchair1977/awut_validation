@@ -1,0 +1,112 @@
+\section{Gravity}\label{sec:gravity}
+
+\subsection{The chain}
+A gravitational prediction needs four steps, each explicit in \cref{fig:chain}: the complete stress-energy of the sources; the response of the host tensor; the exact map to a metric; and geodesics of that metric for clocks, bodies and light. Only the second step contains new physical assumptions.
+\begin{figure}[!tb]\centering\input{figs/chain}
+\caption{\figstatus{logical structure}Question: where can the gravitational calculation be wrong? The dashed arrow is the response law, assumed in \cref{sec:response,sec:closures}. The solid arrows are \cref{thm:metric} and the geometry of \cref{hyp:onemetric}. One metric gives all four observables, so agreement in one constrains the others.}\label{fig:chain}\end{figure}
+
+\subsection{Linear response}\label{sec:response}
+\begin{hypothesis}[Moment by moment response]\label{hyp:response}
+Weak disturbances of the host respond to the matching moments of the total stress-energy: capacity to energy density, shift to momentum density, stiffness to momentum flux. In a static state
+\begin{equation}
+\nabla^2u=-\kappa_0T^{00},\qquad \nabla^2s^i=-\kappa_1T^{0i},\qquad \nabla^2B^{ij}=-\kappa_sT^{ij}. \label{eq:response}
+\end{equation}
+\end{hypothesis}
+The pairing is suggested by \eqref{eq:moments}: count, first moment and second moment of contact are matched with density, flux and stress. It is an assumption. In particular, a stiffness that responded directly to energy density, $B^{ij}\propto\delta^{ij}u$, would be an isotropic law with a different answer, and observation excludes it below.
+
+\begin{theorem}[Equal potentials for isolated static bodies]\label{thm:laue}
+Let a static body of finite extent satisfy $\partial_iT^{ij}=0$, and let \cref{hyp:response} hold with $\Hh$ undisturbed far away. Outside the body the monopole and dipole parts of $B^{ij}$ vanish. Then $\Phi=\Psi$ up to terms falling at least as $1/r^3$, for every value of $\kappa_s$, and
+\begin{equation}
+\Phi=-\frac{GM}r,\qquad Mc^2=\int T^{00}\dd V,\qquad \kappa_0=\frac{16\pi G}{c^4}. \label{eq:newton}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $\partial_k(x^iT^{kj})=T^{ij}$, the integral of $T^{ij}$ over a finite body vanishes \cite{laue1911}. Since $\partial_l(x^ix^kT^{lj})=x^kT^{ij}+x^iT^{kj}$, the moment $\int x^kT^{ij}\dd V$ is antisymmetric in $(i,k)$ and symmetric in $(i,j)$, hence zero. The multipole expansion of $B^{ij}$ therefore starts at the quadrupole. With $B=0$, \eqref{eq:weak} gives $\Phi=\Psi=-c^2u/4$, and \eqref{eq:response} becomes Poisson's equation.
+\end{proof}
+In the parametrized post-Newtonian (PPN) language $\gamma=1$. Cassini found $\gamma-1=(2.1\pm2.3)\times10^{-5}$ \cite{bertotti2003}. The earlier edition left this ratio free and quoted light bending as $2(1+k_s)GM/c^2b$; stress conservation now fixes $k_s=1$ and the bending at $4GM/c^2b$, $1.751''$ at the solar limb. An added isotropic response $B^{ij}=\lambda u\,\delta^{ij}$ would give $\gamma=(1+\lambda)/(1-3\lambda)$, so Cassini requires $\abs\lambda\lesssim10^{-5}$. The constant $G$ is calibrated. Computing it would need the absolute host stiffness and the energy map; the solver raises an error if asked for it.
+
+\subsection{Second order: the host must gravitate}\label{sec:beta}
+Equation \eqref{eq:response} is linear: fields of two bodies add. Let $x=GM/rc^2$ and, in isotropic coordinates with $D^{ij}=\delta^{ij}$, let $C=1+4x+c_2x^2+\dots$. Then \eqref{eq:metric} gives $-g_{00}=1-2x+2\beta x^2$ with
+\begin{equation}
+\beta=3-\frac{c_2}4 . \label{eq:beta}
+\end{equation}
+\begin{nogo}[Linear superposition of host capacity]\label{nogo:linear}
+If the capacity disturbances of sources simply add and the stiffness is undisturbed, then $c_2=0$, $\beta=3$, and Mercury's relativistic perihelion advance is $\frac13(2+2\gamma-\beta)\times42.98''=14.3''$ per century.
+\end{nogo}
+\begin{figure}[!tb]\centering\input{figs/beta}
+\caption{\figstatus{calculated; one observed value marked}Question: does the host respond to its own energy? (A) Mercury's advance as a function of the second-order coefficient. Linear superposition fails by a factor of three. Agreement needs $c_2=8$. (B) Capacity (fourth root) and stiffness in the two completions of \cref{sec:closures}. They agree far from the body and separate near it. The figure excludes one law; it does not single out the right one.}\label{fig:beta}\end{figure}
+The observed value is $\beta-1=(-2.7\pm3.9)\times10^{-5}$ \cite{park2017}. The simplest continuation of the earlier host law is therefore excluded by planetary astronomy, and no choice of $G$ repairs it. The value $c_2=8$ means that the host energy stored in a gravitational field must itself act as a source. Two ways of arranging this are known.
+
+\subsection{Two completions}\label{sec:closures}
+\begin{conditional}[Scalar completion]\label{cond:scalar}
+Suppose (a) an isolated static body leaves the host stiffness isotropic at its undisturbed value, $D^{ij}=\delta^{ij}$ exactly; (b) the static law is unchanged when all clocks are rescaled by a common factor; and (c) the corresponding additive potential is harmonic outside the body. Then
+\begin{equation}
+\dd s^2=-\ee^{-2m/r}c^2\dd t^2+\ee^{2m/r}\,\dd\symbf x^2,\qquad C=\ee^{4m/r},\qquad m=\frac{GM}{c^2}. \label{eq:exp}
+\end{equation}
+\end{conditional}
+\begin{proof}
+For $\dd s^2=-A\,c^2\dd t^2+B\,\dd\symbf x^2$, $D=\sqrt{AB}$ and $C=\sqrt{B^3/A}$. (a) gives $AB=1$. (b) makes $U=\frac12\ln A$ the additive potential, and (c) gives $U=-m/r$.
+\end{proof}
+This is the exponential metric of Papapetrou and Yilmaz \cite{papapetrou1954,yilmaz1958}. It has $\gamma=\beta=1$ and no horizon.
+
+\begin{conditional}[Tensor completion]\label{cond:tensor}
+Suppose the disturbance $\Hh^{\mu\nu}-\eta^{\mu\nu}$ responds to the \emph{total} conserved stress-energy, including its own, through a wave operator in a chart where $\partial_\mu\Hh^{\mu\nu}=0$. Then the field equations are Einstein's equations in Landau--Lifshitz form, and the static exterior is the Schwarzschild solution \cite{deser1970,will2014}.
+\end{conditional}
+This completion \emph{is} general relativity. AWUT adds an interpretation: in harmonic charts the condition $\partial_\mu\Hh^{\mu\nu}=0$ reads as continuity of host contact. It adds no derivation. That the network couples to its total stress-energy, and with the required nonlinear form, is assumed.
+
+\subsubsection{A caution about normalization} In harmonic coordinates the Schwarzschild host has $C=(1+x)^3/(1-x)$ and $D^{ij}=\delta^{ij}-x^2n^in^j$, so $\Tr D=3-x^2$. The earlier rule $\Tr D=3$ thus conflicts with the harmonic chart at second order. Taken alone the rule is a choice of radial coordinate, and we verified through fourth order that Schwarzschild admits it. Combined with isotropy it has physical content: it is assumption (a) above, whereas Schwarzschild in isotropic coordinates has $D=1-x^2/4$.
+
+\begin{table}[!tb]\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}L{4.9cm}L{3.1cm}L{3.1cm}L{3.8cm}@{}}\toprule
+Test & Tensor (GR) & Scalar & Observation\\\midrule
+Mercury, relativistic part ($''$/century) & 42.98 & 42.98 & consistent \cite{park2017}\\
+$\gamma-1$, $\beta-1$ & 0, 0 & 0, 0 & $(2.1\pm2.3)$, $(-2.7\pm3.9)\times10^{-5}$ \cite{bertotti2003,park2017}\\
+Second-order bending, $\times m^2/b^2$ & $15\pi/4$ & $4\pi$ & not yet separated\\
+Critical impact parameter, $/m$ & $3\sqrt3=5.196$ & $2\ee=5.437$ & ratio $1+\delta$ below\\
+Shadow deviation $\delta$, Sgr A* & 0 & $+0.046$ & $-0.08\pm0.09$ (VLTI), $-0.04^{+0.09}_{-0.10}$ (Keck) \cite{eht2022vi}\\
+Innermost stable orbit, $\Omega m/c$ & 0.0680 & 0.0633 & model dependent\\
+Gyroscope frame dragging (mas/yr) & $-39.2$ & shift law not fixed & $-37.2\pm7.2$ \cite{everitt2011}\\
+Binary pulsar decay, observed/predicted & 1 & none defined & $0.9983\pm0.0016$, $0.999963(63)$ \cite{weisberg2016,kramer2021}\\
+Wave polarization & two tensor modes & no tensor modes & tensor over scalar, $\log_{10}$ Bayes factor $23.1$ \cite{abbott2019pol}\\\bottomrule
+\end{tabular}
+\caption{The two completions against established tests. Tensor entries are those of general relativity.}\label{tab:closures}\end{table}
+\begin{figure}[!tb]\centering\input{figs/rays}
+\caption{\figstatus{calculated null geodesics}Question: do the two completions bend light alike? Rays arrive from the left; coordinates are isotropic, in units of $m$. The dashed circle is the unstable photon orbit. At large impact parameter the two are indistinguishable. In A the filled disk is the horizon; B has none, and rays may pass close to the centre.}\label{fig:rays}\end{figure}
+\begin{figure}[!tb]\centering\input{figs/strong}
+\caption{\figstatus{calculated; two published intervals in D}Question: can present images tell the completions apart? (A, B) A thin disk of circular orbits, from the innermost stable orbit to $17m$, viewed $12^\circ$ from its plane, with identical colour scale and emissivity law (areal radius to the power $-2.2$); no plasma physics is included. (C) Bending normalized to its first-order value: solid tensor, dashed scalar. (D) Predicted shadow size against the published Sagittarius A* deviations. The scalar completion lies $1.4\sigma$ and $1.0\sigma$ away. Shadow size alone does not exclude it.}\label{fig:strong}\end{figure}
+
+\subsubsection{Verdict} The scalar completion passes every static test in \cref{tab:closures}, and it fails as a complete theory: it has no transverse-traceless waves, while the waves of GW170817 are tensor-polarized and, with binary pulsars, carry energy at the rate of general relativity. The speed of those waves equals that of light within about $10^{-15}$ \cite{abbott2017grb}, which also supports \cref{hyp:onemetric}. The tensor completion is adopted. AWUT's gravity, as it stands, is general relativity with a proposed microscopic reading of $\sqrt{-g}g^{\mu\nu}$. A distinctive prediction can come only from the substrate itself: from \cref{prop:rail}, from the second component of \cref{sec:cross}, or from a derived response law that departs from \cref{cond:tensor}.
+
+\subsection{Equivalence: what the source must count}\label{sec:equivalence}
+In \cref{thm:laue} the active mass is the total energy. By \cref{prop:inertia} so is the inertia of a complete body, and by \cref{hyp:onemetric} free fall does not depend on composition. This is a requirement on the microscopic law, and nuclei show how severe it is.
+\begin{table}[!tb]\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Atom & $Mc^2$ (MeV) & Nuclear binding & Coulomb (est.) & Electron rest\\
+ & & \multicolumn{3}{c}{fraction of $Mc^2$, $\times10^{-3}$}\\\midrule
+$^1$H & 938.783 & 0 & 0 & 0.544\\
+$^2$H & 1876.124 & $-1.186$ & 0 & 0.272\\
+$^4$He & 3728.401 & $-7.589$ & 0.240 & 0.274\\
+$^{12}$C & 11\,177.929 & $-8.245$ & 0.833 & 0.274\\
+$^{16}$O & 14\,899.169 & $-8.565$ & 1.061 & 0.274\\
+$^{56}$Fe & 52\,103.063 & $-9.447$ & 2.318 & 0.255\\
+$^{138}$Ba & 128\,457.925 & $-9.015$ & 3.299 & 0.223\\\bottomrule
+\end{tabular}
+\caption{Contents of atomic rest energy from the AME2020 evaluation \cite{wang2021ame}. The Coulomb column uses $0.711\,Z(Z-1)A^{-1/3}$ MeV and is an estimate; it is part of, not additional to, the net binding.}\label{tab:nuclei}\end{table}
+\begin{figure}[!tb]\centering\input{figs/equiv}
+\caption{\figstatus{measured masses; bound derived from MICROSCOPE}Question: may the host ignore some kind of energy? (A) The composition of rest energy varies between elements at the level of $10^{-3}$ to $10^{-2}$. (B) The largest fractional error that the source law may make in counting each kind of energy, if it errs in that kind alone. The bounds are of order $10^{-11}$ for nuclear energies.}\label{fig:equiv}\end{figure}
+If the source counted energy of kind $k$ with a factor $1+\epsilon_k$, two test masses would fall differently by $\epsilon_k\Delta f_k$, where $\Delta f_k$ is the difference of fractions in \cref{tab:nuclei}. MICROSCOPE compared titanium and platinum alloys and found $\eta=(-1.5\pm2.3\pm1.5)\times10^{-15}$ \cite{microscope2022}. With the alloy compositions this gives, at two standard deviations, $\abs{\epsilon}<9\times10^{-12}$ for nuclear binding, $4\times10^{-12}$ for the Coulomb estimate, $2\times10^{-10}$ for electron rest energy and $3\times10^{-9}$ for atomic binding (\cref{fig:equiv}). A host that responded to the number of centres, to shell area or to any quantity other than total energy would violate these bounds by many orders of magnitude. The composition model represents each element by one isotope, so the figures are good to a factor of order one.
+
+\subsection{The solver}\label{sec:solver}
+The program \rec{code/awut/gravity.py} implements the chain of \cref{fig:chain}. Its inputs are a complete energy density, optionally momentum and stress densities, a stated completion and calibrated $G$. It contains no rotation speed, lens datum or fitted parameter. It provides:
+\begin{itemize}
+\item weak fields of arbitrary three-dimensional densities with open boundaries, their accelerations and shift;
+\item thin disks by a Hankel transform; projected convergence, shear and deflection maps;
+\item exact static exteriors in both completions: orbits, precession, bending, photon and innermost stable orbits;
+\item quadrupole radiation for the tensor completion only.
+\end{itemize}
+It refuses negative densities, potentials deeper than $10^{-3}c^2$ in the weak routine, and signatures that are not Lorentzian. It raises \rec{MissingPhysics} when asked for something AWUT has not supplied: the second component's distribution, the value of $G$, or waves in the scalar completion. A result of that kind must enter as an input under its own name.
+\begin{figure}[!tb]\centering\input{figs/conv}
+\caption{\figstatus{calculated; analytic references}Question: does the solver solve its equations? (A) Largest error over a Gaussian ball in a cubic grid of $n^3$ points: observed order $1.94$. (B) Rotation curve of one declared source, an ordinary thickened disk and a cool halo. The three-dimensional solution agrees with the analytic speed to $2.2\%$ at $n=128$ and $6.2\%$ at $n=64$; the limit is the vertical resolution of the disk. The halo is an input. The figure demonstrates the calculation and is not a model of any galaxy.}\label{fig:conv}\end{figure}
+\begin{figure}[!tb]\centering\input{figs/lens}
+\caption{\figstatus{calculated from declared inputs}Question: does one source give dynamics and lensing together? The density of \cref{fig:conv}B, projected and converted to lensing quantities with the same metric. The deflection of the halo alone matches its analytic value to $7\times10^{-4}$. Comparison of such a pair with data for one real system would test \cref{thm:laue} on galactic scales; this figure contains no data.}\label{fig:lens}\end{figure}
+The far field of a rotating ball reproduces the Lense--Thirring shift to $10^{-7}$, thin exponential disks agree with Freeman's formula to $1.3\times10^{-3}$, and strong-field landmarks agree with their closed forms to the digits printed in \cref{tab:closures}. For PSR~B1913+16 with standard component masses the tensor completion gives $\dot P=-2.402\times10^{-12}$, the known value of general relativity.

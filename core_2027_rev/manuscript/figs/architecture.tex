@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\w{2.95cm}
+\node[box=awTime,text width=\w] (m6) at (0,0) {\textbf{Initial data (M6)}\\shares, amplitudes,\\phases, directions};
+\node[box=awGreen,text width=\w] (eng) at (4.25,0) {\textbf{Closed contact (M1--M4)}\\ledger, phase, memory,\\energy, heat};
+\node[box=awGreen,text width=\w] (agg) at (8.5,0) {\textbf{Aggregation (SGH)}\\coherent and\\unnormalized moments};
+\node[box=awBlue,text width=\w] (host) at (12.75,0) {\textbf{Host tensor} $\Hh^{\mu\nu}$\\capacity, shift,\\stiffness};
+\node[box=awRed,text width=\w] (body) at (4.25,-3) {\textbf{Bodies}\\complete rest energy\\equals inertia};
+\node[box=awRed,text width=\w] (src) at (8.5,-3) {\textbf{Source}\\total $T^{\mu\nu}$, stress\\included};
+\node[box=awBlue,text width=\w] (met) at (12.75,-3) {\textbf{Metric}\\clocks, orbits,\\rays, lenses};
+\node[box=awSlate,text width=\w] (obs) at (12.75,-5.6) {\textbf{Observation}\\never fed back\\as an input};
+\draw[flow=awTime] (m6)--(eng); \draw[flow=awGreen] (eng)--(agg);
+\draw[flow=awGreen] (agg)--node[lab,above]{exact}(host);
+\draw[openflow] (eng)--node[lab,right,align=left]{M5: energy map\\and binding}(body);
+\draw[flow=awGreen] (body)--node[lab,above]{exact}(src);
+\draw[openflow] (src)--node[lab,above left=-3pt and 1pt,align=right]{host\\response}(host);
+\draw[flow=awGreen] (host)--node[lab,right]{exact}(met);
+\draw[flow=awSlate] (met)--(obs);
+\begin{scope}[shift={(-1.4,-4.75)}]
+\draw[flow=awGreen] (0,0)--(.9,0); \node[lab,anchor=west] at (1,0) {theorem or identity};
+\draw[flow=awTime] (0,-.45)--(.9,-.45); \node[lab,anchor=west] at (1,-.45) {supplied data};
+\draw[openflow] (0,-.9)--(.9,-.9); \node[lab,anchor=west] at (1,-.9) {declared law, not yet derived};
+\end{scope}
+\end{tikzpicture}

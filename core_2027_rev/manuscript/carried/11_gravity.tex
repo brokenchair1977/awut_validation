@@ -1,0 +1,196 @@
+\chapter{Gravity and relativity}\label{ch:gravity}
+\carriednote{Superseded in three points: the metric map now includes shift; the ratio $k_s$ equals one for isolated static bodies; and linear superposition of the host capacity is excluded at second order (Core, Section~\ref{C:sec:gravity}).}
+
+\begin{chapterguide}
+\guideitem{Motivation}{Gravitation is the most universal interaction and the most precisely tested in the weak field. In AWUT it must come from the same realization process as matter: mass-bearing native organization, its boundary history and its influence on the routes available to Blue. The task is to separate the parts of Newtonian and relativistic gravity that are potential theory on the host from those that require the physical clock-and-path calibration of the fifth named dependency.}
+\guideitem{Results}{A material wake inventory with a finite-history bound; the discriminator showing that retained participation does not fix the exterior source; the settled harmonic exterior, its Green solution and the inverse-square far field; an exact multipole accuracy bound for coarse-graining; exact local energy and momentum balances with source and geometry work; the weak metric comparator, its exact inverse and the first-order potentials; the clock factor and the light path as two readings of one optical tensor, with the exact way they change with resolution; the optical index and the deflection $\alpha_\gamma=2(1+k_s)GM/(c^2b)$; and the precision tests every AWUT gravitational law must meet.}
+\guideitem{Dependencies}{Uses M4 (\cref{thm:m4kernel}), PSCE (\cref{prop:Rstar,thm:joint}), SGH (\cref{ch:sgh}), the host wave (\cref{eq:continuum}) and the Lorentz comparison (\cref{corr:lorentz}). Supplies the source law for stars, galaxies and cosmology (\cref{ch:cosmo}).}
+\end{chapterguide}
+
+\section{One realized history from wells to galaxies}\label{sec:gravity-1}
+
+A bounded native is a history sustained within the finite realized universe. Its surroundings are not an independent substance: the continuous Blue host is the history of realization around its moving interface. Red inherits the original Ka shell and Purple the differentially stretched Ka body; both modify the routes available to Blue, while Purple does not form the persistent locked structures of Red.
+
+\begin{hypothesis}[Gravitation is realized routing]\label{hyp:gravity}
+Mass-bearing native organization, its boundary response and its influence on routes are generated jointly by one realization process. The same law, evaluated at a well, a star or a collective Purple aggregate with the appropriate boundary conditions, produces gravitational attraction, the clock and path response of matter and radiation, and the propagation of gravitational disturbances.
+\end{hypothesis}
+
+M6 supplies initial realization and inherited histories; M5 supplies continuing admission, geometry and reciprocal work; M1 bounds opposed participation, M2 conserves transfer, M3 coordinates phase and M4 carries history. SGH coarse-graining can suppress irrelevant fluctuations, but correlations, directional stress and coherent structures remain physical data. Gross rebound flux is not a gravitational energy source, and a scalar retained fraction does not itself define mass, stress, volume or curvature.
+
+\section{The material wake}\label{sec:gravity-2}
+
+On a fully available exclusive relation let $I_e$ be its finite allocation, $R_e$ its retained share and $q_e=I_eR_e$. The material opposed-participation history obeys the same M4 kernel as compatibility:
+\begin{equation}
+\tau_e\dot m_e=q_ep_e-m_e,\qquad \tau_e\dot w_e=1-p_e-w_e .\label{eq:wake}
+\end{equation}
+For $\tau_e>0$, $m_e$ is a positive weighted history of $q_ep_e$, and $0\le m_e(t_0)\le I_e$ with fixed $I_e$ implies $0\le m_e(t)\le I_e$. A settled contact has $m_e=q_ep_e=q_e(1-w_e)$, but this is not a history law: $\tfrac d{dt}\{m_e-q_e(1-w_e)\}=-\{m_e-q_e(1-w_e)\}/\tau_e-\dot q_e(1-w_e)$.
+
+\begin{definition}[Wake inventory]\label{def:wake}
+The inventory of external boundary history is formed on the material interfaces $\Sigma(t)$ of an object, not left at former spatial locations: $Q_{\rm wake}(t)=\sum_{e\in\Sigma(t)}m_e(t)$.
+\end{definition}
+
+\begin{proposition}[Finite-history bound]\label{prop:wakebound}\status{exact identity}
+For a fixed roster over $[t_0,t_1]$, $T=t_1-t_0$,
+\begin{equation}
+\int_{t_0}^{t_1}m_e\,dt=\int_{t_0}^{t_1}q_ep_e\,dt-\bigl[\tau_em_e\bigr]_{t_0}^{t_1}+\int_{t_0}^{t_1}\dot\tau_em_e\,dt,
+\end{equation}
+and at constant $\tau_e$, $0\le\overline{m_e}^{\,t}\le I_e\overline{R_e}^{\,t}+\tau_eI_e/T$.
+\end{proposition}
+
+The bound is a finite-history constraint, not a mass law. Contact birth or removal is treated piecewise with the endpoint transfers booked. The realized-time average differs from the exposure average by the rate--retention covariance (\cref{prop:expcov}).
+
+\begin{proposition}[Retention does not fix the source]\label{prop:discriminator}\status{exact identity}
+For a constant exposure rotation $X\ne0$ set $R_*=2/(1+\sqrt{1+4/X^2})$, $v=0$, $b=-R_*/X$. For each $0\le p<1$ take $w=1-p$, $\theta=2\arcsin\sqrt p$ and $\delta=a\sqrt{R_*w}\sin\theta$. Each such state satisfies M1--M4 and the collective identity on one exclusive relation, with identical $R_*$, $X$ and $\mathcal V=0$, but with settled opposed inventory $m=R_*p$.
+\end{proposition}
+
+These are distinct interface histories of one universe. Their existence shows that collective retained participation alone does not determine the exterior source; the correlation between retention, wake and recipient response belongs to the interface state. In 48 variable-history integrations the wake-integral identity holds to $1.5\times10^{-11}$ with no bound violations.
+
+\section{The settled exterior and the inverse-square law}\label{sec:gravity-3}
+
+On realized Blue the scalar continuum update with canonical phase $\chi$ and pending phase $\pi_\chi$ is
+\begin{equation}
+\dot\pi_\chi=\sigma'\nabla^2\chi+S_{\partial V},\qquad \dot\chi=\rho'\pi_\chi,\qquad \ddot\chi-c_{\rm rail}^2\nabla^2\chi=\rho'S_{\partial V},\quad c_{\rm rail}^2=\sigma'\rho' ,
+\end{equation}
+where $S_{\partial V}$ is an admitted boundary source in the pending column. Material history supplies candidate provenance for the source; its signed density, interface measure and dimensional normalization come from M5, and $Q_{\rm wake}$ is not in units of mass.
+
+\begin{proposition}[Settled exterior]\label{prop:settled}\status{exact identity}
+A settled sourceless exterior with fixed asymptotic data has $\dot\chi=0$, $\pi_\chi=0$ and $\nabla^2\chi=0$. A nonconstant static pending profile is not settled: it writes a changing $\chi$ and its gradient energy grows.
+\end{proposition}
+
+\begin{theorem}[Green exterior]\label{thm:green}\status{exact identity}
+For an isolated compact time-independent source in an unbounded three-dimensional exterior with $\chi\to\chi_\infty$,
+\begin{equation}
+\chi(\mathbf x)-\chi_\infty=\frac1{4\pi\sigma'}\int\frac{S_{\partial V}(\mathbf x')}{\abs{\mathbf x-\mathbf x'}}\,d^3x',\qquad \chi=\chi_\infty+\frac{Q_s}{4\pi\sigma'r}+O(r^{-2}),\qquad \nabla\chi=-\frac{Q_s}{4\pi\sigma'r^2}\hat{\mathbf r}+O(r^{-3}),\label{eq:green}
+\end{equation}
+with $Q_s=\int S_{\partial V}d^3x'$.
+\end{theorem}
+\begin{proof}
+$\nabla^2(1/r)=-4\pi\delta^{(3)}$; expand $1/\abs{\mathbf x-\mathbf x'}$ for $\abs{\mathbf x}\gg\abs{\mathbf x'}$.
+\end{proof}
+
+The exponents do not depend on a particle radius or a halo shape; they come from the three-dimensional harmonic exterior. A nonzero source monopole is essential: an obstruction-only Neumann configuration need not have one (\cref{fig:wakegravity}).
+
+\begin{proposition}[Coarse-graining accuracy]\label{prop:multipole}\status{exact identity}
+For positive sources $s_i$ in a cell with $Q=\sum s_i$, centroid $\mathbf c$ and radius $h=\max_i\abs{\mathbf x_i-\mathbf c}$, at $\abs{\mathbf x-\mathbf c}>h$,
+\begin{equation}
+\Bigl|\sum_i\frac{s_i}{\abs{\mathbf x-\mathbf x_i}}-\frac Q{\abs{\mathbf x-\mathbf c}}\Bigr|\le\frac{Qh^2}{(\abs{\mathbf x-\mathbf c}-h)^3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The linear Taylor term cancels at the centroid; the Hessian norm of $1/r$ is $2/r^3$, and the factor $\tfrac12$ in the remainder cancels the $2$.
+\end{proof}
+
+Monopole and first moment are preserved exactly; signed sources keep their signed monopole and dipole with remainders bounded by absolute weights. In 256 regroupings the largest error-to-bound ratio is $0.12$, with monopole and first-moment errors of order $10^{-14}$.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{23_wake_gravity.pdf}
+\caption{\FScalc Wake and exterior. (A) For the constant-exposure family of \cref{prop:discriminator} at turning rate $X=1$: the retained share $R_*$ and the settled opposed inventory $m=R_*p$, which enters the wake inventory of \cref{def:wake}, against the settled opposition $p$. Every member has the same $R_*$ and a different wake, so retention alone does not fix the source. (B) Settled harmonic exterior of a source of radius $a$: the scalar response, proportional to $1/r$, and its gradient magnitude, proportional to $1/r^2$ (\cref{prop:settled,thm:green}). The scalar response alone does not fix the physical clock and path coupling.}\label{fig:wakegravity}
+\end{figure}
+
+\section{Source and geometry work}\label{sec:gravity-4}
+
+The exterior is one part of the object--host system. With positive symmetric propagation coefficients $C>0$ and $D$, and $\pi_\chi=C\dot\chi$,
+\begin{equation}
+\mathcal L=\tfrac12C\dot\chi^2-\tfrac12\nabla\chi^\T D\nabla\chi,\qquad \partial_t(C\dot\chi)-\nabla\cdot(D\nabla\chi)=S_{\partial V},
+\end{equation}
+with $C=1/\rho'$, $D=\sigma'\mathbb 1$ in the isotropic limit. Define $u_\chi=\pi_\chi^2/(2C)+\tfrac12\nabla\chi^\T D\nabla\chi$, $\mathbf F_\chi=-\dot\chi D\nabla\chi$, $g_i=-\pi_\chi\partial_i\chi$ and $T_{ij}=\partial_i\chi(D\nabla\chi)_j+\delta_{ij}\mathcal L$.
+
+\begin{proposition}[Local balances]\label{prop:balances}\status{exact identity}
+\begin{align}
+\partial_tu_\chi+\nabla\cdot\mathbf F_\chi&=S_{\partial V}\dot\chi-\tfrac12\dot C\dot\chi^2+\tfrac12\nabla\chi^\T\dot D\nabla\chi,\\
+\partial_tg_i+\partial_jT_{ij}&=-S_{\partial V}\partial_i\chi+\tfrac12(\partial_iC)\dot\chi^2-\tfrac12\nabla\chi^\T(\partial_iD)\nabla\chi .
+\end{align}
+The field-induced generalized force on a geometric coordinate $s$ is $F_s=\int\bigl[\pi_\chi^2\partial_sC/(2C^2)-\tfrac12\nabla\chi^\T(\partial_sD)\nabla\chi\bigr]dV$.
+\end{proposition}
+
+If the field receives the work on the right, the source and geometry ledger records its opposite. A moving boundary with velocity $\mathbf V_b$ carries the relative flux $(\mathbf F_\chi-u_\chi\mathbf V_b)\cdot\hat{\mathbf n}$; surface-source work is counted once, either as the distributional term or as a boundary transfer. These balances (verified symbolically with zero residual) specify how a moving body, aperture or aggregate exchanges work with Blue, with no separate gravitational damping. They do not select a metric or an energy scale.
+
+\section{The weak relativistic correspondence}\label{sec:gravity-5}
+
+The harmonic exterior supplies the radial law but not the coupling to matter clocks and rods. Consider the comparator, in normalized units with no shift,
+\begin{equation}
+ds^2=-N^2dt^2+g_{ij}dx^idx^j,\qquad C=A_0\frac{\sqrt{\det g}}N,\qquad D=A_0N\sqrt{\det g}\,g^{-1},
+\end{equation}
+which are the coefficients of a minimally coupled scalar action.
+
+\begin{proposition}[Exact inverse and its ambiguity]\label{prop:metricinverse}\status{exact identity}
+In three spatial dimensions $N^4=\det D/(A_0^2C)$ and $g^{-1}=D/(N^2C)$. For an unfixed normalization, $g\mapsto\lambda^2g$, $N\mapsto\lambda N$, $A_0\mapsto A_0/\lambda^2$ leaves $C$ and $D$ unchanged.
+\end{proposition}
+
+The wave action therefore cannot fix the absolute metric scale without the action normalization.
+
+\begin{proposition}[Weak potentials]\label{prop:weak}\status{exact identity to first order}
+With $N=1+\Phi/c^2$, $g_{ij}=(1-2\Psi/c^2)\delta_{ij}$, $\epsilon_C=C/A_0-1$ and $D/A_0=(1+\epsilon_D)\mathbb 1$,
+\begin{equation}
+\epsilon_C=-\frac{\Phi+3\Psi}{c^2},\quad \epsilon_D=\frac{\Phi-\Psi}{c^2},\qquad \frac\Phi{c^2}=\frac{3\epsilon_D-\epsilon_C}4,\quad \frac\Psi{c^2}=-\frac{\epsilon_C+\epsilon_D}4 .
+\end{equation}
+\end{proposition}
+
+The propagation speed fixes the sum of the weak potentials to this order but not their split. The matter-clock calibration and the conjugate spatial response are two aspects of one geometry law, and an inverse-square scalar gradient is not by itself general relativity.
+
+\subsection{Clock and light path at one resolution}\label{sec:sghmetric}
+
+In the comparator of \cref{prop:metricinverse} the clock factor and the light path come from the same two coefficients, the spatial tensor $D$ and the temporal coefficient $C$. The transported SGH law fixes how they change together with resolution. Let $D_s$ (positive definite) and $C_s>0$ be the normalized Gaussian averages of these coefficients with one positive weight $W_s$, and write
+\begin{equation}
+\mathscr D_s=\partial_s-\tfrac12\nabla^2-\nabla\ln W_s\cdot\nabla,\qquad \mathscr D_sD_s=0,\quad\mathscr D_sC_s=0 .
+\end{equation}
+
+\begin{proposition}[One clock and one light path]\label{prop:sghclock}\status{exact identity in the scalar-action comparator}
+Let $N_s^4=\det D_s/(A_0^2C_s)$ and $O_s=C_sD_s^{-1}$, the optical tensor $g_s/N_s^2$.
+\begin{enumerate}[label=(\alph*)]
+\item The clock factor changes with resolution as
+\begin{equation}
+\boxed{\mathscr D_s\ln N_s=\tfrac18\Bigl[\sum_{a=1}^3\Tr\bigl((D_s^{-1}\partial_aD_s)^2\bigr)-\abs{\nabla\ln C_s}^2\Bigr].}\label{eq:sghclockscale}
+\end{equation}
+Each trace is nonnegative, so spatial gradients raise $\ln N_s$ and gradients of $C_s$ lower it.
+\item If $\Tr D_s=3D_0$, the optical tensor alone fixes the clock:
+\begin{equation}
+\boxed{N_s^2=\frac{3D_0}{A_0\,\Tr(O_s^{-1})\sqrt{\det O_s}},\qquad C_s=\frac{3D_0}{\Tr O_s^{-1}} .}\label{eq:opticalclock}
+\end{equation}
+\item For $D_s=D_0(\mathbb 1+H)$ with $\Tr H=0$ and units $D_0=A_0=1$, $\ln N_s+\tfrac14\ln C_s=-\tfrac18\Tr H^2+O(\norm H^3)$, while the optical factor $n(k)=(k^\T O_sk)^{1/2}$ has directional variance $C_s\Tr H^2/30+O(\norm H^3)$.
+\end{enumerate}
+\end{proposition}
+The proof is in \cref{sec:p2-10-metric}. Part (b) leaves no room for a second halo or a separate lensing normalization: where the comparator applies, the tensor that bends light determines the clock that sets orbits. Part (c) orders the effects. Direction-dependent routing changes light paths at first order and clocks only at second order.
+
+The identity is a statement about coefficients at a resolution, not an evolution in time. Both signs of \eqref{eq:sghclockscale} can occur in one field: $D=\diag(1+0.2\cos x,1-0.2\cos x,1)$ and $C=1+0.2\sin x$ give a positive value at $x=\pi/2$ and a negative one at $x=0$. In 108 cases built on the live histories of \cref{sec:sghtransport}, with declared temporal fields, the identity holds to $2.0\times10^{-8}$; none of those fields showed both signs. The reconstruction \eqref{eq:opticalclock} holds to $2.2\times10^{-16}$ in 160 cases.
+
+Three conditions limit its use. $D_s$ must have full rank, which three coplanar contacts alone do not give (\cref{prop:sghthroatresolution}). The coefficients must be the effective ones of the propagating field, which an average need not be (\cref{prop:sgheffective}). And a lens measures integrals along paths, not the tensor at a point.
+
+\paragraph{The source.} Anisotropy alone makes no monopole. A static finite-energy solution of $\nabla\cdot(D\nabla\chi)=0$ with uniformly positive $D$, no inner flux and a constant far value is constant: multiply by $\chi-\chi_\infty$ and integrate by parts. An exterior needs the signed source or boundary flux of \cref{thm:green}. For a compact body with linear source action $s_i\chi(X_i)$ the reciprocal force is $s_i\nabla\chi(X_i)$, and universal free fall requires one ratio $s_i/M_i=\kappa$ for all compositions. With that ratio in source and response, the isotropic exterior of \cref{thm:green} gives
+\begin{equation}
+G=\frac{\kappa^2}{4\pi\sigma'},\qquad \Phi=-\kappa(\chi-\chi_\infty),\qquad \ln\frac C{A_0}=\ln\det\frac D{A_0}+\frac{4\kappa(\chi-\chi_\infty)}{c^2}+O(\Phi^2/c^4).\label{eq:sourcecal}
+\end{equation}
+These are conditions that the generated source, inertia and clock must meet together; they do not supply the values. They already exclude one simple choice. If the wake alone were the charge and the fixed allocation the inertia, contacts with different histories would fall differently: over 60 snapshots of the live histories the ratio differs between two contacts by $18\%$ in the median, while measured free fall is independent of composition to about $10^{-15}$ \cite{microscope2022}.
+
+\subsection{Light deflection}\label{sec:deflection}
+
+\begin{conditional}[Light deflection]\label{cond:deflection}
+If the joint state supplies $\Phi=-GM/r$ for localized mass and $\Psi=k_s\Phi$ in the weak vacuum exterior, the optical routing index is $n_\gamma=1-(\Phi+\Psi)/c^2+O(\Phi^2/c^4)$, and the first-order ray integral at impact parameter $b$ gives
+\begin{equation}
+\alpha_\gamma=\frac{2(1+k_s)GM}{c^2b}.\label{eq:deflection}
+\end{equation}
+\end{conditional}
+
+General relativity's weak static vacuum limit has $\Psi=\Phi$ and gives $4GM/(c^2b)$ \cite{einstein1916}; at the solar limb this is $1.7512''$ with the nominal solar values \cite{prsa2016}, so this conditional form gives $(1+k_s)/2\times1.7512''$; the Core fixes $k_s=1$ for isolated static bodies. The symbol $k_s$ diagnoses the spatial-to-temporal ratio produced by the physical action; it is not a force coefficient and is not fitted. The vacuum test uses the native and Blue response alone, with no inserted Purple correction. The photon bends because its time-rail loop propagates through the realized routing geometry (\cref{fig:metric}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{25_metric.pdf}
+\caption{\FScalc Weak-field comparison. (A) The temporal potential $\Phi$ (clock response) and the spatial potential $\Psi$ (geometric response) both enter the optical path, $n_\gamma-1=-(\Phi+\Psi)/c^2$ (\cref{prop:weak,cond:deflection}). (B) Light bending at impact parameter $b$, in units of $GM/(c^2b)$, against the metric split $k_s=\Psi/\Phi$: the bending is $2(1+k_s)$, that is $4$ for general relativity's weak vacuum value $k_s=1$ and $2$ for the temporal response alone. Circular speed probes $\Phi$ alone.}\label{fig:metric}
+\end{figure}
+
+\section{Precision tests}\label{sec:gravtests}
+
+The same action that supplies matter motion must yield universality of free fall, the metric split, and the coupling and polarization of propagating modes. A scalar causal cone is necessary but not sufficient for a covariant tensor theory, its gravitational-wave polarizations or its strong-field equations. The established tests are constraints on the generated law, not data from which to choose it:
+\begin{enumerate}
+\item \emph{Universality of free fall.} MICROSCOPE finds no composition dependence at the $10^{-15}$ level \cite{microscope2022}. A universal mass--wake source must meet this without composition tuning: rest energy (\cref{hyp:restmass}) and gravitational source must be one quantity.
+\item \emph{Spatial curvature.} The Cassini radio-link measurement gives $\gamma=1+(2.1\pm2.3)\times10^{-5}$ \cite{bertotti2003}; the historic eclipse deflection \cite{dyson1920} was the first test. If $k_s$ corresponds to the post-Newtonian $\gamma$, the generated action must give $k_s$ within this range; the measurement cannot be used to choose $k_s$.
+\item \emph{Clock response.} The gravitational redshift was measured in the laboratory by \citet{pound1960}; it probes $\Phi$ alone and must follow from the same matter-clock calibration.
+\item \emph{Propagation and radiation.} GW170817 and its gamma-ray counterpart bound the fractional speed difference between gravitational and electromagnetic waves to about $10^{-15}$ \cite{abbott2017grb}; gravitational waves have been observed directly \cite{abbott2016}, and the orbital decay of the binary pulsar discovered by \citet{hulse1975} agrees with quadrupole radiation \cite{will2014}. The host wave supplies one finite propagation speed; the tensor polarizations and the radiation reaction must follow from the same action; they belong to the fifth named dependency (\cref{sec:bridges}).
+\item \emph{The whole weak-field parameter set}, summarized in \citet{will2014}, must follow from one action.
+\end{enumerate}
+
+\section{Validation, units and observables}\label{sec:gravity-7}
+
+The executable record verifies the wake identities, the symbolic local balances, the multipole regroupings, the metric inverse and the first-order potentials (\cref{s:gravity,s:records}). The ray integral and projected-mass identity of \cref{ch:cosmo} hold to $3.3\times10^{-15}$. Units enter through the source normalization $G$, the action $A_0$ and the clock calibration, all of which must be generated once. The observables are the Newtonian acceleration, the perihelion advance, deflection, Shapiro delay, redshift, frame dragging, free-fall universality, gravitational-wave speed and polarization, and binary inspiral.
+
+\paragraph{Dependency links.} \Cref{thm:green} rests on \cref{prop:settled} and the host wave. \Cref{prop:sghclock} rests on \cref{prop:metricinverse,thm:sghtransport}. \Cref{cond:deflection} depends on \cref{prop:weak} and on the clock-and-path calibration, the fifth named dependency, so its status is conditional. The tests of \cref{sec:gravtests} are collected in \cref{ch:tests}.

@@ -1,0 +1,12 @@
+200 frames across five response dimensions
+Max first moment, second moment, spectator/cross moment, harmonic, cond
+  itional 3D Hessian errors: 5.851389114294502e-16 8.230600235371547e-1
+  6 5.071699445624595e-16 1.1453068470775915e-14 6.439293542825908e-15
+Max oriented 2-form and quadratic channel projection errors: 1.18801077
+  92000779e-15 3.885780586188048e-16
+Unequal weight vector residual: 0.4358898943540672
+62 declared length-dilation controls, max recurrence residual: 9.442058
+  527248549e-10
+PASS: exact phase projection and conditional Hessian, with negative wei
+  ght control and formal similarity; no physical source topology or abs
+  olute scale inferred.

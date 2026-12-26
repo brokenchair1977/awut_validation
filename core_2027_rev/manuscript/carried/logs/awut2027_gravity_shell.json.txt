@@ -1,0 +1,11 @@
+{
+ "epsilon_C": "(-Phi - 3*Psi)/c**2",
+ "epsilon_D": "(Phi - Psi)/c**2",
+ "metric inverse": "exact",
+ "g_dyn/g_dagger small x": "x**3/12 + x**2/2 + x",
+ "g_dagger = c H0/(2e) (m s^-2), H0=67.4": "1.2044966e-10",
+ "solar-limb deflection 4GM/(c^2 R) arcsec": "1.7511903",
+ "solar-limb deflection, general k_s": "(1+k_s)/2 x 1.75119",
+ "Cassini mapping": "k_s = gamma would require k_s - 1 = (2.1 +/- 2.3)e
+  -5"
+}

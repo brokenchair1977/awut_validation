@@ -1,0 +1,41 @@
+\chapter{Gravity: proofs and solver validation}\label{s:gravityrev}
+\section{Integrated stress}
+With $\partial_kT^{kj}=0$ and compact support, $\int T^{ij}\dd V=\int\partial_k(x^iT^{kj})\dd V=0$. For the first moment let $M^{k,ij}=\int x^kT^{ij}\dd V$. Then $0=\int\partial_l(x^ix^kT^{lj})\dd V=M^{k,ij}+M^{i,kj}$. $M$ is thus antisymmetric under exchange of its first index with either of the last two and symmetric in the last two. Alternating the two operations three times returns $M=-M$, so $M=0$. The exterior field of $B^{ij}$ begins at order $1/r^3$. For the test, a stress field $T^{ij}=\partial_i\partial_jf-\delta_{ij}\nabla^2f$ was discretized: its divergence is below $10^{-10}$ and all volume integrals are below $10^{-9}$.
+
+\emph{Domain.} The theorem needs an isolated, stationary and non-gravitationally supported source: in a self-gravitating star the matter stress alone is not divergence-free, and the missing part, of relative order $GM/Rc^2$, belongs to the second order treated below.
+
+\section{Normalization}
+$\nabla^2\Phi=-\frac{c^2}4\nabla^2u=\frac{c^2}4\kappa_0T^{00}$, and Newton's law requires $4\pi G\,T^{00}/c^2$; so $\kappa_0=16\pi G/c^4$. This is where the measured $G$ enters.
+
+\section{Second-order coefficient}
+In isotropic coordinates $A=(D^3/C)^{1/2}$ and $B=(CD)^{1/2}$, where $\dd s^2=-A\,c^2\dd t^2+B\,\dd\symbf x^2$. For $D=1$ and $C=1+4x+c_2x^2$, $A=C^{-1/2}=1-2x+(6-\frac{c_2}2)x^2+O(x^3)$. The post-Newtonian form is $A=1-2x+2\beta x^2$, so $\beta=3-c_2/4$, and $B=1+2x+\dots$ gives $\gamma=1$. The advance per orbit is $\frac{2+2\gamma-\beta}3\cdot\frac{6\pi GM}{a(1-e^2)c^2}$. The solver integrates the orbit equation without expansion:
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & tensor, exact & scalar, exact & first order & $c_2=0$ & $c_2=4$\\\midrule
+Mercury ($''$ per century) & 42.98072 & 42.98072 & 42.98071 & 14.3269 & 28.6538\\\bottomrule\end{tabular}\end{center}
+
+\section{The trace condition}
+In the harmonic chart, with $x=GM/r_{\rm h}c^2$, $-g_{00}=(1-x)/(1+x)$, $g_{rr}=(1+x)/(1-x)$ and $g_\perp=(1+x)^2$; hence $C=(1+x)^3/(1-x)$, $D_r=1-x^2$, $D_\perp=1$. A general radial chart $R=r f(x)$ of the Schwarzschild exterior gives
+\[ \Tr D=\frac{A f^2}{\dd R/\dd r}+2\,\frac{\dd R}{\dd r},\qquad A=1-\frac{2x}f,\qquad f=1+a_1x+a_2x^2+a_3x^3+a_4x^4+\dots, \]
+and $\Tr D=3+O(x^5)$ for $a_1=1$, $a_2=1$, $a_4=3$ and any $a_3$. So the trace rule alone is a choice of chart, to this order. By itself it does not contradict general relativity. The rule has content together with isotropy or with the harmonic condition.
+
+\section{Strong field}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}L{5.1cm}rrrr@{}}\toprule
+ & tensor & closed form & scalar & closed form\\\midrule
+critical impact parameter$/m$ & 5.196152 & $3\sqrt3$ & 5.436564 & $2\ee$\\
+photon orbit, isotropic radius$/m$ & 1.866025 & $1+\frac{\sqrt3}2$ & 2.000000 & 2\\
+innermost stable orbit, isotropic radius$/m$ & 4.949490 & $\frac{5+2\sqrt6}2$ & 5.236068 & $3+\sqrt5$\\
+\quad areal radius$/m$ & 6.000000 & 6 & 6.337940 & \\
+\quad binding efficiency & 0.057191 & $1-\sqrt{8/9}$ & 0.054787 & \\
+second-order bending, smallest $m/b$ & 11.790 & 11.781 & 12.582 & 12.566\\
+solar limb ($''$) & 1.751189 & & 1.751195 & \\\bottomrule\end{tabular}\end{center}
+The bending coefficient was fitted at three decreasing values of $m/b$ and approaches the closed form: 11.924, 11.823, 11.790 (tensor) and 12.728, 12.614, 12.582 (scalar). For the scalar metric a null ray obeys $b(r)=r\,\ee^{2m/r}$, whose minimum is at $r=2m$. The bending integral uses composite Gauss--Legendre quadrature after removal of the square-root singularity, and the routine raises an error for $b$ inside the critical value. The images have $760\times380$ pixels and show a thin opaque disk with the redshift of circular orbits.
+
+\section{Weak-field solver}
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Gaussian ball, points per side & 16 & 32 & 64 & 96 & 128\\\midrule
+largest potential error & $1.8\times10^{-2}$ & $5.8\times10^{-3}$ & $1.5\times10^{-3}$ & $6.9\times10^{-4}$ & $3.9\times10^{-4}$\\
+largest acceleration error & $1.5\times10^{-1}$ & $4.6\times10^{-2}$ & $1.2\times10^{-2}$ & $5.5\times10^{-3}$ & $3.1\times10^{-3}$\\\bottomrule\end{tabular}\end{center}
+The open boundary is exact: the convolution is done on a doubled grid. Thin exponential disk against Freeman's formula: $1.2\times10^{-3}$. Shift of a rotating ball against the Lense--Thirring far field: $7.7\times10^{-8}$. Plummer deflection: $6.7\times10^{-4}$. Declared galaxy, rotation speed: $6.2\%$ at $n=64$ and $2.2\%$ at $n=128$. Convergence $\kappa$ recomputed from the divergence of the deflection: root-mean-square difference $6.7\%$ of its own standard deviation, dominated by the thin disk plane, which the lens grid does not resolve.
+
+\section{Waves}
+Quadrupole emission is implemented for the tensor completion only \cite{peters1964}. For PSR~B1913+16 with masses $1.438$ and $1.390\,M_\odot$, eccentricity $0.6171$ and period $27\,906.98$ s it gives $\dot P=-2.4020\times10^{-12}$. A request for waves in the scalar completion raises \rec{MissingPhysics}: a single potential could radiate only scalar modes, and their coupling is not specified.

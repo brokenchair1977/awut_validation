@@ -1,0 +1,177 @@
+{
+ "source_files": [
+  {
+   "file": "manuscript/chapters/02_foundations.tex",
+   "sha256": "f9fea097a62fdd1a7e2d120d6061aca4366923d71bb6a45094c9924dbb409d0f"
+  },
+  {
+   "file": "manuscript/chapters/03_engine.tex",
+   "sha256": "161ce1b4ed84d33a1b07fbc9d9f322345ee8958f0ae2a395e925890551129a23"
+  },
+  {
+   "file": "manuscript/chapters/04_psce.tex",
+   "sha256": "583a4819e9b718e64c7186c13828aba192d61324748da894fc3e7631be32686a"
+  },
+  {
+   "file": "manuscript/chapters/05_sgh_m5.tex",
+   "sha256": "96cce8a635b69ee7282a007c3ee5c5fdc568226a8fe0306b2397868e8e1f1392"
+  },
+  {
+   "file": "manuscript/chapters/06_matter.tex",
+   "sha256": "d732960fd5cdfd1b36980b372d9a7e2653f3798a87800937379dc426102f3d3e"
+  },
+  {
+   "file": "manuscript/chapters/07_leptons.tex",
+   "sha256": "312b96dfc531fe0623e7c80d5bca0d273f1ca6d634ed6b6a2f52768164d57ff4"
+  },
+  {
+   "file": "manuscript/chapters/08_em.tex",
+   "sha256": "c3dd889706f0302a5452f164be7e91bfa3c468446f0c007477a412e85e2d0523"
+  },
+  {
+   "file": "manuscript/chapters/09_atomic_qed.tex",
+   "sha256": "4d983464e373fb346ed9785bccbb21de43b4892f916d20bb5e9d5f5ca3eb0822"
+  },
+  {
+   "file": "manuscript/chapters/10_nuclear_chemistry.tex",
+   "sha256": "626d0ccd06befbae62dc9566902460537f946cd55bdc3d229463b4d2fd4c1eda"
+  },
+  {
+   "file": "manuscript/chapters/11_gravity.tex",
+   "sha256": "c0945d62a2e7beabde1480dcaf4ef175865d826d601dd5a1fdb238951abd335a"
+  },
+  {
+   "file": "manuscript/chapters/12_cosmology.tex",
+   "sha256": "b2c82a02d212ea02fc396545cbff3992b22be7b7e87fcfbff14cd5fd7c29147f"
+  },
+  {
+   "file": "manuscript/part2/P02_foundations.tex",
+   "sha256": "412b3c17045904570b75756eca2b202ee89d067a08013fad2d7aec50e20344ec"
+  },
+  {
+   "file": "manuscript/part2/P03_engine.tex",
+   "sha256": "6d77b73fadfc70cbb4b27109c27c655d791cb4764c115c93b5faba892f0aeeb1"
+  },
+  {
+   "file": "manuscript/part2/P04_psce.tex",
+   "sha256": "91b75b9ee39a32c221e51f34ceefc21ad8ab9b955da35ca7ae2f007ebd9a5201"
+  },
+  {
+   "file": "manuscript/part2/P05_sgh_m5.tex",
+   "sha256": "a0caaec0c95ca35428a328fced4dd6375cdd998eeb7f83bf1ec6461325d9a504"
+  },
+  {
+   "file": "manuscript/part2/P06_matter.tex",
+   "sha256": "c052ecf96867d5bbe18fd69b1b1b61d0265deba2e27a62119f1c90df1d554f8a"
+  },
+  {
+   "file": "manuscript/part2/P07_leptons_atomic.tex",
+   "sha256": "ee3d23f18f9171caca6244b0cce1109b10f1280698aa0674b0e313635a65c34b"
+  },
+  {
+   "file": "manuscript/part2/P08_em.tex",
+   "sha256": "51ed37d889eda4542a12c1772c0700b95ccc219b0f25c4b925308edaaa9298b5"
+  },
+  {
+   "file": "manuscript/part2/P09_nuclear.tex",
+   "sha256": "52cb1d842d2ca07465f67d4f6d338c106479011f2956e91777549047e77ce3db"
+  },
+  {
+   "file": "manuscript/part2/P10_gravity_cosmology.tex",
+   "sha256": "a9c4ef00116df02f45e6be89c6bd63525f4186b35d4e008cc10185a94e72587b"
+  },
+  {
+   "file": "manuscript/part2/P11_effective_shell.tex",
+   "sha256": "d9ab58aba58205d4b714128fc0fb42ad978d534a3057d50662d77ce1626d9932"
+  },
+  {
+   "file": "manuscript/part2/P13_historical.tex",
+   "sha256": "1c547d63398f457a75117ac5ce129f02e0e83c2b772791c1d118bc2d6ed49925"
+  },
+  {
+   "file": "manuscript/part2/P14_records.tex",
+   "sha256": "2b1cbe736c04757800f7abbe5316bc1ea74f238f6705601043269833b8b6cf11"
+  },
+  {
+   "file": "manuscript/chapters/A_notation.tex",
+   "sha256": "022f5e408c9a06db85da03c764370988b8d42f8f114f4ee44da1b66b3e17e2fc"
+  }
+ ],
+ "text_changes": [
+  {
+   "file": "08_em",
+   "old": "The task is to show that oriented realized contacts carry exactly the structure of Maxwell's equations and to identify",
+   "new": "The task is to show that oriented realized contacts with a quadratic energy carry the lattice form of Maxwell's equations, and to identify",
+   "reason": "two of the four equations need the assumed energy"
+  },
+  {
+   "file": "08_em",
+   "old": "\\begin{proposition}[Maxwell form]\\label{prop:maxwell}\\status{exact identity on the scaffold}",
+   "new": "\\begin{proposition}[Maxwell form]\\label{prop:maxwell}\\status{exact for the declared quadratic energy}",
+   "reason": "status qualified"
+  },
+  {
+   "file": "05_sgh_m5",
+   "old": "\\begin{theorem}[Isotropic Blue is unique]\\label{thm:isotropic}\\status{exact identity}",
+   "new": "\\begin{theorem}[Isotropic Blue is unique within the finite-shift class]\\label{thm:isotropic}\\status{exact identity within the stated class}",
+   "reason": "uniqueness holds for one displacement length and an even positive measure"
+  },
+  {
+   "file": "02_foundations",
+   "old": "The physical content of the reversal is therefore not a bounce off a barrier but a change of branch forced by finite admissibility and conservation together.",
+   "new": "Under the two-sided transfer law the terminal state is a turning point. That the ledger reaches it is a founding premise; finite admissibility and conservation permit it and do not force it.",
+   "reason": "reaching O_in = 0 depends on initial sign and phase"
+  },
+  {
+   "file": "11_gravity",
+   "old": "The task is to show which parts of Newtonian and relativistic gravity follow exactly from the host realization and the finite ledger, and which require",
+   "new": "The task is to separate the parts of Newtonian and relativistic gravity that are potential theory on the host from those that require",
+   "reason": "the source law is assumed, so nothing follows from the ledger alone"
+  },
+  {
+   "file": "11_gravity",
+   "old": "so AWUT predicts $(1+k_s)/2\\times1.7512''$.",
+   "new": "so this conditional form gives $(1+k_s)/2\\times1.7512''$; the Core fixes $k_s=1$ for isolated static bodies.",
+   "reason": "not a prediction while k_s is free"
+  },
+  {
+   "file": "02_foundations",
+   "old": "The author's original drawings of these relations are reproduced in \\cref{fig:sketches}. Panel A shows the Blue/Red interface tied by time; panel B shows bounded regions carrying their own internal weave within the host; panel C shows the three-well proposal of \\cref{ch:matter} in top and side views with routing through the shared axial region; panel D shows the crossing pattern from which the term tartan is taken. The calculated figures in later chapters are redrawn from these originals without changing their meaning.",
+   "new": "",
+   "reason": "refers to an omitted figure"
+  },
+  {
+   "file": "06_matter",
+   "old": "Compare the author's drawing, \\cref{fig:sketches}C.}\\label{fig:protonmulti}",
+   "new": "}\\label{fig:protonmulti}",
+   "reason": "refers to an omitted figure"
+  }
+ ],
+ "chapter_notes": {
+  "02_foundations": "The quarter-cycle postulate is now a property of transfer at fixed participation. With the transfer law the terminal condition is a turning point; reaching it depends on the sign and phase of the incoming amplitudes, which are initial data (Core, Corollary~\\ref{C:cor:turn}). ``SPACE as restoring relationship'' is an interpretation; no result depends on it.",
+  "03_engine": "M1 is now a theorem for disjoint budgets, and M3 and M4 are one gradient flow (Core, Theorems~\\ref{C:thm:capacity} and~\\ref{C:thm:lock}). The compliance scale and the triad ratio $4/3$ are not used in the Core.",
+  "04_psce": "The two-sided data are now expressed by one invariant, the circulation (Core, Theorem~\\ref{C:thm:closed}). Selection by least return is not derived and is not used in the Core.",
+  "05_sgh_m5": "The normalized stiffness is replaced by unnormalized moments (Core, Equation~\\ref{C:eq:moments}). The isotropic limit is unique only within the stated class of symbols.",
+  "06_matter": "The saddle results are geometric. They do not establish a stable triad, a proton or quarks (Core, Exclusion~\\ref{C:nogo:earnshaw}).",
+  "07_leptons": "The lepton state, its retained depth and the family assignment are hypotheses. No mass is calculated, and the empirical mass relation is not used in the Core.",
+  "08_em": "The Maxwell form combines incidence identities with an assumed quadratic energy; its coupling is free (Core, Proposition~\\ref{C:prop:em}).",
+  "09_atomic_qed": "The atomic results are standard theory with measured inputs. Their agreement with experiment is not evidence for AWUT (Core, Section~\\ref{C:sec:atoms}).",
+  "10_nuclear_chemistry": "The symmetry results hold in any theory with the same symmetry. No binding energy follows.",
+  "11_gravity": "Superseded in three points: the metric map now includes shift; the ratio $k_s$ equals one for isolated static bodies; and linear superposition of the host capacity is excluded at second order (Core, Section~\\ref{C:sec:gravity}).",
+  "12_cosmology": "The pressure-balance law is an empirical correspondence that performs like simple MOND. The projected deflections are model values and not lens data (Core, Section~\\ref{C:sec:cross})."
+ },
+ "omitted_figures": {
+  "34_author_sketches": "photographs of notebook pages; kept in the archive of the earlier edition"
+ },
+ "omitted_chapters": [
+  "00_abstract",
+  "01_introduction",
+  "13_tests",
+  "14_conclusion",
+  "P00_reading",
+  "P01_reproducibility",
+  "P12_matrix",
+  "P15_data",
+  "B_register"
+ ]
+}

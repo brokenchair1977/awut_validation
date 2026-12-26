@@ -1,0 +1,182 @@
+Transported SGH: verification set
+frozen radial table input_points.csv, SHA-256
+  0667a9a352901b11ae9fbed31f9fca0fcf3250510f00eedc9486e448eabfb845
+
+ 1. check_identities.py  exit 0
+    symbolic check of every new identity
+    identities verified 20, failed 0
+
+ 2. native_turning/derive_test.py  exit 0
+    turning with live phase and memory; cone bound
+    grid_cases = 729
+    unstable = 729
+    exactly_two_unstable = 729
+    growth_min = 1.09139e-08
+    growth_max = 0.0318749
+    poly_max_relative_error = 5.30687e-14
+    gain_max_error = 9.2674e-06
+    lab_frame_max_error = 6.80675e-11
+    lab_ledger_max_error = 6.79323e-12
+    cone_cases = 21
+    cone_max_error = 7.66054e-15
+    cone_max_ledger_error = 6.92816e-09
+    frozen record: reproduced
+
+ 3. native_turning/feedback.py  exit 0
+    stability window of a state-dependent detuning
+    cases = 1350
+    matches = 1350
+    negative_wake_gain = 475
+    stable_negative_wake_gain = 0
+    stable_cases = 450
+    frozen record: reproduced
+
+ 4. paddle_transport/paddle.py  exit 0
+    reciprocal wave--geometry exchange, fixed contacts
+    max_force_fd_error = 4.31125e-11
+    torque_fd_error = 2.72489e-11
+    max_field_fd_error = 1.10521e-10
+    min_stiffness_eigenvalue = 0.981484
+    analytic_D_eigenvalue_bound = 0.43
+    frozen record: reproduced
+
+ 5. paddle_transport/aggregate.py  exit 0
+    moving/off pairs of that exchange
+    paired_runs = 6
+    moving_overlap_increases = 3
+    moving_overlap_decreases = 3
+    mean_overlap_delta = -0.0142957
+    mean_absolute_overlap_delta = 0.0511426
+    mean_wrapped_position_difference = 0.618194
+    mean_wrapped_z_difference = 0.368395
+    min_rotor_speed_change = -0.260595
+    max_rotor_speed_change = 0.128628
+    frozen record: reproduced
+
+ 6. paddle_transport/trapping.py  exit 0
+    annular trapping by reciprocal work
+    cases = 336
+    matches = 336
+    trapped = 132
+    circulating = 204
+    max_energy_error_over_barrier = 0.000182049
+    max_angular_momentum_error = 6.10623e-14
+    max_uniform_roster_fraction_error = 7.41374e-06
+    frozen record: reproduced
+
+ 7. sgh_unified/live.py  exit 0
+    live histories: share, phase, memory, wake, orientation
+
+ 8. sgh_unified/extended.py  exit 0
+    twelve moving/off pairs of live histories
+    pairs = 12
+    positive_overlap = 5
+    negative_overlap = 7
+    mean_overlap_delta = 0.00834366
+    median_overlap_delta = -0.0123669
+    positive_wake = 5
+    negative_wake = 7
+    mean_trajectory_rms = 0.446485
+    max_relative_booked_energy_error = 2.28996e-09
+    frozen record: reproduced
+
+ 9. sgh_unified/scale.py  exit 0
+    resolution flow of moments, covariance, coherent rate
+    scale_cases = 60
+    coherent_cases = 15
+    max_scale_moment_error = 0.000125306
+    max_weighted_scale_moment_error = 2.57601e-07
+    max_resolved_scale_moment_error = 9.60149e-07
+    max_dissipation_error = 1.50613e-05
+    max_semigroup_error = 1.33227e-15
+    max_covariance_error = 1.97649e-07
+    all_anisotropy_dissipation_negative = True
+    max_coherent_rate_error = 9.2939e-09
+    max_generator_correlation_rms = 0.00553149
+    max_transport_correlation_rms = 0.0266976
+    frozen record: reproduced
+
+10. sgh_unified/renorm.py  exit 0
+    integrated covariance generation
+    cases = 9
+    max_integral_error = 1.18672e-07
+    max_generated_covariance_rms = 0.00773444
+    frozen record: reproduced
+
+11. sgh_unified/history.py  exit 0
+    material transport of compliance and wake
+    cases = 12
+    max_compliance_kernel_error = 7.65767e-06
+    max_wake_kernel_error = 2.72773e-08
+    max_transported_wake_error = 1.59209e-07
+    max_past_location_shortcut_error = 0.0137457
+    max_rate_lag_covariance = 0.00192643
+    frozen record: reproduced
+
+12. sgh_unified/clock_gate.py  exit 0
+    time-unit invariance and memory exponent
+    clock_max_state_difference = 1.49616e-10
+    exponent_max_wake_difference = 0.00659471
+    max_norm_error = 1.21298e-10
+    frozen record: reproduced
+
+13. sgh_metric_gate/metric.py  exit 0
+    scale identity of the clock factor
+    cases = 108
+    max_identity_error = 2.00563e-08
+    max_inverse_error = 1.33227e-15
+    max_trace_error = 4.20244e-08
+    min_eigenvalue = 0.164155
+    max_lapse_ceiling_excess = 2.22045e-16
+    fixed_clock_negative_cases = 0
+    temporal_only_positive_cases = 0
+    mixed_sign_cases = 0
+    frozen record: reproduced
+
+14. sgh_metric_gate/observable.py  exit 0
+    clock from the optical tensor; source control
+    sign_witness_cases = 5
+    all_sign_witness_mixed = True
+    optical_cases = 160
+    max_clock_reconstruction_error = 2.22045e-16
+    small_anisotropy_max_var_relative_error = 0.00136371
+    small_anisotropy_max_clock_variance_relative_error = 0.00083318
+    charge_snapshots = 60
+    max_differential = 1.52231
+    median_of_snapshot_median_differential = 0.179956
+    frozen record: reproduced
+
+15. sgh_metric_gate/replay_pressure.py  exit 0
+    averaging of the pressure-balance law
+    a0 = 3716.69
+    xstar = 2.57568
+    b_inflection_over_a0 = 6.63412
+    b_inflection_si = 7.99078e-10
+    groups = 6212
+    below = 5900
+    above = 210
+    cross = 102
+    sign_fails = 0
+    bound_fails = 0
+    data_points = 3523
+    original_max_speed_difference = 4.45969e-05
+    frozen record: reproduced
+
+16. microscopic_sgh_gate.py  exit 0
+    common frames, retarded kernel, throat, layers
+    common_frame_cases = 128
+    max_common_frame_error = 1.19186e-15
+    max_coherent_rate_error = 1.26644e-16
+    max_naive_basis_change = 0.265175
+    retarded_kernel_cases = 128
+    max_kernel_covariance_error = 2.41619e-16
+    min_factorization_error = 0.197676
+    max_factorization_error = 0.617644
+    max_contact_free_shell_average_error = 2.16271e-12
+    triad_directional_rank = 2
+    gaussian_throat_sign_change_L_over_a = 0.467905
+    max_gaussian_trace_error = 6.66134e-16
+    frozen record: reproduced
+
+recorded values compared with the frozen set: 204; different: 0
+PASS: transported-SGH verification set.

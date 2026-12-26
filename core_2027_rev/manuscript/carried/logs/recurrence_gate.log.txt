@@ -1,0 +1,25 @@
+REFERENCE: {"X": 0.6926771826759729, "C": 0.0, "L": 1.0, "F": 4.1887902
+  04786415, "T": 6.0472472741258, "R_min": 0.06093181754787245, "return
+  _error": 6.641550991266972e-11, "ledger_error": 5.7025717481451466e-1
+  1, "invariant_error": 5.866906960250162e-11, "physical_return_error":
+   9.067122622339386e-11, "physical_ledger_error": 2.6159296950822863e-
+  11, "w_min": 0.83, "max_opposition": 0.013166802497312583}
+128 perturbed histories: X range 0.6297987937236694 0.7461063909039164
+min local numerical derivative dF/dX: 1.4338692539084261
+max recurrence residual: 1.7827637373696183e-10
+max normalized ledger residual: 6.99723612385128e-11
+max invariant C deviation: 9.75744762765629e-11
+12 joint variable-compliance tests: geometry return residual; ledger; m
+  in w; max M1 opposed load 1.471993837507341e-10 2.934541498689214e-11
+   0.83 0.013163292127454351
+Fixed-rate negative-control accumulated misses (rad): [0.00396668458938
+  4428, 0.00396344554284056, 0.10069043813016343, 0.15477788988336272]
+Bound on combined disjoint normalized ledger deviation: 5.5959714841299
+  75e-11
+M6 ancestry countercontrol (B,R,P): [[np.float64(0.4999999999999999), n
+  p.float64(0.35000000000000003), np.float64(0.15)], [np.float64(0.5), 
+  np.float64(0.44999999999999996), np.float64(0.04999999999999999)]]
+M5 same normal catch-up, orientation rates: [(-0.1, 0.0), (-0.1, 0.15)]
+PASS: conditional recurrence branch and negative controls. Does not gen
+  erate the inherited frame, metric, contact network or physical source
+   normalization.

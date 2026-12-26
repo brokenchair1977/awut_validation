@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[awfield,width=5.7cm,height=5.7cm,title={A\enspace Plane of the centres},xlabel={$x/a$},ylabel={$y/a$},xmin=-1.9,xmax=1.9,ymin=-1.9,ymax=1.9,name=a]
+\addplot[awBlue!70,line width=.5pt] table {triad_top.dat};
+\addplot[only marks,mark=*,mark size=3.6pt,awRed] coordinates {(0,1)(-.866,-.5)(.866,-.5)}; \addplot[only marks,mark=*,mark size=1.6pt,awNavy] coordinates {(0,0)};
+\end{axis}
+\begin{axis}[awfield,width=5.7cm,height=5.7cm,at={(a.outer north east)},anchor=outer north west,title={B\enspace Section through the axis},xlabel={$y/a$},ylabel={$z/a$},xmin=-1.9,xmax=1.9,ymin=-1.9,ymax=1.9,name=b]
+\addplot[awBlue!70,line width=.5pt] table {triad_side.dat};
+\addplot[only marks,mark=*,mark size=3.6pt,awRed] coordinates {(1,0)};\addplot[only marks,mark=*,mark size=2.6pt,awRed!45] coordinates {(-.5,0)}; \addplot[only marks,mark=*,mark size=1.6pt,awNavy] coordinates {(0,0)};
+\draw[flow=awNavy,line width=.8pt] (axis cs:0,.12)--(axis cs:0,1.5); \draw[flow=awNavy,line width=.8pt] (axis cs:0,-.12)--(axis cs:0,-1.5);
+\end{axis}
+\begin{axis}[aw,width=5.6cm,height=5.4cm,at={(b.outer north east)},anchor=outer north west,title={C\enspace Central curvature},xlabel={anisotropy $r_2$},ylabel={eigenvalue$/W$},xmin=0,xmax=1,ymin=-1.3,ymax=2.1,samples=2,domain=0:1]
+\fill[awGreen!10] (axis cs:0,-1.3) rectangle (axis cs:.3333,2.1);
+\addplot[awBlue] {(1+3*x)/2}; \addplot[awTime] {(1-3*x)/2}; \addplot[awRed] {-1}; \addplot[awSlate!70,line width=.4pt] {0};
+\node[lab,text=awGreen!70!black] at (axis cs:.165,1.85) {saddle}; \node[lab] at (axis cs:.33,-.78) {axial: always $-1$}; \node[lab] at (axis cs:.5,.18) {$r_2=1/3$};
+\end{axis}
+\end{tikzpicture}

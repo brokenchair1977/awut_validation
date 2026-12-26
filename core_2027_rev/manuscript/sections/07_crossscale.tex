@@ -1,0 +1,38 @@
+\section{Cross-scale consequences}\label{sec:cross}
+
+\subsection{The proposed second component}
+AWUT holds that part of the ledger survives reversal as stretched, cooler bodies (\Purple). Their gravitational behaviour follows from \cref{thm:laue} without further assumption: as complete bodies they source and feel the metric through their total energy. If they are slow and interact weakly with ordinary matter, they act as cold dark matter, and all that is known about dark matter on large scales applies \cite{planck2018,bertone2018}.
+
+What AWUT does not provide is the abundance, the distribution, the mass of the constituents, or their non-gravitational interactions. \Cref{prop:census} shows that the abundance is free. The distribution requires evolution from the initial data under a contact law that is still missing. Until then a \Purple\ density is an input with a label. In particular no rule places it in or between spiral arms, in cluster centres or in voids.
+
+\subsection{Galaxies}\label{sec:galaxies}
+The earlier edition discussed a pressure-balance law relating observed to baryonic acceleration,
+\begin{equation}
+g_{\rm obs}=\frac{g_{\rm bar}}{1-\exp(-\sqrt{g_{\rm bar}/g_\dagger})},\qquad g_\dagger=\frac{cH_0}{2\ee}\simeq1.20\times10^{-10}\ \text{m\,s}^{-2}\quad(H_0=67.4). \label{eq:rar}
+\end{equation}
+Its functional form is the published radial acceleration relation \cite{mcgaugh2016}. The proposed content is the value of $g_\dagger$, and that factor has not been derived. \Cref{nogo:passive} shows that a relaxing host cannot supply such a law. It is therefore an empirical correspondence.
+
+We recomputed the comparison from the SPARC rotation-curve files \cite{lelli2016}, for the 165 galaxies with at least six points, 3345 points in all. Two choices of stellar mass-to-light ratio are shown because the choice controls the outcome (\cref{tab:sparc}).
+\begin{table}[!tb]\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}L{4.9cm}rrrrr@{}}\toprule
+Law, no parameter fitted per galaxy & Median & Pooled & Within & Within & Offset-\\
+ & RMS (km/s) & RMS (km/s) & 5\% & 2$\sigma$ & dominated\\\midrule
+\multicolumn{6}{@{}l}{\emph{Disk 0.5, bulge 0.7 (stellar-population values)}}\\
+Baryons only & 42.49 & 58.92 & 5.5\% & 13.2\% & 149/165\\
+Pressure balance \eqref{eq:rar} & 13.63 & 22.90 & 27.2\% & 42.7\% & 95/165\\
+Simple MOND, $a_0=1.2\times10^{-10}$ & 13.98 & 22.87 & 26.9\% & 41.9\% & 96/165\\
+\multicolumn{6}{@{}l}{\emph{Disk 1, bulge 1 (earlier edition)}}\\
+Pressure balance \eqref{eq:rar} & 21.24 & 41.69 & 11.3\% & 23.3\% & 138/165\\\bottomrule
+\end{tabular}
+\caption{SPARC comparison. These are development data: the law was known before this analysis, and nothing here is a blind test.}\label{tab:sparc}\end{table}
+\begin{figure}[!tb]\centering\input{figs/sparc}
+\caption{\figstatus{measured data, development set}Question: how well does \eqref{eq:rar} describe individual galaxies? Galaxies were ranked by residual over maximum speed and taken at fixed ranks; the last is the worst of all. Points: observed speeds with published errors. Red: baryons alone. Navy: pressure-balance law. Right: cumulative distribution of residuals. The law and simple MOND are nearly indistinguishable, and both fail for a tail of galaxies. The figure supports the known empirical regularity. It does not test a mechanism proposed by AWUT.}\label{fig:sparc}\end{figure}
+
+Three conclusions follow. The improvement over the earlier edition comes entirely from the mass-to-light ratio: treating negative gas contributions with their sign changes the median by $0.3$~km/s at unit ratio and by less than $0.01$ at population values. The law performs like simple MOND, with a paired median difference of $0.005$~km/s; the data do not prefer one. Finally, only $27\%$ of points lie within $5\%$. No tuning toward a higher figure was attempted.
+
+In 95 of 165 galaxies the mean residual exceeds the scatter about it. With each galaxy's own mean removed, the median RMS is $7.22$~km/s. That number describes the residuals. Removing a mean uses the answer and is not a prediction; distance, inclination and stellar-mass errors all produce such offsets, and so would a wrong law.
+
+\subsection{Lensing, clusters and expansion}
+With \cref{thm:laue}, one density gives both dynamics and lensing, and the ratio of the two carries no free parameter. That is the sharpest galactic test available to AWUT, and it is shared with general relativity. The earlier analysis listed 660 projected deflection values; these were computed from models and are not lens observations, so they support nothing here. Colliding clusters, where lensing follows the galaxies and not the gas \cite{clowe2006}, require a collisionless second component and disfavour a law tied to baryons alone such as \eqref{eq:rar}.
+
+A homogeneous expansion obeys $H=\dot{\mathcal V}/3\mathcal V$ for any volume $\mathcal V$; that is kinematics. The microwave background spectrum and anisotropies, light-element abundances and structure growth are established constraints \cite{fixsen2009,planck2018,fields2020}. AWUT has no calculation of any of them. With the tensor completion its expansion history is that of general relativity with whatever contents are supplied.

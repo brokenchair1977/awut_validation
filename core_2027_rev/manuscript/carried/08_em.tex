@@ -1,0 +1,217 @@
+\chapter{Electricity and magnetism}\label{ch:em}
+\carriednote{The Maxwell form combines incidence identities with an assumed quadratic energy; its coupling is free (Core, Proposition~\ref{C:prop:em}).}
+
+\begin{chapterguide}
+\guideitem{Motivation}{Electrodynamics is the best-tested classical field theory. In AWUT an electromagnetic field is a directional description of realized Blue, not an additional primitive. The task is to show that oriented realized contacts with a quadratic energy carry the lattice form of Maxwell's equations, and to identify which normalizations the realization fixes and which require a physical action scale.}
+\guideitem{Results}{Exact incidence identities; the oriented scaffold as an M2 skew transfer; Coulomb interaction energy and its sign rule from Dirichlet strain; Gauss flux and discrete charge continuity; the Maxwell form with gauge structure and the Poynting balance; an exact staggered energy with midpoint source work and discrete Faraday induction; the Lorentz comparison transformation; the reciprocal force of moving geometry and the Lorentz force from the source action; stationary routing as minimum impedance cost; the coherent-energy covariance rule; and a conservative conductor handoff model.}
+\guideitem{Dependencies}{Uses M2 (\cref{thm:norm}), the host realization (\cref{sec:matureblue}), the signed source (\cref{def:mirror}), the throat (\cref{ch:matter}) and SGH (\cref{ch:sgh}). Supplies the Coulomb limit and gauge structure to atoms and QED (\cref{ch:atomic}) and the signal speed to relativity (\cref{ch:gravity}).}
+\end{chapterguide}
+
+\section{Electromagnetism as oriented realization}\label{sec:em-1}
+
+The same finite realization process acts at an electrical interface, in an isolated bound state and in a macroscopic routing domain. Three statements fix the interpretation.
+\begin{itemize}
+\item The proton's three Red wells sustain a common Blue throat, and in the AWUT magnetic interpretation the throat is the magnetic, flux-routing source structure. The charged lepton supplies a magnetically compatible local response at its fixed furl. A microscopic source model must nevertheless reproduce the observed magnetic moment of an \emph{isolated} charged lepton.
+\item A conventional circulating-current picture can represent an observed equivalent field. It does not assign a dimensional orbit or a circulating furl to the lifted lepton. Macroscopic conduction and fields are not a tiling of microscopic loops.
+\item The scalar host ledger of \cref{sec:matureblue} has no independent transverse polarization, and its conserved energy current is not an electric current or a magnetic field. Vector orientation, signed charge and field normalization enter through the M5 contact and work map.
+\end{itemize}
+
+\section{Oriented incidence}\label{sec:em-2}
+
+On realized geometry let $G$, $C$ and $D$ be the oriented vertex-to-edge, edge-to-face and face-to-cell incidence maps. The oriented edge state $a$ records realized routing, $p$ pending participation on edges (not the M1 opposition $p_e$), and $b=Ca$ realized face circulation. The geometry is already realized; no metric or direction is assigned to premetric \TIIME.
+
+\begin{proposition}[Boundary of a boundary]\label{prop:incidence}\status{exact identity}
+Opposite orientations carry equal magnitude and opposite sign, so internal boundaries cancel:
+\begin{equation}
+CG=0,\qquad DC=0,\qquad \mathrm{Div}=-G^\T,\qquad \mathrm{Div}\,C^\T=0.\label{eq:incidence}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each edge of a face boundary is shared by the two endpoint vertices with opposite signs, and each face of a cell boundary by two cells with opposite orientation; the last identity is the transpose of $CG=0$.
+\end{proof}
+
+At fixed geometry with homogeneous positive rates $r,s$, the oriented scaffold is
+\begin{equation}
+\dot p=-sC^\T b+j,\qquad \dot a=rp,\qquad \dot b=rCp,\label{eq:scaffold}
+\end{equation}
+where $j$ is local deposition of oriented participation by an admitted boundary.
+
+\begin{proposition}[The scaffold is an M2 transfer]\label{prop:scaffoldM2}\status{exact identity}
+With $x=p$ and $y=\sqrt{s/r}\,b$,
+\begin{equation}
+\frac{d}{dt}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0&-A^\T\\A&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}j\\0\end{pmatrix},\qquad A=\sqrt{rs}\,C,
+\end{equation}
+and the normalized field energy $H=\tfrac r2\norm p^2+\tfrac s2\norm b^2$ satisfies $\dot H=r\,p^\T j$.
+\end{proposition}
+\begin{proof}
+Substitute. Internal exchange cancels because the same incidence appears with its transpose and opposite sign.
+\end{proof}
+
+The source-free oriented wave is therefore an M2 skew transfer on a supplied incidence structure, not another fundamental law. The general engine replaces the homogeneous weights by admitted $q_ew_e$ and history-dependent directions; it does not replace the curl by a scalar. The material ledger receives the opposite work; adding an independent field damping term would destroy this accounting. The cyclic projection of \cref{prop:cyclic} supplies an exact diagnostic for oriented coarse channels (reversal changes $J/2$ but not $P/2$); it does not identify the response bivector with the physical source.
+
+\section{Charge, static strain and Gauss structure}\label{sec:em-3}
+
+For a localized stationary boundary in an isotropic realized domain the static strain model is the quadratic Dirichlet response
+\begin{equation}
+U_\psi=\frac\kappa2\int\abs{\nabla\psi}^2dV,\qquad -\nabla^2\psi=\sum_iQ_i\,\delta(\mathbf r-\mathbf r_i).\label{eq:dirichlet}
+\end{equation}
+The scalar $\psi$ is the longitudinal projection of the oriented strain, not the entire field. In unbounded three-dimensional Blue with decaying conditions $\psi_i=Q_i/(4\pi\abs{\mathbf r-\mathbf r_i})$, harmonic outside its source; the factor $4\pi$ is the flux through a sphere, not an adjustable contact number.
+
+\begin{proposition}[Coulomb interaction]\label{prop:coulomb}\status{exact identity for the strain model}
+Excluding idealized self-energies, the mutual energy of two fixed sources at separation $d$ is
+\begin{equation}
+\int\nabla\psi_1\cdot\nabla\psi_2\,dV=-\int\psi_1\nabla^2\psi_2\,dV=\frac{Q_1Q_2}{4\pi d},\qquad U_{12}=\frac{\kappa Q_1Q_2}{4\pi d}.\label{eq:coulomb}
+\end{equation}
+The fixed-source radial force $\kappa Q_1Q_2/(4\pi d^2)$ points toward increasing separation for like signs and decreasing separation for unlike signs.
+\end{proposition}
+\begin{proof}
+Integrate by parts; the surface term vanishes at infinity, and $-\nabla^2\psi_2=Q_2\delta(\mathbf r-\mathbf r_2)$ evaluates $\psi_1$ at $\mathbf r_2$. The force is $-\partial_dU_{12}$.
+\end{proof}
+
+A strain convention with stored density $\zeta\abs{\nabla\psi}^2$ has $\kappa=2\zeta$, and defining the source with or without $4\pi$ must not produce a second factor of $4\pi$. With the signed-source map $Q_i=s_iQ_*$ of \cref{def:mirror}, the sign rule follows without changing the sign of retained energy; flux counting and source conservation are independent of the magnitude $\abs{Q_*}$. With $\mathbf E_\psi=-\nabla\psi$,
+\begin{equation}
+\oint_{\partial V}\mathbf E_\psi\cdot d\mathbf S=\sum_{i\in V}Q_i .\label{eq:gauss}
+\end{equation}
+
+\begin{proposition}[Discrete charge continuity]\label{prop:continuity}\status{exact identity}
+With $q_c=-\mathrm{Div}\,p$, the scaffold \eqref{eq:scaffold} gives $\dot q_c+\mathrm{Div}\,j=0$.
+\end{proposition}
+\begin{proof}
+$\dot q_c=-\mathrm{Div}(-sC^\T b+j)=-\mathrm{Div}\,j$ because $\mathrm{Div}\,C^\T=0$.
+\end{proof}
+A moving source changes the enclosed charge only through the flux of the same current across the boundary (\cref{fig:electric}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{15_electric.pdf}
+\caption{\FScalc Effective electrostatic comparison (\cref{sec:em-3}). (A) Longitudinal exterior strain around a positive ($+$) and a negative ($-$) source: field lines in a plane through both sources, sampled from the three-dimensional inverse-radius field. (B) Interaction energy $U_{12}=\kappa Q_1Q_2/(4\pi d)$ of two fixed sources against their separation $d$ (\cref{prop:coulomb}), normalized: positive for equal signs, negative for opposite signs.}\label{fig:electric}
+\end{figure}
+
+\section{Maxwell form and gauge structure}\label{sec:em-4}
+
+At fixed homogeneous geometry write $E=-K_Ep$ and $B_{\rm em}=K_Bb$ with $K_E=rK_B$.
+
+\begin{proposition}[Maxwell form]\label{prop:maxwell}\status{exact for the declared quadratic energy}
+\begin{equation}
+DB_{\rm em}=0,\qquad CE=-\dot B_{\rm em},\qquad \mathrm{Div}\,E=K_Eq_c,\qquad \dot E=rs\,C^\T B_{\rm em}-K_Ej .\label{eq:maxwell}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$DB=K_BDCa=0$; $\dot B=K_BrCp=-CE$ using $K_E=rK_B$; $\mathrm{Div}\,E=-K_E\mathrm{Div}\,p=K_Eq_c$; $\dot E=-K_E(-sC^\T b+j)=rsC^\T B-K_Ej$.
+\end{proof}
+
+\begin{correspondence}[Continuum electrodynamics]\label{corr:maxwell}
+In a homogeneous Euclidean continuum comparison incidence and its adjoint become curl and divergence. Define $c_B^2=rs$ in continuum units, $\varrho_{\rm el}=\epsilon_BK_Eq_c$, $J=\epsilon_BK_Ej$ and $\mu_B\epsilon_B=c_B^{-2}$. Then \eqref{eq:maxwell} takes the usual Maxwell form \cite{maxwell1865}, including the displacement current coefficient and charge continuity. With potentials $\mathbf B=\nabla\times\mathbf A$, $\mathbf E=-\nabla\phi-\partial_t\mathbf A$ and energy density $u_{\rm em}=\tfrac{\epsilon_B}2\abs{\mathbf E}^2+\abs{\mathbf B}^2/(2\mu_B)$,
+\begin{equation}
+\partial_tu_{\rm em}+\nabla\cdot(\mathbf E\times\mathbf B/\mu_B)=-\mathbf E\cdot J .\label{eq:poynting}
+\end{equation}
+\end{correspondence}
+
+The product $\mu_B\epsilon_B$ and the field-conversion ratio are fixed by the wave model. The dimensional action--energy conversion and the absolute source strength determine the impedance and the charge scale. In normalized units $H$ maps to $u_{\rm em}$ if a positive conversion $\mathcal K$ satisfies $\mathcal Kr=\epsilon_BK_E^2$ and $\mathcal Ks=K_B^2/\mu_B$, which is compatible with $K_E=rK_B$. This identifies exactly which combinations the normalized dynamics determine and which require a physical action scale, and it avoids choosing an electrostatic constant, a magnetic constant and a radiation constant independently.
+
+The identities $\nabla\cdot(\nabla\times\mathbf A)=0$ and $\nabla\times\nabla\phi=0$ mean that magnetic flux has no endpoint and that induction has the Faraday sign. A divergence-free field need not have every line closed: lines may reach a boundary or infinity, or recur. On the graph, $a\mapsto a+G\Lambda$ leaves $Ca$ unchanged; in the continuum $\mathbf A\mapsto\mathbf A+\nabla\Lambda$, $\phi\mapsto\phi-\dot\Lambda$ preserves both fields. For the coupling action $\int(J\cdot\mathbf A-\varrho_{\rm el}\phi)\,dV\,dt$ gauge invariance holds, up to a boundary term, exactly when $\dot\varrho_{\rm el}+\nabla\cdot J=0$. A quantum gauge-measurement map and the microscopic vertex are additional physical content (\cref{fig:orientedblue}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{14_oriented_blue.pdf}
+\caption{\FScalc Oriented Blue. (A) Oriented incidence on one cubic cell: vertices, oriented edges carrying the edge routing $a$, faces carrying the circulation $b=Ca$, and the cell (\cref{sec:em-2}); the boundary identities $CG=0$ and $DC=0$ are exact (\cref{prop:incidence}). (B) A transverse electromagnetic wave in the effective Blue shell: electric field $E$ and magnetic field $B$ perpendicular to each other and to the long-wave propagation direction. The field components are distinct from the scalar realization share.}\label{fig:orientedblue}
+\end{figure}
+
+\section{Staggered realization and induction}\label{sec:em-5}
+
+The pending-first oriented update, with the unit numerical step absorbed in $r,s,j$, is
+\begin{equation}
+p^{n+1/4}=p^{n-3/4}-sC^\T Ca^n+j^n,\qquad a^{n+1}=a^n+rp^{n+1/4}.
+\end{equation}
+
+\begin{proposition}[Staggered energy and midpoint work]\label{prop:staggerEM}\status{exact identity}
+With $b^n=Ca^n$ and $H^n=\tfrac r2\ip{p^{n+1/4}}{p^{n-3/4}}+\tfrac s2\norm{b^n}^2$,
+\begin{equation}
+H^{n+1}-H^n=\tfrac r2\ip{p^{n+1/4}}{j^n+j^{n+1}} .
+\end{equation}
+The face update $b^{n+1}-b^n=rCp^{n+1/4}$ is discrete Faraday induction at the same pending--realized phase order. On an active mode of $C^\T C$ with eigenvalue $\lambda>0$ the recurrence $a^{n+1}-2a^n+a^{n-1}=-rs\lambda a^n$ has unit-modulus roots and a positive-definite ledger for $0<rs\lambda<4$; the repeated-root boundary $rs\lambda=4$ is excluded.
+\end{proposition}
+
+The right-hand side is midpoint source work, not an ending-only product, and a closed material-plus-field ledger assigns its negative to the reciprocal source. On a uniform cubic comparison discretization of spacing $h$ and step $\Delta t$ the transverse eigenvalue is $4\sum_i\sin^2(k_ih/2)$ and the source-free branch obeys $\sin^2(\omega\Delta t/2)=rs\sum_i\sin^2(k_ih/2)$, with leading rail speed $c_B=(h/\Delta t)\sqrt{rs}$, isotropic at long wavelength. Blue does not carry a preformed field pattern at an object's mechanical speed: the local boundary changes first, pending participation is written locally, and the disturbance propagates before distant interfaces receive it. In a normalized rail-pulse model the near and far field arrivals were $1.2825$ and $7.395$, with material receipts $1.83$ and $8.2725$; the threshold-derived speed $1.30879$ differs from the declared long-wave speed $1$, which demonstrates near-before-far propagation at that resolution, not a measured speed.
+
+\begin{correspondence}[Lorentz comparison transformation]\label{corr:lorentz}
+When material clocks and rulers can be represented by reciprocal realized signals with a common invariant two-way speed $c_B$, symmetric synchronization gives
+\begin{equation}
+t'=\gamma(t-vx/c_B^2),\qquad x'=\gamma(x-vt),\qquad \gamma=(1-v^2/c_B^2)^{-1/2},
+\end{equation}
+with velocity composition $(u+v)/(1+uv/c_B^2)$ \cite{einstein1905}.
+\end{correspondence}
+
+The derivation gives the lifted lepton no hidden circumference. A finite discretization with observable dispersion would be distinguishable from exact Lorentz symmetry, and an invariant signal speed does not by itself establish the transformation of all matter and radiative processes; scalar and oriented long-wave speeds must be compared using the same inherited scale, not set separately to a measured speed (\cref{sec:lorentztests}).
+
+\section{Moving geometry and the Lorentz force}\label{sec:em-6}
+
+For smoothly deforming geometry with unchanged connectivity let $M(\zeta)$ and $K(\zeta)$ be positive electric-side and magnetic-side quadratic forms on edges and faces, set by physical compatibility and history; $\zeta$ is a realized collective interface configuration. With canonical pending variable $P$,
+\begin{equation}
+H_f=\tfrac12P^\T M^{-1}P+\tfrac12b^\T Kb,\qquad \dot a=M^{-1}P,\qquad \dot P=-C^\T Kb+j .
+\end{equation}
+
+\begin{proposition}[Reciprocal force of moving geometry]\label{prop:Fzeta}\status{exact identity}
+\begin{equation}
+\dot H_f=\dot a^\T j-\tfrac12\dot a^\T\dot M\dot a+\tfrac12b^\T\dot Kb,\qquad F_\zeta=-\partial_\zeta H_f=\tfrac12\dot a^\T(\partial_\zeta M)\dot a-\tfrac12b^\T(\partial_\zeta K)b .
+\end{equation}
+\end{proposition}
+If the geometry is dynamical its ledger receives $F_\zeta\dot\zeta$ and the source receives $-\dot a^\T j$; cancellation is exact, including the work of changing geometry. The homogeneous case is $P=p$, $M=r^{-1}\mathbb I$, $K=s\mathbb I$. A change of connectivity, formation of a contact or remeshing needs an explicitly conservative transfer of cochains and interface work. In a deforming fixed-connectivity model, including the reciprocal geometry work conserves total normalized energy to $3.0\times10^{-10}$; omitting it gives $3.8\times10^{-3}$ drift.
+
+\begin{correspondence}[Lorentz force]\label{corr:lorentzforce}
+In a dimensionally realized material chart the gauge-invariant effective source action for a charge at the moving interface $X(t)$ is $Q\bigl[\dot X\cdot\mathbf A(X,t)-\phi(X,t)\bigr]$, and its variational force is $Q(\mathbf E+\dot X\times\mathbf B)$.
+\end{correspondence}
+The velocity derivative contributes $Q\partial_t\mathbf A+Q(\dot X\cdot\nabla)\mathbf A$ and the position derivative $Q\dot X_j\nabla A_j-Q\nabla\phi$; their difference is the force. The effective charge and current must be the same conserved pair that appears in the fields. The action is a target correspondence for the fixed-furl vertex, not a postulate of a second charged object.
+
+\section{Stationary routing, magnetic force and torque}\label{sec:em-7}
+
+At a stationary operating point a finite graph with boundary source $b_s$ obeys the Dirichlet principle
+\begin{equation}
+L\varphi=b_s,\qquad \varphi=\arg\min\Bigl(\tfrac12\varphi^\T L\varphi-b_s^\T\varphi\Bigr),\qquad L=G^\T Z^{-1}G,
+\end{equation}
+for positive route impedance $Z$ on active edges, with the constant gauge mode removed.
+\begin{proposition}[Minimum impedance cost]\label{prop:impedance}\status{exact identity}
+Among fluxes with $G^\T J_T=b_s$, the stationary $J_*=Z^{-1}G\varphi$ minimizes $\tfrac12J_T^\T ZJ_T$; any other admissible flux $J_*+z$ with $G^\T z=0$ costs exactly $\tfrac12z^\T Zz$ more.
+\end{proposition}
+\begin{proof}
+$J_*^\T Zz=\varphi^\T G^\T z=0$.
+\end{proof}
+The selected route minimizes total impedance cost, not geometric length, and describes a stationary distribution after the causal exchange has evolved; it does not propagate changes instantaneously. For two imposed source distributions the stored cross-energy is $U_{12}=b_1^\T L^{-1}b_2$, symmetric by reciprocity, with force $F_d=-\partial_dU_{12}$ and torque $\tau=-\partial_\theta U_{12}$ once source constraints and the stored-energy convention are fixed; if boundaries or maintained currents change, the supply work belongs in the energy that is differentiated. Reversing one source reverses the cross-energy.
+
+Magnetic alignment of matter and conduction both couple to this common route structure. In a ferrofluid instability comparison, route loading $M_f$ with the established material kernel $G_f+S_fk^2-M_fk$ gives the threshold $M_{f,c}=2\sqrt{G_fS_f}$ at $k_c=\sqrt{G_f/S_f}$. Gravity, surface tension and susceptibility enter through actual material properties, and an optical ferrofluid pattern exhibits route geometry only through its material and optical transfer map (\cref{fig:magnetic}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{16_magnetic.pdf}
+\caption{\FScalc Magnetic routing interpretation and the effective dipole field. The equivalent field is a calculated comparator, not a literal current loop circulating through the lifted lepton.}\label{fig:magnetic}
+\end{figure}
+
+\section{Coherent collective fields}\label{sec:em-8}
+
+On disjoint exposures the collective identity of \cref{thm:joint} is common to all electromagnetic contacts; its variables are not signed electrical quantities. To propagate from microscopic interfaces to field-scale response, aggregate unnormalized moments over actual compatible exposures. For a fixed quadratic form $W$, with $m=\langle z\rangle$ and $T=\langle zz^\T\rangle$,
+\begin{equation}
+\langle z^\T Wz\rangle=m^\T Wm+\Tr\bigl[W(T-mm^\T)\bigr],\label{eq:covariance}
+\end{equation}
+so $\langle\abs z^2\rangle\ne\abs{\langle z\rangle}^2$ in general. For varying $W$ one keeps $\langle\Tr(Wzz^\T)\rangle$ jointly. Coherent contributions on common support carry mutual cross-energy whether or not their individual intensities change. This connects SGH averaging to interference, magnetic alignment and material response; no independent-sample suppression is required and no variance is destroyed by coarse graining.
+
+\section{Conduction}\label{sec:em-9}
+
+Consider directed routing $A_0$ along a conductor with mobile compatible interface capacity $n_m$, engaged inventory $F=n_mf$ with $0\le f\le1$, and a channel $L_{\rm mat}$ receiving relaxed directional organization. The reduced handoff model, in common inventory-density units, is
+\begin{align}
+\partial_tA_0+\nabla\cdot(v_BA_0)&=-\Gamma_eA_0(1-f)+\Gamma_rF,\\
+\partial_tF&=\Gamma_eA_0(1-f)-(\Gamma_r+\Gamma_{\rm loss})F,\qquad \partial_tL_{\rm mat}=\Gamma_{\rm loss}F .
+\end{align}
+\begin{proposition}[Handoff ledger]\label{prop:handoff}\status{exact identity for the reduced model}
+$\partial_t(A_0+F+L_{\rm mat})+\nabla\cdot(v_BA_0)=0$; nonnegative inventories and rates preserve nonnegativity and $0\le F\le n_m$. In the fast-adjustment limit $F=\Gamma_eA_0/(\Gamma_r+\Gamma_{\rm loss}+\Gamma_eA_0/n_m)$.
+\end{proposition}
+Loss here is loss of organized routing, not destruction of ledger. The handoff ratio is a participation slope, not a conductivity until the signed-current map converts it into current per applied field. The field disturbance can cross many interfaces before any carrier travels a comparable distance, which separates signal propagation from charge drift within one mechanism. Resistance, Hall response, skin depth and impedance must use the same interface current and energy normalization (\cref{fig:conduction}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{17_conduction.pdf}
+\caption{\FSmodel Conduction (\cref{sec:em-9}). (A) Conserved handoff among the directed Blue inventory $A_0$, the engaged interface inventory $F=n_mf$ (capacity $n_m$, engaged fraction $f$) and the material recipient $L_{\rm mat}$ (\cref{prop:handoff}). (B) Fast-adjustment limit $F/n_m=(A_0/n_m)/(\beta+A_0/n_m)$, where $\beta=(\Gamma_r+\Gamma_{\rm loss})/\Gamma_e$ is the ratio of the return-plus-loss rate to the engagement rate, for $\beta=0.5$, $1$ and $2$. Normalized illustrative parameters, not material measurements.}\label{fig:conduction}
+\end{figure}
+
+\section{Validation, units and observables}\label{sec:em-10}
+
+The oriented gate tests the shared reduction without observed targets (\cref{s:em,s:records}). Integer incidence on a 27-node cubical complex gives $CG=DC=\mathrm{Div}C^\T=0$ exactly. Across 960 driven staggered updates the largest Maxwell or continuity residual is of order $10^{-14}$ and the midpoint-work error of order $10^{-13}$. A stable active-mode control stays bounded while an above-threshold control grows to $9.3\times10^{23}$. Stationary reciprocity holds to $7.4\times10^{-15}$ and a divergence-free perturbation raises route energy. A coherent phase control changes energy at identical individual intensities. Forty-eight handoff controls preserve the extended ledger to $3\times10^{-15}$.
+
+The normalized dynamics fix $\mu_B\epsilon_B=c_B^{-2}$ and the field-conversion ratio. The impedance, the elementary charge and the fine-structure coupling require the common action scale and the absolute source strength of the fixed-furl vertex. The observables are Coulomb's law at all tested distances, the magnetic moments of isolated leptons and nucleons, radiation and its polarization, and conductive and magnetic material response.
+
+\paragraph{Dependency links.} \Cref{prop:coulomb} gives the Coulomb limit $C_e$ used in \cref{ch:atomic}. \Cref{prop:maxwell} and \cref{corr:maxwell} supply gauge structure to the Ward--Takahashi criterion (\cref{sec:pauli}). \Cref{corr:lorentz} is tested in \cref{ch:gravity}.

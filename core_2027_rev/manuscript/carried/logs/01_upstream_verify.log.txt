@@ -1,0 +1,30 @@
+Changing-weight rank-one SGH histories: 7
+Normalized ledger maximum residual: 6.29027940846072e-11
+Weighted identity residual: 1.1464829086094142e-11 projection orthogona
+  lity: 7.21316342761944e-14
+Omitting allocation transport (matched wrong control): 0.00085849488517
+  3311
+D corrected: -0.00808974681249201 D endpoint-only: -0.00690682213898230
+  4 bound: 0.3091651748407325
+M1 exclusive adaptive partition samples: 7601 max S: 0.6943138730935605
+128 complex common-space moment controls: max rate error 6.151488483357
+  68e-11 trace residual 4.441067870246628e-16
+Moment PSD negative defect: 0 uncorrelated/no-transport matched control
+   error: 0.7765483593813871
+M6 same positive shell/body shares and total Blue; declared exposures [
+  0.615122   1.20993512] B,R,P 0.49999999999999994 0.35000000000000003 
+  0.15
+M6 same positive shell/body shares and total Blue; declared exposures [
+  0.48121183 1.44363548] B,R,P 0.5 0.3999999999999999 0.099999999999999
+  98
+M6 same positive shell/body shares and total Blue; declared exposures [
+  0.32745015 1.81844646] B,R,P 0.5000000000000001 0.44999999999999996 0
+  .04999999999999999
+72 fixed periodic local ledger controls: max residual 6.217248937900877
+  e-15 relative global 3.1266235497358017e-16
+Old beginning-step flux matched error 11.695292504427306
+Nyquist d= 1 strict-interior max 2.2359933455029557 critical max 101.0
+Nyquist d= 2 strict-interior max 2.2359933455029557 critical max 101.0
+Nyquist d= 3 strict-interior max 2.235993345502954 critical max 101.0
+All declared mathematics/negative controls pass. No dimensional or empi
+  rical TOE claim.

@@ -1,0 +1,64 @@
+\chapter{The atomic effective shell}\label{s:shell}
+
+\cref{tab:shell} evaluates the standard atomic shells with measured inputs. This chapter gives each formula, every value printed by \rec{awut2027_effective_shell.py}, and the sources of the inputs. Every entry is a \emph{known-input correspondence}, an \emph{exact identity check}, a \emph{measured external} value or a \emph{historical regression}. None is a native AWUT prediction: each uses the measured $\alpha$, masses and $\hbar$. The table measures the structure that a native vertex and the realized stationary routing must reproduce.
+
+\section{Inputs}\label{sec:p2-11-1}
+Constants are read from the CODATA 2022 ASCII table \cite{codata2022}, archived as \rec{data/codata_allascii.txt}. Four literature values are entered in the script, each with its verification state:
+\begin{center}\small
+\begin{tabular}{@{}p{3.6cm}p{4.3cm}p{1.6cm}p{4.4cm}@{}}\toprule
+Quantity & Value & Source & State\\\midrule
+$1S$--$2S$ frequency & $2\,466\,061\,413\,187\,035(10)$ Hz & \cite{parthey2011} & read from the source during the build\\
+$g/2$ of the electron & $1.00115965218059(13)$ & \cite{fan2023} & read from the source during the build\\
+Lamb shift $2S_{1/2}$--$2P_{1/2}$ & $1057.8$ MHz (rounded) & \cite{lundeen1981} & standard value; source page not accessible\\
+$1S$ hyperfine interval & $1420.4058$ MHz (rounded) & \cite{hellwig1970} & standard value; source page not accessible\\\bottomrule
+\end{tabular}
+\end{center}
+The bibliographic records of all cited works were checked against the Crossref registry; the record is \rec{data/crossref_results.tsv}. The two rounded values enter only in residuals quoted to two significant figures.
+
+\section{Formulas}\label{sec:p2-11-2}
+With $\mu_H/m_e=(1+m_e/m_p)^{-1}$ and $cR_\infty$ the Rydberg frequency:
+\begin{itemize}
+\item Reduced-mass Hartree: $E_H=\mu_Hc^2\alpha^2=2R_yh c\,\mu_H/m_e$.
+\item Bohr $1S$--$2S$: $\nu=cR_\infty(\mu_H/m_e)(1-\tfrac14)$.
+\item Dirac--Coulomb levels in units of $\mu_Hc^2$: $\varepsilon_{nj}=[1+(\alpha/(n-\delta_j))^2]^{-1/2}-1$, $\delta_j=(j+\tfrac12)-\sqrt{(j+\tfrac12)^2-\alpha^2}$, converted with $\mu_Hc^2/h=2cR_\infty(\mu_H/m_e)/\alpha^2$. This is the leading reduced-mass form; recoil corrections beyond it are part of the residual.
+\item Fermi hyperfine: $\nu_F=\tfrac43g_p(m_e/m_p)\alpha^2(2cR_\infty)(\mu_H/m_e)^3$, and $\nu_F(1+a_e)$.
+\item First-order anomaly: $\alpha/2\pi$.
+\item Isotope shift: $cR_\infty(\mu_D-\mu_H)/m_e\times\tfrac34$.
+\item Muonic hydrogen: $\mu_{\mu p}=m_\mu m_p/(m_\mu+m_p)$; the contact density at the nucleus scales as $\mu^3$.
+\item $2p\to1s$ rate: $A=(2/3)^8\alpha^5\mu_Hc^2/\hbar$.
+\item Dipole element: $\langle1s|z|2p_0\rangle^2/a_H^2=2^{15}/3^{10}$ by quadrature of $R_{10}=2e^{-r}$, $R_{21}=re^{-r/2}/\sqrt{24}$ with the angular factor $1/3$; $f(1s\to2p)=2^{13}/3^9$.
+\end{itemize}
+
+\section{Values}\label{sec:p2-11-3}
+\begin{center}\small
+\begin{longtable}{@{}p{6.2cm}p{4.1cm}p{4.6cm}@{}}\toprule
+Quantity & Value & Status and residual\\\midrule\endhead
+$E_H$ & $27.1965745286$ eV & known-input correspondence\\
+$1S$--$2S$, Bohr & $2.4660384236863\times10^{15}$ Hz & $-9.32\times10^{-6}$ relative\\
+$1S$--$2S$, Dirac & $2.46606851860998\times10^{15}$ Hz & $+2.88\times10^{-6}$ relative\\
+$2P_{3/2}$--$2P_{1/2}$, Dirac & $10\,943.6880781$ MHz & fine structure\\
+$2S_{1/2}$--$2P_{1/2}$, Dirac & $0$ & exact degeneracy (same $n$, $j$)\\
+Lamb shift (measured) & $1057.8$ MHz & measured external\\
+$1S$ HFS, Fermi with $\mu_H$ & $1418.84009067$ MHz & known-input correspondence\\
+$1S$ HFS $\times(1+a_e)$ & $1420.48545167$ MHz & $+5.61\times10^{-5}$ relative\\
+$\alpha/2\pi$ & $0.00116140973209$ & $+1.52\times10^{-3}$ vs $a_e$\\
+$a_e$ (measured) & $0.00115965218059$ & measured external\\
+H--D $1S$--$2S$ isotope shift & $671.007030508$ GHz & reduced mass only\\
+$\mu_{\mu p}/m_e$ & $185.840834387$ & known-input correspondence\\
+$\abs{\psi(0)}^2$ ratio, muonic/electronic & $6\,428\,842.99$ & $\mu^3$ scaling\\
+$A(2p\to1s)$ & $6.26490306\times10^{8}\ \mathrm s^{-1}$ & nonrelativistic, $\mu_H$\\
+$\langle1s|z|2p_0\rangle^2/a_H^2$ & $0.554928957307$ & $=2^{15}/3^{10}$\\
+$f(1s\to2p)$ & $0.416196717980$ & $=2^{13}/3^9$\\
+Born/Rutherford ratio, $\theta=0.7$ & $1.0$ & screening $\to0$\\
+Log-sensitivity identities ($E_n$, $a_H$) & $1.2\times10^{-20}$, $6.0\times10^{-21}$ & exact identity checks\\
+Koide ratio (CODATA masses) & $0.666660511466$ & $-6.16\times10^{-6}$ from $2/3$\\
+Koide parametrization identity & $5.6\times10^{-16}$ & exact identity check\\
+$\gamma^6$, $\gamma^{12}$ at $\gamma=3/4$ & $729/4096$, $531441/16777216$ & conditional model identity\\
+Weak deflection at the solar limb, $k_s=1$ & $1.75119033''$ & known-input correspondence\\
+$\arccos(-1/3)$ & $109.471220634^\circ$ & exact identity check\\\bottomrule
+\end{longtable}
+\end{center}
+The historical regressions printed by the same script are discussed in \cref{s:historical}.
+
+\section{Reading the residuals}\label{sec:p2-11-4}
+The Bohr residual, $-9.3\times10^{-6}$, is the size of the relativistic correction; the Dirac residual, $+2.9\times10^{-6}$, is dominated by the $1S$ radiative shift and recoil \cite{bethe1947}. The Dirac spectrum makes $2S_{1/2}$ and $2P_{1/2}$ exactly degenerate; their measured separation is radiative \cite{lamb1947}. The hyperfine residual, $5.6\times10^{-5}$, is the size of the remaining QED, recoil and proton-structure terms. The anomaly residual, $1.5\times10^{-3}$, is the size of the higher orders. In AWUT all of these must come from the causal self-history of the fixed-furl interface coupled to the proton throat (\cref{sec:selfhistory}): the program is to reproduce these residuals, not to adjust parameters to match them.

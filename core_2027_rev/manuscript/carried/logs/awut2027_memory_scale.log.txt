@@ -1,0 +1,26 @@
+kappa = -d ln W/dt = sum r_i k_i, dr_i/dt = r_i (kappa - k_i), dkappa/d
+  t = -Var_r(k): verified symbolically
+f(k) = exp(-t k): f'' = t^2 exp(-t k), so 0 <= f'' <= t^2 for t, k >= 0
+  : verified symbolically
+M4 at theta = pi, delta = 0 (p = 1): 32 rosters integrated (Radau, rtol
+   1e-12); max |w - w(0) exp(-t/tau)| = 7.0e-14
+Weighted histories: 256 rosters of 2-40 contacts, rates spread over thr
+  ee decades, 161 times each
+  Jensen certificate 0 <= W - exp(-t kbar) <= min(1, t^2 sigma_k^2/2) h
+  olds; max gap / ceiling = 0.966881
+  rate identity: max |(-d ln W/dt) - sum r_i k_i| / kbar (central diffe
+  rence) = 1.92e-09
+  derivative identity: max |dkappa/dt + Var_r(k)| / kbar^2 (central dif
+  ference) = 4.66e-08
+  kappa nonincreasing at every step: violations = 0
+  25 formal dilations a = 1e-24 ... 1e24 of (t, k) -> (a t, k/a): max n
+  ormalized residual = 6.11e-15
+Grouped certificate: 128 rosters of 2-8 cells, 25 times each; 0 <= W - 
+  sum_g B_g exp(-t kbar_g) <= sum_g B_g min(1, t^2 sigma_g^2/2)
+  max error / certificate = 0.976259 (<= 1); within-cell variance <= to
+  tal variance in every case
+Equal rates: W = exp(-0.7 t) to 1.1e-16; one rate changed by 0.01: Var_
+  r(k) > 0 and kappa strictly decreasing at all 101 times
+Coherent subdivision of one contact into three equal-rate parts with un
+  changed total weight: max |Delta W| = 2.2e-16
+PASS: M4 memory finite-resolution release checks (no measured inputs)

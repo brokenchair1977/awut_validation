@@ -1,0 +1,25 @@
+symbol,meaning,unit
+N,ledger of a contact,1
+"R, r","pending share, pending occupation",1
+O,realized share,1
+"x, y",pending and realized amplitudes,ledger^1/2
+theta,relative phase,rad
+p,opposition sin^2(theta/2),1
+w,compliance,1
+a,bare contact rate,1/time
+tau,memory time,time
+delta,detuning,1/time
+g,lock to transfer energy ratio,1
+epsilon,circulation |x| Im(x* y),ledger^3/2
+u (engine),exposure,1
+X,turning rate per exposure,1
+"C, s^i, D^ij","host capacity, shift, stiffness",relative to A0
+h^{mu nu},host tensor,1
+"u, B^ij (gravity)",first-order disturbance of C and D,1
+"Phi, Psi",clock and space potentials,m^2/s^2
+"kappa_0, kappa_1, kappa_s",response constants,m/J
+m,GM/c^2,m
+c_2,second-order capacity coefficient,1
+ell,rail length,m
+"omega, Q",cadence and charge of the declared body,mass-gap units
+g_dagger,pressure-balance acceleration,m/s^2

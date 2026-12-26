@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[aw,height=4.9cm,title={A\enspace Aligned ring-down},xlabel={exposure $u=\int a\sqrt w\,\dd t$},ylabel={share},xmin=0,xmax=4,ymin=0,ymax=1.05,name=a]
+\addplot[awTime] table[x=u,y=R] {ringdown.dat}; \addplot[awBlue] table[x=u,y=O] {ringdown.dat};
+\node[lab,text=awTime!80!black,anchor=west] at (axis cs:1.75,.22) {pending, $\sech^2u$}; \node[lab,text=awBlue,anchor=west] at (axis cs:1.75,.78) {realized, $\tanh^2u$};
+\end{axis}
+\begin{axis}[aw,height=4.9cm,at={(a.outer north east)},anchor=outer north west,xmode=log,title={B\enspace Turned contact},xlabel={turning rate $X$},ylabel={value},xmin=.01,xmax=100,ymin=0,ymax=1.05]
+\addplot[awTime] table[x=X,y=R] {rstar.dat}; \addplot[awSlate,dashed] table[x=X,y=S] {rstar.dat};
+\node[lab,text=awTime!80!black,anchor=east] at (axis cs:80,.88) {stationary share $R_*$}; \node[lab,anchor=west,align=left] at (axis cs:.012,.86) {sensitivity\\$\dd\ln R_*/\dd\ln X$};
+\end{axis}
+\end{tikzpicture}

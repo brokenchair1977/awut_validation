@@ -1,0 +1,20 @@
+\chapter{Host: tensor, averaging and dispersion}\label{s:hostrev}
+\section{Metric from moments}
+For a massless scalar on a metric, $\mathcal L=-\frac12\sqrt{-g}\,g^{\mu\nu}\partial_\mu\chi\partial_\nu\chi$; comparison with \core{Equation}{eq:h} gives $\Hh^{\mu\nu}=\sqrt{-g}\,g^{\mu\nu}$. In $d$ dimensions $\det\Hh=(-g)^{d/2}/g=-(-g)^{d/2-1}$, which can be solved for $g$ unless $d=2$. For $d=4$ the inverse is \core{Equation}{eq:metric}. The undisturbed stiffness $A_0$ enters only as an overall factor: $A_0\to\lambda^{-2}A_0$ rescales the metric by a constant, a choice of unit. In the static case without shift the formula reduces to $N^4=\det D/(A_0^2C)$ and $g^{-1}=D/(N^2C)$, the result of the earlier edition (\cref{prop:metricinverse}).
+
+\emph{First order.} Let $\Hh^{00}=-(1+u)$ and $\Hh^{ij}=\delta^{ij}+B^{ij}$. Then $-\det\Hh=1+u+\Tr B$, $\sqrt{-\det\Hh}=1+\frac12(u+\Tr B)$, $(\Hh^{-1})_{00}=-(1-u)$ and $(\Hh^{-1})_{ij}=\delta_{ij}-B^{ij}$, so
+\[ g_{00}=-\bigl(1-\tfrac12u+\tfrac12\Tr B\bigr),\qquad g_{ij}=\delta_{ij}\bigl(1+\tfrac12u+\tfrac12\Tr B\bigr)-B^{ij}, \]
+which gives \core{Equation}{eq:weak} after averaging the last term over directions.
+
+\section{Averaging}
+The effective stiffness along $e$ is $D_{\rm eff}=\min_\phi\langle D\abs{e+\nabla\phi}^2\rangle$ over periodic $\phi$. The trial $\phi=0$ gives the arithmetic mean as an upper bound; the dual problem gives the harmonic mean as a lower bound. As a minimum of functions linear in the coefficients, $D_{\rm eff}$ is concave in them, so fluctuations never raise it above the value at the mean. Duality in two dimensions gives $\sqrt{d_1d_2}$ for a checkerboard \cite{keller1964}. For $d_2/d_1=9$ the solver returns
+\begin{center}\small\begin{tabular}{@{}lrrrrrl@{}}\toprule grid $n$ & 16 & 32 & 64 & 128 & 256 & exact\\\midrule $D_{\rm eff}$ & 3.04496 & 3.01458 & 3.00469 & 3.00151 & 3.00048 & 3\\ relative error & 1.5\% & 0.49\% & 0.16\% & 0.050\% & 0.016\% & \\\bottomrule\end{tabular}\end{center}
+At contrast 100 the corner singularity is stronger, and the deviation is still about ten per cent at $n=256$; this is visible in \core{Figure}{fig:homog}.
+
+\section{Relaxing hosts}
+\core{Exclusion}{nogo:passive} is stated for an imposed gradient $g$. A source fixes the flux $J=D_{\rm eff}(g)\,g$ instead. Let $s=\dd\ln D_{\rm eff}/\dd\ln g\le0$. Then
+\[ \frac{\dd\ln D_{\rm eff}}{\dd\ln J}=\frac s{1+s}, \]
+which is also non-positive wherever the flux increases with the gradient ($s>-1$), the condition for a stable response. A medium of this kind weakens under load. Newtonian behaviour is then recovered at \emph{small} accelerations and enhanced attraction appears at large ones, the reverse of the observed galactic trend. The two assumptions are that the local state minimizes the energy and that it has no other source of energy; an actively driven host escapes the argument, and would have to declare its power supply.
+
+\section{Rail dispersion and length bound}
+For rails of one length $\ell$ in direction $n$ with uniform distribution, $\omega^2/c^2=\frac6{\ell^2}\langle1-\cos(\ell k\cdot n)\rangle=\frac6{\ell^2}(1-\frac{\sin k\ell}{k\ell})$; see \cref{thm:isotropic}. Expanding, $\omega^2=c^2k^2(1-\ell^2k^2/20+\dots)$. The experimental convention $E^2=p^2c^2[1-(E/E_{\rm QG,2})^2]$ \cite{vasileiou2013,lhaaso2024} then gives $\ell=\sqrt{20}\,\hbar c/E_{\rm QG,2}$. The bound assumes that photons propagate on the same rails, that one length dominates, and that no other term cancels the quartic one. With $E_{\rm QG,2}=7.3\times10^{11}$ GeV, $\ell<1.21\times10^{-27}$ m $=7.5\times10^7$ Planck lengths; with $1.3\times10^{11}$ GeV, $6.79\times10^{-27}$ m.

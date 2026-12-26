@@ -1,0 +1,23 @@
+Aligned PSCE: 256 finite weighted exposure ensembles; all bounds respec
+  ted
+Max Jensen-gap / variance=0.111521427313
+Max Jensen-gap / Lipschitz bound=0.256364243232
+Exposure spread 0.5: exact coarse error=0.0636028443308 certificate=0.2
+  5
+Exposure spread 0.05: exact coarse error=0.000775586511087 certificate=
+  0.0025
+Exposure spread 0.005: exact coarse error=7.77018879916e-06 certificate
+  =2.5e-05
+Same exposure mean/variance, different mean retention: [1.         0.25
+         0.48357719] [1.         0.25       0.44881211]
+General M2: 128 fixed-generator weighted ensembles; all error bounds re
+  spected
+Max exact covariance identity residual=9.9807492818e-16
+Max covariance bound ratio=0.222810617069
+Max integrated drift bound ratio=0.180286861298
+Max normalized trace residual=6.66133844596e-14
+M5 orientation information test, t=1, equal q,w,theta,|B|: O_aligned=0.
+  708073418274, O_orthogonal=0
+PASS: finite-resolution certificates and identifiability controls.
+No first physical geometry, contact distribution, action normalization,
+   or empirical TOE claimed.

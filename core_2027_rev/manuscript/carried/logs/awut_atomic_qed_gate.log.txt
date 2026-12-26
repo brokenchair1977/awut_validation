@@ -1,0 +1,23 @@
+Historical exact counts: 18655553/1098240 339199/19968 difference: -49/
+  137280
+Historical alpha^-1 snap and gate (same retired proxies): 137.033146496
+  4069 137.03599917848632
+Historical throat proxy: 27/896 S_span: 7
+Half-twist sign and double return exact; both mirror sign choices share
+   this boundary class.
+32 frozen reciprocal memory systems: anti-Hermitian error 0.000e+00, no
+  rm error 6.661e-16, Schur resolvent error 2.109e-16
+Volterra history-vs-direct final rate errors under refinement: ['7.389e
+  -07', '1.847e-07', '4.618e-08', '1.154e-08']
+Same marginal shares; bright projection squared: 0.9999999999999996 0.0
+Hydrogen effective-shell radial state n=1,l=0: E/E0=-1/2; symbolic resi
+  dual 0
+Hydrogen effective-shell radial state n=2,l=0: E/E0=-1/8; symbolic resi
+  dual 0
+Hydrogen effective-shell radial state n=2,l=1: E/E0=-1/8; symbolic resi
+  dual 0
+Reduced mass logarithmic derivatives exact.
+32 conditional gauge link models: local phase covariance error 6.661e-1
+  6, signed continuity 1.256e-15
+All internal gates passed. No atomic constants, QED loops or physical M
+  5 normalization were fitted or inferred.

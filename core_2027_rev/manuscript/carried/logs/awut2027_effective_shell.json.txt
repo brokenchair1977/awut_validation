@@ -1,0 +1,205 @@
+{
+ "E_H (reduced-mass Hartree) eV": {
+  "value": "27.19657452856555395064792963835727003515",
+  "status": "known-input correspondence",
+  "note": ""
+ },
+ "nu_1S2S Bohr, reduced mass (Hz)": {
+  "value": "2466038423686301.154719593880498858249713",
+  "status": "known-input correspondence",
+  "note": ""
+ },
+ "relative residual Bohr vs measured 1S-2S": {
+  "value": "-0.000009322355319665217793546456635520263071289",
+  "status": "known-input correspondence",
+  "note": "remaining residual = relativistic + radiative + recoil + str
+  ucture"
+ },
+ "nu_1S2S Dirac (Hz)": {
+  "value": "2466068518609976.207942393278007916303679",
+  "status": "known-input correspondence",
+  "note": ""
+ },
+ "relative residual Dirac vs measured 1S-2S": {
+  "value": "0.000002881283857414236044820890386179771678096",
+  "status": "known-input correspondence",
+  "note": "dominated by the 1S/2S radiative (Lamb) shifts and recoil"
+ },
+ "2P3/2-2P1/2 Dirac fine structure (MHz)": {
+  "value": "10943.68807805673261991387797199433551035",
+  "status": "known-input correspondence",
+  "note": ""
+ },
+ "2S1/2-2P1/2 Dirac splitting (MHz)": {
+  "value": "0.0",
+  "status": "known-input correspondence",
+  "note": "exact degeneracy: same n and j in the Dirac-Coulomb spectrum
+  "
+ },
+ "measured Lamb shift 2S1/2-2P1/2 (MHz, rounded)": {
+  "value": "1057.8",
+  "status": "measured external",
+  "note": "must arise from radiative self-history; not produced by any 
+  static shell"
+ },
+ "Fermi 1S HFS, reduced mass (MHz)": {
+  "value": "1418.840090669045185087378297892727826733",
+  "status": "known-input correspondence",
+  "note": ""
+ },
+ "Fermi 1S HFS x (1+a_e) (MHz)": {
+  "value": "1420.485451673913607436491140411504011981",
+  "status": "known-input correspondence",
+  "note": ""
+ },
+ "relative residual (1+a_e) Fermi vs measured HFS": {
+  "value": "0.00005607670280817456285460141848478229285293",
+  "status": "known-input correspondence",
+  "note": "residual = QED, recoil and proton-structure (Zemach) terms; 
+  measured value rounded"
+ },
+ "Schwinger alpha/(2 pi)": {
+  "value": "0.001161409732092662999020273442795052095931",
+  "status": "known-input correspondence",
+  "note": ""
+ },
+ "a_e measured (Fan 2023)": {
+  "value": "0.001159652180590000000000000000000000000001",
+  "status": "measured external",
+  "note": ""
+ },
+ "relative residual Schwinger vs a_e": {
+  "value": "0.001515585045309709885200848725851224788477",
+  "status": "known-input correspondence",
+  "note": "higher-order QED terms; a native vertex must reproduce all o
+  rders"
+ },
+ "log-sensitivity identity error (E)": {
+  "value": "1.236142271756520688450099271991605899952e-20",
+  "status": "exact identity check",
+  "note": ""
+ },
+ "log-sensitivity identity error (a)": {
+  "value": "6.005676514033035427510515674181529716397e-21",
+  "status": "exact identity check",
+  "note": ""
+ },
+ "Koide ratio from CODATA masses": {
+  "value": "0.666660511465521990306145728539048980306",
+  "status": "external discriminator",
+  "note": "tau uncertainty dominates"
+ },
+ "Koide ratio minus 2/3": {
+  "value": "-0.000006155201144676360520938127617686360698606",
+  "status": "external discriminator",
+  "note": ""
+ },
+ "Koide parametrization identity max error": {
+  "value": "5.5511151231257827021181583404541015625e-16",
+  "status": "exact identity check",
+  "note": ""
+ },
+ "historical snap count N_s": {
+  "value": "18655553/1098240",
+  "status": "historical regression",
+  "note": ""
+ },
+ "historical gate count N_g": {
+  "value": "339199/19968",
+  "status": "historical regression",
+  "note": ""
+ },
+ "historical N_s - N_g": {
+  "value": "-49/137280",
+  "status": "historical regression",
+  "note": "the two historical counts are unequal"
+ },
+ "historical alpha^-1 formula with N_s": {
+  "value": "137.0331464964069141387881245464086532593",
+  "status": "historical regression",
+  "note": ""
+ },
+ "historical alpha^-1 formula with N_g": {
+  "value": "137.0359991784863211705669527873396873474",
+  "status": "historical regression",
+  "note": ""
+ },
+ "historical 4 hbar c / r_p with r_p=0.8416045478 fm (MeV)": {
+  "value": "937.8608084560543055563559776666881742342",
+  "status": "historical regression",
+  "note": "printed historical value 938.2672 MeV does not follow from t
+  he stated inputs"
+ },
+ "historical 4 hbar c / r_p with CODATA r_p (MeV)": {
+  "value": "938.8140607790663098424026167112696996729",
+  "status": "historical regression",
+  "note": ""
+ },
+ "CODATA m_p c^2 (MeV)": {
+  "value": "938.27208943",
+  "status": "measured external",
+  "note": ""
+ },
+ "six-pass amplitude gamma^6": {
+  "value": "729/4096",
+  "status": "conditional model identity",
+  "note": ""
+ },
+ "six-pass quadratic survival gamma^12": {
+  "value": "531441/16777216",
+  "status": "conditional model identity",
+  "note": ""
+ },
+ "sum_{l<n}(2l+1)=n^2 for n<=7": {
+  "value": "exact",
+  "status": "exact identity check",
+  "note": ""
+ },
+ "tetrahedral angle arccos(-1/3) (deg)": {
+  "value": "109.471220634490691369245999339962435963",
+  "status": "exact identity check",
+  "note": ""
+ },
+ "weak deflection at solar limb, k_s=1 (arcsec)": {
+  "value": "1.751190325559984248770977830146513531172",
+  "status": "known-input correspondence",
+  "note": "alpha=(1+k_s)/2 x this value; Cassini gamma constrains (1+ga
+  mma)/2"
+ },
+ "H-D 1S-2S leading reduced-mass isotope shift (GHz)": {
+  "value": "671.0070305076486954142803233214454740798",
+  "status": "known-input correspondence",
+  "note": "excludes nuclear size, recoil and radiative corrections"
+ },
+ "muonic hydrogen reduced mass / m_e": {
+  "value": "185.8408343871210796090803384545096991813",
+  "status": "known-input correspondence",
+  "note": ""
+ },
+ "muonic/electronic |psi(0)|^2 ratio (mu ratio cubed)": {
+  "value": "6428842.992816201990769723986978136754558",
+  "status": "known-input correspondence",
+  "note": "contact (finite-size) sensitivity scales as reduced mass cub
+  ed"
+ },
+ "A(2p->1s) nonrelativistic, reduced mass (s^-1)": {
+  "value": "626490305.7017865247355764969082049013474",
+  "status": "known-input correspondence",
+  "note": "(2/3)^8 alpha^5 mu c^2/hbar"
+ },
+ "|<1s|z|2p0>|^2 / a_H^2 (quadrature)": {
+  "value": "0.5549289573066436349472472014767396568951",
+  "status": "exact identity check",
+  "note": "closed form 2^15/3^10"
+ },
+ "oscillator strength f(1s->2p)": {
+  "value": "0.4161967179799827262104354011075547426713",
+  "status": "exact identity check",
+  "note": "closed form 2^13/3^9"
+ },
+ "Born/Rutherford ratio at theta=0.7 (screening->0)": {
+  "value": "0.9999999999999995747536565116055440752188",
+  "status": "exact identity check",
+  "note": ""
+ }
+}

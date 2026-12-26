@@ -1,0 +1,80 @@
+\chapter{Leptons, the photon, atomic structure and QED}\label{s:atomic}
+
+This chapter supports \cref{ch:leptons,ch:atomic}. The charged lepton is the whole globally retained lifted Blue state with one half-twist and exactly one fixed furl; the furl does not move, and no radius, circumference or internal transit is assigned to the lifted state. The photon is a distinct time-rail loop. The numerical effective-shell values are collected separately in \cref{s:shell}.
+
+\section{Proof chain}\label{sec:p2-7-1}
+\input{carried/chain_07}
+
+\section{Closure, retention and exposure}\label{sec:p2-7-2}
+\paragraph{Double cover (\cref{prop:doublecover}).} The closure index obeys $Q(\sigma+1)=-Q(\sigma)$, $Q(\sigma+2)=Q(\sigma)$. In the formal basis $Q_m(\sigma)=Q_0\exp[2\pi i(m+\tfrac12)\sigma]$, $m\in\mathbb Z$, one step multiplies by $\exp[2\pi i(m+\tfrac12)]=-1$ and two steps by $\exp[4\pi i(m+\tfrac12)]=1$. The index carries no length, time or wave speed. In a rotation representation a $2\pi$ rotation acts as $(-1)^{2j}$, so the closure supports half-integer $j$; it does not by itself fix $j=1/2$ or produce a magnetic moment.
+
+\paragraph{Fixed-furl retention (\cref{prop:kappa}).} With constant $A_f$ over $\Delta t_f$ the exchange blocks are $D_f=\cos(\Delta t_f\sqrt{A_f^{\dagger}A_f})$ and $T_f=A_f\operatorname{sinc}(\Delta t_f\sqrt{A_f^{\dagger}A_f})\Delta t_f$, by \cref{thm:svd} (\cref{sec:p2-3-2}). Since $D_f^{\dagger}D_f+T_f^{\dagger}T_f=\mathbb 1$,
+\[
+\kappa_f[X]=\frac{\norm{D_fX}^2}{\norm X^2}=1-\frac{\norm{T_fX}^2}{\norm X^2}\in[0,1].
+\]
+Directions in $\ker A_f$ are retained exactly. The matter gate verifies the retained/realized orthogonality to $2.3\times10^{-15}$.
+
+\paragraph{Exposure--time covariance (\cref{prop:expcov}).} For disjoint portions with exposure rates $k_j=a_j\sqrt{w_j}$,
+\[
+\langle R\rangle_{\rm exp}=\frac{\langle kR\rangle_t}{\langle k\rangle_t}=\frac{\langle k\rangle_t\langle R\rangle_t+\operatorname{Cov}_t(k,R)}{\langle k\rangle_t}=\langle R\rangle_t+\frac{\operatorname{Cov}_t(k,R)}{\langle k\rangle_t},\qquad\langle k\rangle_t>0 .
+\]
+The two means agree only when the covariance vanishes. A measured energy is the realized-time average weighted by the measurement's operator; it is not the exposure mean. Residual $2.2\times10^{-16}$ in the matter gate.
+
+\section{The family discriminator}\label{sec:p2-7-3}
+\begin{restate}{prop:koide}[Koide form]
+If $\sqrt{m_j}=A[1+k\cos(\phi+2\pi j/3)]\ge0$ for $j=0,1,2$, then $\sum_jm_j/(\sum_j\sqrt{m_j})^2=(1+k^2/2)/3$.
+\end{restate}
+\begin{proof}
+$\sum_j\cos(\phi+2\pi j/3)=0$ and $\sum_j\cos^2(\phi+2\pi j/3)=3/2$. So $\sum\sqrt{m_j}=3A$ and $\sum m_j=A^2(3+\tfrac32k^2)$; divide.
+\end{proof}
+With CODATA 2022 masses \cite{codata2022} the ratio is $0.666660511465522$, $-6.155\times10^{-6}$ from $2/3$ (record \rec{awut2027_effective_shell}); the tau mass uncertainty dominates. The value $2/3$ corresponds to $k^2=2$, a relation noted by \citet{koide1983}. In AWUT this is an external discriminator that a computed stationary-state spectrum must pass. It is not an input: fitted lepton masses and family selection by loop harmonics are retired routes (\cref{s:historical}). The proposal that the three families differ in retained depth (\cref{hyp:family}) is a hypothesis, decided by the depth spectrum of the interface law once that spectrum is computed.
+
+\section{The causal self-history of the fixed-furl contact}\label{sec:p2-7-4}
+For the block system $\dot X=-A_f^{\dagger}Y$, $\dot Y=A_fX+L_BY$ with $L_B^{\dagger}=-L_B$, \cref{thm:selfhistory} follows by variation of constants (proof with the theorem). Two consequences are used repeatedly.
+
+\paragraph{Resolvent (\cref{cor:resolvent}).} For time-independent $A_f,L_B$ and $Y(t_0)=0$, the Laplace transform of the kernel equation gives $z\hat X-X_0=-A_f^{\dagger}(z-L_B)^{-1}A_f\hat X$, so
+\[
+\hat X(z)=G_X(z)X_0,\qquad G_X(z)=\big[z+A_f^{\dagger}(z-L_B)^{-1}A_f\big]^{-1},\qquad\operatorname{Re}z>0 .
+\]
+Writing $L_B=-iH_B$ and $z=-i\omega+0^+$ identifies the Schur self-energy $\Sigma_H(\omega)=A_f^{\dagger}(\omega-H_B)^{-1}A_f$ (in rate units). The atomic gate checks 32 frozen reciprocal systems: anti-Hermitian error $0$, norm error $6.7\times10^{-16}$, Schur resolvent error $2.1\times10^{-16}$. A rank-one history converges at second order under step halving (errors $7.39\times10^{-7}$, $1.85\times10^{-7}$, $4.62\times10^{-8}$, $1.15\times10^{-8}$, each ratio $4.0$).
+
+\paragraph{Frames and aggregation (\cref{prop:sghkernelcov}).} Insert the transformed factors:
+\begin{align*}
+A_f'^\dagger(t)U_B'(t,u)A_f'(u)&=G_X(t)A_f^\dagger(t)\,[G_B^\dagger G_B](t)\,U_B(t,u)\,[G_B^\dagger G_B](u)\,A_f(u)G_X^\dagger(u)\\
+&=G_X(t)\mathcal K_f(t,u)G_X^\dagger(u).
+\end{align*}
+With $X'=G_XX$ the equation $\dot X=-\int\mathcal K_fX\,du$ becomes $\dot X'=\dot G_XG_X^\dagger X'-\int\mathcal K_f'X'\,du$, the frame rule of \cref{prop:sghframe}. For a set of histories the averaged kernel is $\sum_iw_iT_i(t)\mathcal K_{f,i}(t,u)T_i^\dagger(u)$, one average of the whole product. Take two histories of equal weight whose vertices are $A_f$ and $-A_f$ at both ends. Their kernels are equal, so the average is $\mathcal K_f$, while the mean vertex is zero and the product of means vanishes. The 128 test kernels of this type have Frobenius norms between $0.20$ and $0.62$, all lost by the shortcut. Covariance holds to $2.4\times10^{-16}$. The contact, the half-twist, the lifted topology and the causal order are unchanged, and no resolution length enters the lifted history. The effective U(1) covariance and the continuity below are the same rule for a one-dimensional phase.
+
+\paragraph{Local phase covariance (\cref{prop:u1}).} Under $\psi_i\to e^{i\varphi_i}\psi_i$ and $U_{ij}\to e^{i\varphi_i}U_{ij}e^{-i\varphi_j}$, the hopping form $\sum_{ij}\psi_i^*U_{ij}\psi_j$ and the densities $\abs{\psi_i}^2$ are invariant. With $i\dot\psi_i=\sum_jH_{ij}\psi_j$ and Hermitian $H_{ij}=t_{ij}U_{ij}$, $\partial_t\abs{\psi_i}^2=\sum_j2\operatorname{Im}(\psi_i^*H_{ij}\psi_j)$, an antisymmetric link current, so the signed charge is conserved link by link. Gate residuals: covariance $6.7\times10^{-16}$, continuity $1.26\times10^{-15}$.
+
+\section{Lorentz limit, spin and the vertex}\label{sec:p2-7-5}
+\paragraph{Finite-resolution anisotropy (\cref{prop:aniso}).} On the second-order staggered wave lattice,
+\[
+\frac4{h^2}\sin^2\frac{\omega h}2=c^2\sum_i\frac4{a^2}\sin^2\frac{k_ia}2 .
+\]
+Expanding $\tfrac4{h^2}\sin^2\tfrac{\omega h}2=\omega^2-\tfrac{\omega^4h^2}{12}+O(h^4)$ and $\tfrac4{a^2}\sin^2\tfrac{ka}2=k^2-\tfrac{k^4a^2}{12}+O(a^4)$ gives $\omega^2=c^2\abs k^2+(\omega^4h^2-c^2a^2\sum_ik_i^4)/12+\dots$. The correction depends on direction through $\sum_ik_i^4$, so a finite realized resolution would show up as direction dependence of dispersion. Measured bounds on Lorentz violation are external constraints on $h$ and $a$, not inputs.
+
+\paragraph{Pauli identity (\cref{prop:pauli}).} For $\boldsymbol\pi=-i\hbar\nabla-q\mathbf A$, $(\boldsymbol\sigma\cdot\boldsymbol\pi)^2=\boldsymbol\pi^2+i\boldsymbol\sigma\cdot(\boldsymbol\pi\times\boldsymbol\pi)$ and $\boldsymbol\pi\times\boldsymbol\pi=iq\hbar\mathbf B$, so $(\boldsymbol\sigma\cdot\boldsymbol\pi)^2/2m=\boldsymbol\pi^2/2m-(q\hbar/2m)\boldsymbol\sigma\cdot\mathbf B=\boldsymbol\pi^2/2m-(q/m)\mathbf S\cdot\mathbf B$: $g=2$. The factor is a consequence of the spinor kinetic form with minimal coupling \cite{dirac1928}, not of the half-twist alone, and not of a spatial current ring (a retired route, \cref{s:historical}). The anomaly $a_e$ requires the radiative self-history; its first order $\alpha/2\pi=0.00116141$ differs from the measured $0.00115965218059$ \cite{fan2023} by $1.5\times10^{-3}$, the size of the higher orders \cite{schwinger1948,aoyama2019}.
+
+\paragraph{Ward--Takahashi.} Any vertex built from the causal self-history must satisfy $k_\mu\Gamma^\mu(\ell+k,\ell)=S^{-1}(\ell+k)-S^{-1}(\ell)$ \cite{ward1950,takahashi1957}, the identity that ties charge renormalization to the propagator and protects the universality of charge. In AWUT this is a requirement on the native vertex. The local phase covariance above is the lattice statement from which it must follow; the continuum vertex is built from it once the charged-state and gauge maps exist (\cref{sec:pauli,sec:atomic_qed-10}).
+
+\section{The hydrogenic effective shell}\label{sec:p2-7-6}
+\begin{restate}{thm:hydrogen}[Coulomb spectrum]
+For $V=-C_e/r$ and reduced mass $\mu_H$, normalizable bound states have $E_n=-\mu_HC_e^2/(2\hbar^2n^2)$, $n=n_r+l+1$.
+\end{restate}
+\begin{proof}
+With $a_H=\hbar^2/(\mu_HC_e)$, $E=-\hbar^2/(2\mu_Ha_H^2\lambda^2)$ and $\rho=2r/(\lambda a_H)$, the radial equation for $u=rR$ becomes $u''=[\tfrac14-\tfrac\lambda\rho+\tfrac{l(l+1)}{\rho^2}]u$. Put $u=\rho^{l+1}e^{-\rho/2}F(\rho)$; then $\rho F''+(2l+2-\rho)F'-(l+1-\lambda)F=0$. The series $F=\sum a_k\rho^k$ has $a_{k+1}/a_k=(k+l+1-\lambda)/[(k+1)(k+2l+2)]\to1/k$, so an infinite series grows like $e^\rho$ and $u$ is not normalizable. Normalizability forces termination: $\lambda=n_r+l+1=n$.
+\end{proof}
+The atomic gate checks $n=1,l=0$ ($E/E_0=-1/2$) and $n=2,l=0,1$ ($-1/8$) with symbolic residual zero. The label $n$ belongs to bound routing; Planck Stop is not a slot counter, and no shell count is derived from it.
+
+\paragraph{One dependency chain (\cref{prop:chain}).} From $\mu_H=m_em_p/(m_e+m_p)$, $a_H=\hbar/(\mu_Hc\alpha)$ and $E_n\propto\mu_H\alpha^2$:
+\[
+d\ln\mu_H=\frac{m_p\,d\ln m_e+m_e\,d\ln m_p}{m_e+m_p},\qquad d\ln a_H=-d\ln\alpha-d\ln\mu_H,\qquad d\ln\abs{E_n}=2d\ln\alpha+d\ln\mu_H .
+\]
+The release script checks these at the CODATA point to $1.2\times10^{-20}$ and $6.0\times10^{-21}$ by direct finite differences at extended precision. Mass, coupling and the leading spectrum are therefore linked: none can be adjusted independently once the others are fixed.
+
+\section{Hadronic, scattering and chiral constraints}\label{sec:p2-7-7}
+\cref{sec:qcd} lists the established facts that any AWUT correspondence must meet: pointlike spin-$\tfrac12$ constituents in deep inelastic scattering and Bjorken scaling with $F_2=2xF_1$ \cite{bloom1969,breidenbach1969,callan1969}; asymptotic freedom \cite{gross1973,politzer1973}; confinement and the lattice light-hadron spectrum \cite{wilson1974,durr2008}; parity violation and the electroweak gauge structure with the $W$, $Z$ and scalar boson \cite{wu1957,glashow1961,weinberg1967,arnison1983,atlas2012,cms2012}; neutrino oscillations \cite{fukuda1998}; and the proton radius from muonic hydrogen \cite{pohl2010}. Three Red wells are not automatically quarks; the correspondence that would make them so must reproduce scaling, the number and spin of constituents, and the running coupling from the generated state; these are the hadronic tests of \cref{sec:protocol}.
+
+\section{Executable evidence}\label{sec:p2-7-8}
+\rec{awut_atomic_qed_gate.py} (self-history, resolvent, Volterra refinement, bright projection, hydrogen states, gauge links and the historical arithmetic of \cref{s:historical}); \rec{04_matter_gate.py} (fixed-furl transfer and covariance); \rec{awut2027_effective_shell.py} (all numbers of \cref{s:shell}, the Koide ratio, sensitivities). Records in \cref{s:records}.

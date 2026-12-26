@@ -1,0 +1,245 @@
+\chapter{Atomic structure and quantum electrodynamics}\label{ch:atomic}
+\carriednote{The atomic results are standard theory with measured inputs. Their agreement with experiment is not evidence for AWUT (Core, Section~\ref{C:sec:atoms}).}
+
+\begin{chapterguide}
+\guideitem{Motivation}{Atomic physics and quantum electrodynamics test the interaction of a charged lepton with a nucleus and with radiation to parts in $10^{12}$ and beyond. AWUT must connect its proton (three Red wells and a shared Blue throat) and its lepton (one fixed furl) to these observables through one interaction ledger, and must state precisely which numbers follow from the native structure, which are effective-shell correspondences using measured inputs, and which belong to the named dependencies.}
+\guideitem{Results}{The exact causal self-history of the fixed-furl contact with one reciprocal vertex; its block resolvent and Schur self-energy; its covariance under changes of frame at both ends, which fixes how it may be averaged; local phase covariance and charge continuity in the effective U(1) shell; the photon dispersion and the explicit finite-resolution anisotropy; the Pauli origin of $g=2$ and the Ward--Takahashi criterion; the hydrogenic spectral theorem with reduced mass and its exact dependency chain; fine, hyperfine, Lamb, isotope and line-strength correspondences with their residuals; and the hadronic, scattering and chiral constraints that any correspondence with QCD and the electroweak theory must satisfy.}
+\guideitem{Dependencies}{Uses \cref{thm:svd}, the lepton (\cref{ch:leptons}), the proton throat (\cref{sec:throat}), the Coulomb limit (\cref{prop:coulomb}) and the host wave (\cref{sec:matureblue}). Supplies the atomic routing basis to chemistry (\cref{ch:nuclear}).}
+\end{chapterguide}
+
+\section{One history, one interaction ledger}\label{sec:atomic_qed-1}
+
+An atom contains two separate persistent structures: a proton (three Red wells and a continually regenerated shared Blue throat) and a charged lepton (a lifted Blue state with one fixed furl). The lepton is not inside the proton. At their joint, the same contact incidence and amplitudes give $A_f=\sqrt{q_fw_f}\,B_f$, and no lepton-specific compliance law is introduced. The reciprocal ledger, exposure weighting and directional correlations of \cref{ch:psce,ch:sgh} must be retained by atomic observables: scalar averages are not substituted for transition probabilities. The returning field is an incoming amplitude in the next admitted two-sided exchange, not fresh energy, and local signed transfer must precede radiative coarse-graining.
+
+The conditional projection of \cref{prop:cyclic} gives $\tfrac13\sum_k\abs{e^\T n_k}^2=e^\T Pe/2$ for a real unit channel $e$, and its mixed oriented moment changes sign under reversal. These are normalized channel identities; they are not determinations of quantum transition probabilities, elementary charge, spin or a dimensional action.
+
+\section{The causal self-history of the fixed-furl contact}\label{sec:selfhistory}
+
+Let the realized states propagate by their conservative host generator $L_B(t)$, with $L_B^{\dagger}=-L_B$ in the energy-normalized metric. With the deep state $X$ and realized-side state $Y$, the coupled law is
+\begin{equation}
+\frac{d}{dt}\begin{pmatrix}X\\Y\end{pmatrix}=\begin{pmatrix}0&-A_f^{\dagger}(t)\\ A_f(t)&L_B(t)\end{pmatrix}\begin{pmatrix}X\\Y\end{pmatrix}.\label{eq:selfblock}
+\end{equation}
+This is a conservative realization of the existing interface and Blue propagation; it contains no independent damping and no QED-specific interaction.
+
+\begin{theorem}[Exact retarded self-history]\label{thm:selfhistory}\status{exact identity}
+The block generator in \eqref{eq:selfblock} is skew-adjoint, so the full norm is conserved. With $U_B(t,s)$ the unitary propagator of $L_B$,
+\begin{equation}
+\dot X(t)=-A_f^{\dagger}(t)U_B(t,t_0)Y(t_0)-\int_{t_0}^t\mathcal K_f(t,s)X(s)\,ds,\qquad \mathcal K_f(t,s)=A_f^{\dagger}(t)\,U_B(t,s)\,A_f(s).\label{eq:selfkernel}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Variation of constants gives $Y(t)=U_B(t,t_0)Y(t_0)+\int_{t_0}^tU_B(t,s)A_f(s)X(s)\,ds$; substitute in $\dot X=-A_f^{\dagger} Y$.
+\end{proof}
+
+The outbound and inbound vertices are one reciprocal contact and its adjoint, joined by causal Blue propagation. All returns, interference and collective effects share that vertex; there is no adjustable radiative retention and no loop-current term. When $A_f$ depends on the full state, \eqref{eq:selfkernel} is an exact identity of the self-consistent trajectory, not an independently specified susceptibility. Moving geometry adds the metric and boundary-work terms of \cref{sec:m5}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{18_qed_return.pdf}
+\caption{\FSschematic Exact causal elimination of a realized reservoir (\cref{thm:selfhistory}). The deep state $X$ at an earlier time $s$ enters the realized Blue history through $A_f(s)$; the host propagator $U_B(t,s)$, generated by $L_B$, carries it to the later time $t$, where it returns through $-A_f^\dagger(t)$ into the rate $\dot X(t)$. The kernel $\mathcal K_f(t,s)=A_f^\dagger(t)U_B(t,s)A_f(s)$ is this one reciprocal vertex with a retarded history, not a second interaction. No radiative constant is fitted by this reduction.}\label{fig:qedreturn}
+\end{figure}
+
+\begin{corollary}[Block resolvent and self-energy]\label{cor:resolvent}\status{exact identity}
+For time-independent $A_f$ and $L_B$ and Laplace parameter $z$ with $\Rea z>0$, the deep block of the full resolvent is
+\begin{equation}
+G_X(z)=\Bigl[z\mathbb 1+A_f^{\dagger}(z\mathbb 1-L_B)^{-1}A_f\Bigr]^{-1}.\label{eq:resolvent}
+\end{equation}
+With $H=\ii K$ and $H_B=\ii L_B$ Hermitian in rate units, the equivalent Schur self-energy is $\Sigma_H(\omega)=A_f^{\dagger}(\omega\mathbb 1-H_B)^{-1}A_f$.
+\end{corollary}
+
+The parameter $\omega$ is a realized-time frequency, not a hidden lepton transit frequency. Physical energy shifts require the action calibration, the charged-state operator and the observable map: a rate eigenvalue is not already an energy. In the real rank-one interaction picture, transforming $Y$ and $A_f$ by $U_B(t,t_0)^{\dagger}$ keeps the M2 form, so the exposure-orientation identities of \cref{ch:psce} apply to a fixed-furl return interacting with a propagating Blue history. The propagator may be distributed through the host; the furl does not migrate.
+
+\paragraph{Verification.} In 32 independent finite complex matrices the skew-adjoint residual is $0$, the norm residual $6.7\times10^{-16}$ and the resolvent residual $2.1\times10^{-16}$. A rank-one real history with rotating Blue propagation converges at second order under timestep halving, with convolution errors $7.39\times10^{-7}$, $1.85\times10^{-7}$, $4.62\times10^{-8}$ and $1.15\times10^{-8}$, without external atomic inputs.
+
+
+\subsection{The self-history under changes of frame and resolution}\label{sec:kernelframe}
+\begin{proposition}[Two-endpoint covariance of the self-history]\label{prop:sghkernelcov}\status{exact identity}
+Let $\mathcal K_f(t,u)=A_f^\dagger(t)U_B(t,u)A_f(u)$. Under moving unitary frames $G_X$ of the lifted state and $G_B$ of the host,
+\begin{equation}
+\begin{gathered}
+A_f'(t)=G_B(t)A_f(t)G_X^\dagger(t),\qquad U_B'(t,u)=G_B(t)U_B(t,u)G_B^\dagger(u)\\[2pt]
+\Longrightarrow\quad \mathcal K_f'(t,u)=G_X(t)\,\mathcal K_f(t,u)\,G_X^\dagger(u).
+\end{gathered}\label{eq:kernelcov}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The products $G_B^\dagger(t)G_B(t)$ and $G_B^\dagger(u)G_B(u)$ are identities. The derivative of the lifted state acquires the term $\dot G_XG_X^\dagger$ of \cref{prop:sghframe}.
+\end{proof}
+The interaction carries a frame at each of its two times. An average over histories must therefore act on the whole kernel after both ends are brought to one frame. Averaging the two vertices and the propagator separately and multiplying the means can cancel an interaction that is present: in 128 cases built so that the mean vertex vanishes, the true averaged kernel has norm between $0.20$ and $0.62$ and the product of means is zero. The covariance \eqref{eq:kernelcov} holds to $2.4\times10^{-16}$. The fixed furl, the charge and phase covariance and the causal order of the ledger are the same before and after aggregation.
+
+\section{Charge, phase covariance and the static limit}\label{sec:atomic_qed-3}
+
+The signed source of \cref{def:mirror} gives, through \cref{prop:coulomb}, the fixed-charge cross energy $U_{12}=\zeta Q_1Q_2/(4\pi d)$ (stored density $\zeta\abs{\nabla\psi}^2$). The unit-charge coupling $C_e=\zeta Q_*^2/(4\pi)$ has units of energy times length.
+
+\begin{correspondence}[Coulomb coupling]\label{corr:Ce}
+\begin{equation}
+C_e=\frac{e^2}{4\pi\epsilon_B},\qquad \alpha=\frac{C_e}{\hbar c}.\label{eq:Ce}
+\end{equation}
+\end{correspondence}
+
+The same physical vertex must supply the absolute normalization and the signed source of the Maxwell scaffold, and must reproduce the electron magnetic moment without a nearby proton: the lifted lepton is not a literal current loop. Local charge conservation is stronger than total M2 norm conservation. In the standard U(1) effective shell, let $\psi_i$ be a charged state at site $i$, $U_{ij}$ a unitary transport on the oriented link from $j$ to $i$ and $t_{ij}$ a real reciprocal rate, with link contribution $H_{ij}=t_{ij}U_{ij}$.
+
+\begin{proposition}[Local phase covariance and continuity]\label{prop:u1}\status{exact identity in the effective shell}
+Under $\psi_i\mapsto\ee^{\ii\lambda_i}\psi_i$, $U_{ij}\mapsto\ee^{\ii(\lambda_i-\lambda_j)}U_{ij}$ one has $H'\psi'=(H\psi)'$. The signed contribution of link $(ij)$ to $\partial_t\abs{\psi_i}^2$ is $2t_{ij}\Ima(\psi_i^*U_{ij}\psi_j)$ and that to $\partial_t\abs{\psi_j}^2$ is its negative.
+\end{proposition}
+In 32 complex-link controls the covariance and continuity residuals are $6.7\times10^{-16}$ and $2.0\times10^{-15}$. These test the effective representation; identifying its phase, link variables and charge with those of the realized interface is the requirement imposed on AWUT, not an additional interaction.
+
+\section{Rail propagation, Lorentz limit and dispersion}\label{sec:lorentztests}
+
+The host wave gives a realized signal speed and exact ledger conservation at fixed resolution. A packet on the lightlike branch has $\omega=c\abs{\mathbf k}$, and with $\hbar$ and $\mathbf p=\hbar\mathbf k$ this is $E=c\abs{\mathbf p}$ (\cref{corr:photon}). The transverse light clock gives the rest half-period $\Delta t_0=L/c$ and the moving half-period from $(c\Delta t)^2=L^2+(v\Delta t)^2$,
+\begin{equation}
+\Delta t=\frac{\Delta t_0}{\sqrt{1-v^2/c^2}},
+\end{equation}
+and length contraction and simultaneity follow from the Lorentz map of \cref{corr:lorentz}, not from a hidden lepton circumference.
+
+\begin{proposition}[Finite-resolution anisotropy]\label{prop:aniso}\status{exact identity}
+On the second-order staggered wave lattice with spacing $a$, step $h$ and nearest-neighbour Laplacian,
+\begin{equation}
+\frac4{h^2}\sin^2\frac{\omega h}2=c^2\sum_j\frac4{a^2}\sin^2\frac{k_ja}2,
+\end{equation}
+whose long-wave expansion is $\omega^2=c^2\abs{\mathbf k}^2$ with corrections $(\omega^4h^2-c^2a^2\sum_jk_j^4)/12$ on the right side.
+\end{proposition}
+
+The correction displays direction dependence through $\sum_jk_j^4$. A small external momentum does not by itself suppress internal short-wavelength modes in a radiative return. A continuum claim must therefore test the same M5 vertex and Blue kernel on both tree propagation and radiative self-interaction, including preferred-frame and angular dependence. Common long-wave speed is necessary but not sufficient for all matter and interaction observables to share one Lorentz limit; the gravitational-wave speed bound of \cref{ch:gravity} is one external constraint \cite{abbott2017grb}.
+
+\section{Spin, \texorpdfstring{$g$}{g} and the vertex criterion}\label{sec:pauli}
+
+The half-twist supports half-integer classes (\cref{prop:doublecover}) but does not by itself produce a magnetic moment.
+
+\begin{proposition}[Pauli identity]\label{prop:pauli}\status{exact identity, conditional on the spinor reduction}
+For a two-component spinor with minimally coupled momentum $\boldsymbol\pi=-\ii\hbar\nabla-q\mathbf a$,
+\begin{equation}
+(\boldsymbol\sigma\cdot\boldsymbol\pi)^2=\boldsymbol\pi^2-q\hbar\,\boldsymbol\sigma\cdot\mathbf B .
+\end{equation}
+Hence the kinetic term divided by $2m$ contains $-(q/m)\mathbf S\cdot\mathbf B$ with $\mathbf S=\hbar\boldsymbol\sigma/2$, that is, $g=2$.
+\end{proposition}
+\begin{proof}
+$\sigma_i\sigma_j=\delta_{ij}+\ii\epsilon_{ijk}\sigma_k$ and $[\pi_i,\pi_j]=\ii q\hbar\epsilon_{ijk}B_k$.
+\end{proof}
+
+The factor $2$ is a shell consequence of the spinor kinetic, gauge and action structure \cite{dirac1928}, not of the half-twist alone. The anomalous moment, radiative shifts and transition amplitudes test the full interacting version of that structure. In a gauge-covariant quantum reduction, vertex and propagator are linked by the Ward--Takahashi relation \cite{ward1950,takahashi1957}
+\begin{equation}
+\ell_\mu\Gamma^\mu(k+\ell,k)=S^{-1}(k+\ell)-S^{-1}(k),\label{eq:ward}
+\end{equation}
+in unit-coupling convention. It is a stringent correspondence criterion connecting source, spectral shifts and gauge consistency. The fixed-furl kernel \eqref{eq:selfkernel} supplies a finite reciprocal causal structure on which these quantities can be computed once the charged-state and gauge maps exist. It is not a quantized loop integral and not a derivation of \eqref{eq:ward} for the primitive state.
+
+\begin{correspondence}[Anomalous moment]\label{corr:schwinger}
+The first-order QED anomaly $a_e=\alpha/(2\pi)=0.00116141$ \cite{schwinger1948} differs from the measured $a_e=0.00115965218059(13)$ \cite{fan2023} by a relative $1.5\times10^{-3}$, the size of the higher-order terms computed in standard QED \cite{aoyama2019}. The relation is an external shell result, not an AWUT operator.
+\end{correspondence}
+
+\section{Bound routing and the hydrogenic spectrum}\label{sec:hydrogen}
+
+The shared throat, the fixed-furl coupling and the surrounding host define the realized routing basin. Bound routing is a spectral problem: the state space, generator, action scale and normalizability conditions determine the levels. Observed orbitals are stationary routing densities or interaction histories, not an extended electron body.
+
+\begin{remark}[Boundedness does not quantize]\label{rem:helmholtz}
+A weak-index scalar wave equation $\nabla^2\Psi+k^2(\mathbf x)\Psi=0$ does not select discrete frequencies from boundedness alone. Free space has the regular bounded solution $\sin(kr)/r$ for every $k>0$; it is not square-integrable on three-dimensional space. The spectral condition that defines binding is normalizability in the correct domain.
+\end{remark}
+
+\begin{theorem}[Hydrogenic spectrum]\label{thm:hydrogen}\status{effective correspondence; exact within the shell}
+If the interface has the Coulomb limit $V(r)=-C_e/r$ and the charged-state kinetic operator reduces to the nonrelativistic quantum shell \cite{schrodinger1926}, the two-body relative problem
+\begin{equation}
+\Bigl[-\frac{\hbar^2}{2\mu_H}\nabla^2-\frac{C_e}{r}\Bigr]\Psi=E\Psi,\qquad \mu_H=\frac{m_em_p}{m_e+m_p},
+\end{equation}
+on the square-integrable regular domain has bound levels
+\begin{equation}
+E_n=-\frac{\mu_Hc^2\alpha^2}{2n^2},\qquad a_H=\frac{\hbar}{\mu_Hc\alpha},\qquad n=1,2,\dots\label{eq:bohr}
+\end{equation}
+\end{theorem}
+\begin{proof}
+With $a_H=\hbar^2/(\mu_HC_e)$, $E_H=\mu_HC_e^2/\hbar^2$ and $r=a_H\rho$ the equation becomes $[-\tfrac12\nabla_\rho^2-1/\rho]\Psi=(E/E_H)\Psi$. Separate $F_l(\rho)Y_{lm}$ and write $E/E_H=-\lambda^2/2$. The radial equation $F''+\tfrac2\rho F'+(-\lambda^2+\tfrac2\rho-\tfrac{l(l+1)}{\rho^2})F=0$ becomes, with $z=2\lambda\rho$ and $F=z^l\ee^{-z/2}P(z)$, $zP''+(2l+2-z)P'+(1/\lambda-l-1)P=0$. The regular series has $a_{j+1}=\frac{j-(1/\lambda-l-1)}{(j+1)(j+2l+2)}a_j$; a nonterminating series grows like $\ee^{z}$, so normalizability requires $1/\lambda-l-1=n_r\in\{0,1,\dots\}$, whence $\lambda=1/n$ with $n=n_r+l+1$.
+\end{proof}
+
+The label $n$ belongs to atomic routing, not to lepton families. Symbolic insertion of $\ee^{-\rho}$, $(2-\rho)\ee^{-\rho/2}$ and $\rho\,\ee^{-\rho/2}$ gives zero residual. Transition frequencies are $\nu_{if}=\frac{\mu_Hc^2\alpha^2}{2h}\bigl(n_f^{-2}-n_i^{-2}\bigr)$ (\cref{fig:spectrum,fig:atom,fig:orbital3d}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{20_spectrum.pdf}
+\caption{\FScalc Leading Coulomb bound-level ladder $E_n=-E_H/(2n^2)$ and selected transitions (\cref{thm:hydrogen}), with $E_H=\mu_Hc^2\alpha^2$ the hydrogenic energy unit, $\mu_H$ the reduced mass and $a_H=\hbar/(\mu_Hc\alpha)$ the reduced-mass Bohr radius; one mass, action and charge map sets both scales. Fine and radiative structure are not represented.}\label{fig:spectrum}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{19_atom.pdf}
+\caption{\FScalc Hydrogenic effective-shell comparison from the normalized $1s$, $2s$ and $2p$ modes: radial probability densities and meridional sections of the $1s$ and $2p$ densities. These are routing-state observables, not a material electron shape.}\label{fig:atom}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.92\linewidth]{27_orbital_3d.pdf}
+\caption{\FScalc Isodensity surfaces of the hydrogenic $1s$ and $2p$ modes at 15\% of each state's peak density; lengths in the reduced-mass Bohr scale. These are effective comparison states, not a solved microscopic routing state.}\label{fig:orbital3d}
+\end{figure}
+
+\begin{proposition}[One dependency chain]\label{prop:chain}\status{exact identity}
+With $\hbar$ and $c$ fixed,
+\begin{equation}
+\begin{gathered}
+d\ln\mu_H=\frac{m_p}{m_e+m_p}d\ln m_e+\frac{m_e}{m_e+m_p}d\ln m_p,\\
+d\ln a_H=-d\ln\alpha-d\ln\mu_H,\qquad d\ln\abs{E_n}=2d\ln\alpha+d\ln\mu_H .
+\end{gathered}
+\end{equation}
+\end{proposition}
+
+Mass, coupling and the whole leading spectrum are therefore linked by one dependency and cannot be corrected independently; finite-difference checks reproduce the identities to $10^{-20}$. Fine and hyperfine splittings, Lamb shifts, widths, intensities and ionization thresholds do not follow from the leading Coulomb eigenvalues alone. With the physical vertex frozen, one coupled-state, action and radiative-return calculation must be compared with all of them.
+
+\section{Fine structure, hyperfine structure, Lamb shift, isotopes and line strengths}\label{sec:shell}
+
+The standard Dirac, Fermi and QED shells can be evaluated with measured inputs. Doing so does not produce AWUT predictions. It does measure the size of the structure that the native vertex must reproduce, and it exposes the arithmetic. \Cref{tab:shell} collects the results computed by the release script from CODATA 2022 inputs \cite{codata2022}.
+
+\begin{table}[t]
+\centering\small
+\caption{Effective-shell correspondences evaluated with CODATA 2022 inputs. Every row uses measured $\alpha$, masses and $\hbar$; none is a native prediction. The residual column is the part left to radiative, recoil and nuclear-structure physics.}\label{tab:shell}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Effective shell & Comparison and residual\\
+\midrule
+$1S$--$2S$, Bohr with $\mu_H$ & $2\,466\,038\,423.7$ MHz & $-9.32\times10^{-6}$ vs \cite{parthey2011}\\
+$1S$--$2S$, Dirac with $\mu_H$ & $2\,466\,068\,518.6$ MHz & $+2.88\times10^{-6}$ vs \cite{parthey2011}\\
+$2P_{3/2}$--$2P_{1/2}$, Dirac & $10\,943.688$ MHz & fine-structure interval\\
+$2S_{1/2}$--$2P_{1/2}$, Dirac & $0$ (exact degeneracy) & Lamb shift $\approx1057.8$ MHz \cite{lamb1947,lundeen1981}\\
+$1S$ hyperfine, Fermi with $\mu_H$ & $1418.840$ MHz & with $(1+a_e)$: $1420.485$ MHz\\
+$1S$ hyperfine with $(1+a_e)$ & $1420.485$ MHz & $+5.6\times10^{-5}$ vs \cite{hellwig1970}\\
+$a_e$, first order & $\alpha/2\pi=0.00116141$ & $1.5\times10^{-3}$ vs \cite{fan2023}\\
+H--D $1S$--$2S$ isotope shift & $671.007$ GHz & reduced mass only\\
+Muonic H reduced mass & $185.841\,m_e$ & contact weight $\times6.43\times10^{6}$\\
+$A(2p\to1s)$ & $6.2649\times10^{8}\ \mathrm s^{-1}$ & $(2/3)^8\alpha^5\mu_Hc^2/\hbar$\\
+$f(1s\to2p)$ & $2^{13}/3^9=0.41620$ & exact dipole matrix element\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fine structure.} The Dirac point-Coulomb levels \cite{dirac1928} with leading reduced-mass scaling give the $2P_{3/2}$--$2P_{1/2}$ interval $10\,943.688$ MHz and reduce the $1S$--$2S$ residual from $-9.3\times10^{-6}$ (Bohr) to $+2.9\times10^{-6}$. The remainder is radiative.
+
+\paragraph{Lamb shift.} The Dirac shell leaves $2S_{1/2}$ and $2P_{1/2}$ exactly degenerate. The measured splitting of about $1057.8$ MHz \cite{lamb1947,lundeen1981}, first explained as a radiative self-interaction \cite{bethe1947}, is the clearest single test of the self-history kernel \eqref{eq:selfkernel}: a native calculation must produce the splitting from the same vertex that produces the static Coulomb limit and the anomalous moment, with no separate constant.
+
+\paragraph{Hyperfine structure.} The Fermi contact formula \cite{fermi1930} with reduced mass gives $1418.840$ MHz; including the electron anomaly gives $1420.485$ MHz, $5.6\times10^{-5}$ above the hydrogen-maser value \cite{hellwig1970}. The remainder belongs to higher-order radiative, recoil and proton-structure terms, which the native vertex must supply. Because the contact interaction samples the density at the proton, the hyperfine splitting is the atomic observable most directly sensitive to the throat's realized structure.
+
+\paragraph{Isotopes and lepton substitution.} Replacing the proton by the deuteron changes only the reduced mass in the leading shell, giving a $1S$--$2S$ isotope shift of $671.007$ GHz; nuclear size, recoil and radiative corrections are excluded. Replacing the electron by the muon raises the reduced mass to $185.841\,m_e$ and the contact weight $\abs{\psi(0)}^2$ by $(\mu_{\mu p}/\mu_H)^3=6.43\times10^6$. This is why muonic hydrogen measures the proton charge radius so sharply \cite{pohl2010}. In AWUT the same throat must be probed by both leptons with the same vertex; one realized proton structure must account for both the electronic and muonic data.
+
+\paragraph{Line strengths.} The dipole matrix element $\abs{\langle1s\vert z\vert2p_0\rangle}^2=2^{15}/3^{10}\,a_H^2$ (verified by quadrature) gives the oscillator strength $f(1s\to2p)=2^{13}/3^9$ and the spontaneous rate $A(2p\to1s)=(2/3)^8\alpha^5\mu_Hc^2/\hbar=6.2649\times10^8\ \mathrm s^{-1}$. In AWUT a transition is a reciprocal exchange through the furl into an outgoing time-rail organization; the rate must follow from the resolvent \eqref{eq:resolvent} once the observable map exists.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{33_hydrogen_shell.pdf}
+\caption{\FSdata Hydrogen against the effective shell (\cref{tab:shell}). (A) The $n=2$ manifold in the Dirac shell, which leaves $2S_{1/2}$ and $2P_{1/2}$ degenerate, against the measured Lamb splitting. (B) Relative residuals $\abs{\text{shell}-\text{measured}}/\text{measured}$ on a logarithmic scale: the $1S$--$2S$ interval from the Bohr levels with reduced mass $\mu_H$ and from the Dirac levels; the $1S$ hyperfine splitting (HFS) from the Fermi formula multiplied by $1+a_e$, with $a_e$ the electron magnetic anomaly; the Schwinger term $\alpha/2\pi$ against measured $a_e$; and the Lamb splitting, which the Dirac shell leaves entirely (residual 100\%). Every bar uses measured inputs; the residuals measure what radiative, recoil and structure physics must supply.}\label{fig:hshell}
+\end{figure}
+
+\paragraph{Scattering.} In the Coulomb limit the Born amplitude of a screened potential converges, as the screening vanishes, to the Rutherford cross-section $d\sigma/d\Omega=(C_e/4E)^2\sin^{-4}(\theta/2)$; the release script verifies this to $10^{-12}$. Elastic and inelastic scattering at higher momentum transfer probe the realized structure of the proton, which is the subject of the next section.
+
+\section{Hadronic, scattering and chiral constraints}\label{sec:qcd}
+
+Quantum chromodynamics and the electroweak theory are the established descriptions of the strong and weak interactions, confirmed across many decades of energy. The gauge group $SU(3)_C\times SU(2)_L\times U(1)_Y$, its chiral matter content, colour confinement, spin--statistics, the Born rule and the absolute QED vertex lie outside the derivations of this edition. M2 unitarity and the oriented incidence complex are structural ingredients compatible with them. The following measured facts are therefore constraints that every AWUT correspondence meets or fails; they are not inputs to the native structure.
+
+\begin{enumerate}
+\item \emph{Pointlike spin-$\tfrac12$ constituents.} Deep inelastic electron--proton scattering shows approximate scaling of the structure functions \cite{bloom1969,breidenbach1969}, and the Callan--Gross relation $F_2=2xF_1$ \cite{callan1969} identifies the hard scatterers as spin-$\tfrac12$. The quark model \cite{gellmann1964} organizes the hadron spectrum. The three Red wells are not automatically quarks: a correspondence must produce the momentum-transfer dependence of the elastic form factors, the transition to scaling, and $F_2\simeq2xF_1$ from the three-well-plus-throat structure, not only a count of three.
+\item \emph{Scale-dependent coupling.} The strong coupling decreases logarithmically at large momentum transfer \cite{gross1973,politzer1973}. Any effective strong coupling obtained from the throat must run in this way; in AWUT such running originates in the SGH scale covariance of \cref{ch:sgh}, and the running law must follow from the generated state.
+\item \emph{Confinement and the hadron spectrum.} No isolated fractional charge is observed; confinement is understood in lattice gauge theory \cite{wilson1974}, and lattice QCD reproduces the light hadron masses from very few inputs \cite{durr2008}. The throat theorem (\cref{thm:rank}) shows that a static throat needs at least three centres; persistence, the absence of free wells and the spectrum (proton, neutron, $\Delta$, mesons) must be produced dynamically.
+\item \emph{Chirality and parity violation.} The weak interaction violates parity \cite{wu1957} and couples to one handedness; the electroweak theory \cite{glashow1961,weinberg1967} predicted the $W$ and $Z$ bosons, which were observed \cite{arnison1983}, and the scalar boson \cite{atlas2012,cms2012}. The mirror pair of \cref{def:mirror} supplies a structural chirality label; the selection of the weakly coupled handedness must come from the M6-to-M5 generator.
+\item \emph{Neutrino mass.} Atmospheric neutrino oscillation \cite{fukuda1998} requires nonzero neutrino mass splittings; the neutral time-rail candidate of \cref{hyp:neutrino} must reproduce them.
+\item \emph{Proton size.} The proton charge radius is fixed by electronic and muonic hydrogen \cite{pohl2010,codata2022}. A historical relation of the form $4\hbar c/r_p$ gives $937.861$ MeV with $r_p=0.8416045478$ fm and $938.814$ MeV with the CODATA radius, against $m_pc^2=938.272$ MeV; it is retained as a regression (\cref{s:historical}) and has no derivational standing.
+\end{enumerate}
+Particle properties used in comparisons are taken from the Review of Particle Physics \cite{pdg2024}. These constraints are joint: a correspondence that satisfies one by adjusting what governs another has not met them.
+
+\section{Historical constructions kept apart}\label{sec:atomic_qed-9}
+
+Earlier contact-counting arithmetic is retained only as a regression record, because correcting arithmetic is not the same as deriving physics. Two historical counts, $N_{\rm snap}=18655553/1098240$ and $N_{\rm gate}=339199/19968$, differ by $-49/137280$; inserted in the same historical formula they give $\alpha^{-1}=137.03315$ and $137.03600$. They are different, and selecting one by agreement with measurement is not valid. Planck Stop is a boundary of admissibility, never a slot counter. These constructions and the historical lepton-mass, proton-radius, Lamb and hyperfine calibrations are documented in \cref{s:historical} and are not combined with the present normalization.
+
+\section{Validation, units and the atomic release criterion}\label{sec:atomic_qed-10}
+
+The common chain is: the exclusive realized-contact ledger, the fixed-furl closure, the absolute-energy and signed-source maps, the causal self-history with one reciprocal vertex, and the spectral observable map. Its transfer, averaging and memory identities are exact (\cref{s:atomic,s:shell,s:records}). The Coulomb, Lorentz, gauge and spectral mathematics states its effective-shell correspondence with explicit domains. One physical realization and one energy--action calibration must govern rest energies, electric charge, magnetic response, the fine-structure coupling and the bound-state and radiative observables. This is one coupled test of the contact law, not five opportunities to fit five measurements; the target is the whole established atomic and QED evidence, including observables never used in selecting the physics.
+
+\paragraph{Dependency links.} \Cref{thm:selfhistory} rests on \cref{thm:svd} and \cref{prop:kappa}; \cref{prop:sghkernelcov} on \cref{thm:selfhistory} and \cref{prop:sghframe}; \cref{thm:hydrogen} on \cref{prop:coulomb} and \cref{corr:Ce}; \cref{sec:qcd} constrains \cref{sec:throat,sec:neutron}; the routing basis is used in \cref{ch:nuclear}. Status follows the weakest parent: everything numerical in \cref{tab:shell} is effective correspondence.

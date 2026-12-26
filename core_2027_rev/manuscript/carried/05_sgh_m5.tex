@@ -1,0 +1,429 @@
+\chapter{Scale--gradient--history and realized geometry}\label{ch:sgh}
+\carriednote{The normalized stiffness is replaced by unnormalized moments (Core, Equation~\ref{C:eq:moments}). The isotropic limit is unique only within the stated class of symbols.}
+
+\begin{chapterguide}
+\guideitem{Motivation}{A finite universe cannot be described by resolving every event. A coarse description must preserve the same ledger and every correlation that affects its observables, while the organization it describes moves and changes. Separately, the realized engine needs a geometry, a dimensional energy form and a reciprocal work ledger: that is the role of M5.}
+\guideitem{Results}{The exact coherent-matrix evolution under aggregation (generator--state covariance and measure transport); directional moments and their limits; exact isometric subdivision; the hierarchical variance theorem with its between-history mismatch term; finite-resolution certificates for retention and grouped transfer, and the information a coarse description must carry; the transported SGH balance, one law for every native observable of a moving organization; the exact rule by which its correlations are generated from finer history and from gradients across scale; the common frame that coherent averages require; energy-metric transport; the Reynolds balance; the reciprocal wave-action force; the orientation derivative of a moving boundary; a staggered realization with an exact local current and a strict stability bound; uniqueness of isotropic continuous Blue; harmonic uniqueness of the settled exterior; the scaling of action normalization and units.}
+\guideitem{Dependencies}{Uses \cref{ch:engine,ch:psce}. Supplies collective accounting to every sector, the host wave used by the photon rail (\cref{ch:leptons}) and electrodynamics (\cref{ch:em}), and the settled exterior used by matter (\cref{ch:matter}) and gravity (\cref{ch:gravity}).}
+\end{chapterguide}
+
+\section{What SGH means}\label{sec:sgh_m5-1}
+
+SGH stands for \emph{scale, gradient and history} of the same realized organization. It is not an extra interaction and not a mandate to resolve infinitely fine events. A description appropriate to a scale may carry coarse statistics instead of microscopic trajectories, provided those statistics predict the relevant observable and retain the finite ledger. Covariance is carried through every aggregation.
+
+Two elementary facts show why scalar averages are insufficient. First, for a declared spherical native of radius $a$ in a settled exterior, the harmonic solution with $\chi(a)=\phi_0$ and vanishing far boundary is $\chi/\phi_0=a/r$; in an auxiliary Brownian model this is also the first-hit probability, but that is a conditional gradient representation, not a microscopic stochastic law or a derivation of gravity. Second, marginal populations do not determine coherent output: $(1,1)^\T/\sqrt2$ and $(1,-1)^\T/\sqrt2$ have identical populations but entirely different output through the symmetric row.
+
+\section{Coherent aggregation}\label{sec:sgh_m5-2}
+
+For an ensemble of disjoint histories carry common-space coherent matrices $C_j=Z_jZ_j^{\dagger}$ and $C=\sum_jI_jC_j$. Each $C_j$ is positive semidefinite and $\Tr C=\sum_jI_j$ for normalized local states.
+
+\begin{theorem}[SGH coherent-matrix identity]\label{thm:sgh}\status{exact identity}
+For differentiable weights $I_j$ and local dynamics $\dot Z_j=K_jZ_j$, with $\bar K=\sum_jI_jK_j$ for normalized weights,
+\begin{equation}
+\dot C=[\bar K,C]+\sum_jI_j\,[K_j-\bar K,\,C_j]+\sum_j\dot I_jC_j .\label{eq:sgh}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$\dot C_j=K_jC_j+C_jK_j^{\dagger}=[K_j,C_j]$ by skew-adjointness. Then $\dot C=\sum_j(I_j[K_j,C_j]+\dot I_jC_j)$; add and subtract $\sum_jI_j[\bar K,C_j]=[\bar K,C]$.
+\end{proof}
+
+The first term is common skew-adjoint propagation; the second is the generator--state correlation; the third is measure transport, which cancels for equivalent redistribution of an identical history. No assumption of independent microscopic noise is used. For a fixed common generator and fixed weights $\dot C=[K,C]$ exactly. Every quadratic ensemble observable of a common operator $Q$ reduces to $\Tr(QC)$. In 128 complex common-space controls the rate error is $5.8\times10^{-11}$ and the trace residual $4.5\times10^{-16}$; discarding the correlation and transport terms produces a maximum rate error of $0.777$ in the matched tests. The identity is a coarse dynamical statement, not a probability postulate or a measurement rule.
+
+\section{Directional moments}\label{sec:sgh_m5-3}
+
+After SPACE exists, let $\nu_e$ be unit spatial directions of the realized contacts. Define the opposed and compatible moments
+\begin{equation}
+P=\sum_eq_ep_e\,\nu_e\nu_e^\T,\qquad M=\sum_eq_ew_e\,\nu_e\nu_e^\T,\qquad W_c=\Tr M.\label{eq:PM}
+\end{equation}
+The scalar capacity is exactly $S=\mu+\Tr P$. In the unit directional-row realization $A^{\dagger} A=M$; rows representing finite displacements must include squared lengths. Both tensors transform covariantly under a common orthogonal frame change, and isotropic directions give $M=(W_c/3)\mathbb 1$.
+
+\begin{example}[What a second moment cannot see]
+Six axial directions and eight cube diagonals both have second moment $\mathbb 1/3$, yet their fourth moments along one axis are $1/3$ and $1/9$. A finite bond dispersion $\omega^2=6\langle1-\cos(k\cdot\nu)\rangle$ distinguishes them at higher order. An equal planar $120^\circ$ triad has normalized moment eigenvalues $(0,\tfrac12,\tfrac12)$ and cannot select its own threefold orientation from that moment.
+\end{example}
+
+\begin{proposition}[Isometric subdivision]\label{prop:isometric}\status{exact identity}
+Let $J$ be an isometric embedding, $J^{\dagger} J=\mathbb 1$, and $A'=JA$. With $E=\diag(\mathbb 1,J)$, $K(A')E=EK(A)$ and hence $e^{hK(A')}E=Ee^{hK(A)}$.
+\end{proposition}
+\begin{proof}
+$K(A')E=\begin{pmatrix}0&-A^{\dagger} J^{\dagger} J\\ JA&0\end{pmatrix}=\begin{pmatrix}0&-A^{\dagger}\\ JA&0\end{pmatrix}=EK(A)$; exponentiate.
+\end{proof}
+Exact equivalent subdivision therefore preserves both ledger and coherent transfer instead of manufacturing new independent realizations from mathematical slices. Unnormalized exposure moments and unnormalized coherent matrices sum associatively through levels of aggregation. Coherent variance may stay finite for many objects; cancellation follows from actual correlations, not from object count.
+
+\section{The hierarchical variance theorem}\label{sec:hvar}
+
+Use the collective ledger of \cref{thm:joint}. Consider disjoint subhistories $G_i$ with exposures $\mathcal U_i$, weights $\omega_i=\mathcal U_i/\sum_i\mathcal U_i$, $H_i=\langle X^2\rangle_i$, $L_i=\bar R_i-D_i$ and $\lambda_i=L_i/H_i$ for $H_i>0$. For $H_i=0$ set $L_i=0$ and $\lambda_i=0$ solely for terms multiplied by $H_i$. Combine $H=\sum\omega_iH_i$, $L=\sum\omega_iL_i$ and $\lambda=L/H$ for $H>0$.
+
+\begin{theorem}[Hierarchical variance]\label{thm:hvar}\status{exact identity}
+\begin{equation}
+\boxed{\mathcal V_{\rm combined}=\sum_i\omega_i\mathcal V_i+\sum_i\omega_iH_i(\lambda_i-\lambda)^2.}\label{eq:hvar}
+\end{equation}
+All terms are nonnegative. If the combined turning rate vanishes the second term is zero and the undivided identity gives the same result.
+\end{theorem}
+\begin{proof}
+Direct expansion gives $\sum_i\omega_iH_i(\lambda_i-\lambda)^2=\sum_{H_i>0}\omega_iL_i^2/H_i-L^2/H$. Each subhistory obeys $\bar R_i+L_i^2/H_i+\mathcal V_i=1$, and the combined history obeys $\bar R+L^2/H+\mathcal V_{\rm combined}=1$ with $\bar R=\sum\omega_i\bar R_i$. Subtract the weighted sum of the first from the second.
+\end{proof}
+
+The second term is the \emph{between-history mismatch}: the exact ledger price of replacing locally resolved orientation and retention responses by a common projected response. This is why scale matters. Enlarging a description cannot erase the mismatches among its constituents; it can change the effective variance while preserving the total ledger. The theorem does not assert monotonic growth of pointwise variance under arbitrary spatial transformations and does not supply a probability measure. Its computation uses only additive moments (exposure, $\int R\,du$, $\int X^2du$, $\int n'^\T b\,du$, $\int v^2du$, $\int\norm b^2du$ and endpoint fluxes), so grouping is associative before any quotient is formed, and refining a numerical mesh cannot create participation.
+
+\begin{example}[Analytic three-history mixture]\label{ex:mixture}
+Mix one zero-turn history and two persistent steady responses. The theorem gives within-history residual $1/3$, between-history residual $0.2062706271$ and combined residual $0.5396039604$, with no division by zero (\cref{fig:hierarchy}). For a phase-sensitive observable $F$ the correct coarse output is the mean of $F$ on the joint state, not $F$ at separate means: variables with identical marginal mean and variance can have cross moment $+1$ or $-1$.
+\end{example}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{07_hierarchy.pdf}
+\caption{\FScalc Price of coarse-graining (\cref{ex:mixture}). (A) Exact variance decomposition of the three-history mixture (\cref{thm:hvar}): within-history residual $1/3$, between-history residual $0.2063$, combined residual $0.5396$. (B) Two inputs with equal marginal shares give quadratic output $1$ or $0$ through the symmetric row, according to whether their amplitudes have the same sign, $(1,1)/\sqrt2$ ($+$ state), or opposite signs, $(1,-1)/\sqrt2$ ($-$ state): equal marginal shares do not determine coherent output.}\label{fig:hierarchy}
+\end{figure}
+
+Electromagnetic work contains products of fields and currents, nuclear contacts contain orientation products, and gravitational transport contains both source and path responses. Their joint statistics cannot be inferred from the scalar retained share alone. The same ledger rule propagates to every sector while respecting their different observable maps. The three-phase result of \cref{prop:cyclic} is an explicit example in which the symmetric projection $P/2$ and the oriented projection $J/2$ survive coarse-graining with different symmetry.
+
+\paragraph{Executed joint verification.} Twenty-four simultaneously active histories following the same M1--M4 kernel, with different declared coupling and memory rates and bounded correlated direction modulation (a numerical stress input, not a contact-formation law), were integrated and frozen before any comparison. Across 256 random regroupings the identity \eqref{eq:hvar} holds to $2.7\times10^{-16}$. The combined residual is $0.3825773244$, of which $0.3814602780$ is within-history and $0.0011170464$ between-history; the exposure-average retained share is $0.3505702635$; the maximum ledger deviation is $4.4\times10^{-9}$ and the largest M1 opposed load $0.0185$. These are normalized verification outputs, not particle abundances or cosmic densities.
+
+\subsection{A conservative universe computation}
+
+A conservative implementation can maintain this ledger as a hierarchy. Each realized object or interface record carries its genealogy, a disjoint ledger identifier, pending and realized amplitudes, orientation, contact map, phase and memory histories, ledger weights, geometry and dimensional work form. Every admission transfers participation from its actual parent reservoir; every removal returns it or records its physically defined continuation. The aggregation layer carries extensive moments and correlations instead of renormalizing each object into a fresh universe. An autonomous computation takes as input the physical generation law for the initial record (M6) and the physical update law for new contacts, orientation, work and material response (M5); a plausible numerical geometry is a test history, and the derived geometry is the one those laws generate. The certificates of \cref{sec:finiteres} fix how finely the record is kept.
+
+\section{Finite resolution}\label{sec:finiteres}
+
+A finite universe is described at finite resolution. SGH therefore never requires histories to be subdivided without limit. It requires a certificate: a computable bound on the error that a coarse description makes in a declared observable. When the certificate is below the tolerance, the description is complete for that observable.
+
+\begin{definition}[Finite-resolution criterion]\label{def:finiteres}
+Let admitted histories carry disjoint nonnegative weights $w_i$ with $\sum_iw_i=1$, and let a grouping replace each group of histories by a coarse representative. For an observable $F$ with declared tolerance $\varepsilon>0$, a \emph{certificate} is a number $B$, computed from the group data, with $\abs{F_{\rm fine}-F_{\rm coarse}}\le B$. The grouping \emph{resolves} $F$ at tolerance $\varepsilon$ when $B\le\varepsilon$. Subdivision beyond a resolving grouping changes $F$ by at most $\varepsilon$.
+\end{definition}
+
+The weights $w_i$ are a bookkeeping distribution inside the one finite ledger, not a collection of universes. They are distinct from the turning-projection weights $\omega_i$ of \cref{thm:hvar}, and they become energy weights only through a stated measure map. A tolerance is a numerical or measurement requirement, not a constant of the theory.
+
+\begin{theorem}[Retention at finite resolution]\label{thm:retentionbound}\status{exact inequality}
+Let the aligned exposure $U$ take the values $u_i$ with weights $w_i$, mean $m$ and variance $s^2$, and let $R(u)=\sech^2u$ (\cref{thm:ringdown}). Then
+\begin{equation}
+\bigl|\langle R(U)\rangle-R(m)\bigr|\le\min\Bigl(1,\;s^2,\;\frac{4s}{3\sqrt3}\Bigr),\label{eq:retentionbound}
+\end{equation}
+and the realized share $O=1-R$ obeys the same bound. If the histories form groups $g$ with weights $W_g$, group means $m_g$ and within-group variances $s_g^2$, then $\bigl|\langle R(U)\rangle-\sum_gW_gR(m_g)\bigr|\le\sum_gW_gs_g^2$, which never exceeds $s^2$. The constant of the variance bound is sharp.
+\end{theorem}
+\begin{proof}
+$R'=-2R\tanh u$ and $R''=4R-6R^2$. Since $0<R\le1$, $-2\le R''\le\tfrac23$, so $\abs{R''}\le2$, and $\max\abs{R'}=4/(3\sqrt3)$ at $\abs{\tanh u}=1/\sqrt3$. Expanding $R$ about $m$ with the Lagrange remainder, the linear term averages to zero and the remainder is at most $\tfrac12\cdot2\,(U-m)^2$ in magnitude; averaging gives $s^2$. The Lipschitz bound and $\langle\abs{U-m}\rangle\le s$ give $4s/(3\sqrt3)$, and two values in $[0,1]$ differ by at most $1$. Applying the variance bound in each group gives the grouped form, and the within-group variance is at most the total variance. For equal weights on the admissible exposures $U=\{0,2s\}$, with mean $s$ and variance $s^2$, the error is $s^2-\tfrac{14}{3}s^4+O(s^6)$, so its ratio to $s^2$ tends to $1$ as $s\to0$. The complete argument is in \cref{s:finiteres}.
+\end{proof}
+
+For aligned retention the stopping rule is therefore explicit: a grouping whose within-group exposure variance is below the tolerance on the realized share resolves that share. For the two-sided coherent exchange of \cref{thm:twosided} the general bound below applies, not the pure-pending formula $\sech^2u$.
+
+\begin{theorem}[Grouped transfer at finite resolution]\label{thm:groupedm2}\status{exact identity and inequality}
+Let admitted histories have normalized M2 states $Z_i$ with $\dot Z_i=K_iZ_i$, $K_i=K(A_i)$ as in \cref{thm:norm}, fixed weights $w_i$ and a common comparison basis. Set $\rho_i=Z_iZ_i^{\dagger}$, $\bar\rho=\sum_iw_i\rho_i$, $\bar K=\sum_iw_iK_i$, $\sigma_K^2=\sum_iw_i\norm{K_i-\bar K}_F^2$ and $\sigma_\rho^2=\sum_iw_i\norm{\rho_i-\bar\rho}_F^2$. Then
+\begin{equation}
+\dot{\bar\rho}=[\bar K,\bar\rho]+\mathcal C,\qquad \mathcal C=\sum_iw_i\,[K_i-\bar K,\;\rho_i-\bar\rho],\qquad \norm{\mathcal C}_F\le2\sigma_K\sigma_\rho .\label{eq:groupedm2}
+\end{equation}
+If $\rho_c$ solves $\dot\rho_c=[\bar K,\rho_c]$ with $\rho_c(0)=\bar\rho(0)$, then
+\begin{equation}
+\norm{\bar\rho(t)-\rho_c(t)}_F\le2\int_0^t\sigma_K(s)\,\sigma_\rho(s)\,ds,\label{eq:duhamelbound}
+\end{equation}
+and for every fixed observable operator $Q$ the error of $\Tr(Q\bar\rho)$ is at most $\norm{Q}_F$ times this bound.
+\end{theorem}
+\begin{proof}
+By skew-adjointness $\dot\rho_i=[K_i,\rho_i]$. Averaging and subtracting $[\bar K,\bar\rho]$ gives $\mathcal C$, because the cross terms $\sum_iw_i[K_i-\bar K,\bar\rho]$ and $\sum_iw_i[\bar K,\rho_i-\bar\rho]$ vanish. The bound on $\mathcal C$ follows from $\norm{[X,Y]}_F\le2\norm X_F\norm Y_F$ and the weighted Cauchy--Schwarz inequality. The error $E=\bar\rho-\rho_c$ obeys $\dot E=[\bar K,E]+\mathcal C$ with $E(0)=0$. Duhamel's formula writes $E(t)$ as the integral of $\mathcal C(s)$ conjugated by the unitary propagator of $\bar K$, which preserves the Frobenius norm. Finally $\abs{\Tr(QE)}\le\norm Q_F\norm E_F$.
+\end{proof}
+
+\Cref{eq:groupedm2} is \cref{thm:sgh} at fixed weights, written for second moments. Its covariance term carries the signed, phase-sensitive history that a scalar average discards. Moving weights add the measure-transport term of \eqref{eq:sgh}.
+
+\begin{corollary}[Constant generators]\label{cor:constantgen}\status{exact inequality}
+If every $K_i$ is constant,
+\begin{equation}
+\norm{\bar\rho(t)-\rho_c(t)}_F\le\min\bigl(2t\sigma_K,\;2t\sigma_K\sigma_\rho(0)+2t^2\sigma_K^2\bigr).\label{eq:constantgen}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Each fine conjugation differs from the common conjugation by at most $2t\norm{K_i-\bar K}_F$, since $\norm{\rho_i}_F=1$. Centering is an orthogonal projection in the weighted Frobenius space, so $\sigma_\rho(t)\le\sigma_\rho(0)+2t\sigma_K$; also $\sigma_\rho\le1$. Insert both bounds in \eqref{eq:duhamelbound}.
+\end{proof}
+
+The certificate of \cref{cor:constantgen} needs only the initial spread of states and the spread of generators. A grouping is refined only where its certificate exceeds the tolerance.
+
+\begin{proposition}[Information carried at finite resolution]\label{prop:identifiability}\status{exact identity (explicit evaluations)}
+\begin{enumerate}[label=(\alph*)]
+\item Equal weights on $U=\{0.5,1.5\}$ and weights $(\tfrac18,\tfrac34,\tfrac18)$ on $U=\{0,1,2\}$ give the same mean $1$ and variance $\tfrac14$, and the mean retentions $0.48357719$ and $0.44881211$.
+\item One realized channel with two pending coordinates, $x(0)=(1,0)$, $y(0)=0$, $q=w=1$ and zero opposition: the rows $B=(1,0)$ and $B=(0,1)$ have equal norm, compliance and ledger, and give the realized shares $\sin^21=0.708073418$ and $0$ at $t=1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Direct evaluation of $\sum_iw_i\sech^2u_i$. (b) With $A=\diag(\sqrt{qw})B=B$, M2 gives $\dot x=-B^{\dagger}y$, $\dot y=Bx$. For $B=(1,0)$ this is $\dot x_1=-y$, $\dot y=x_1$, so $y=\sin t$. For $B=(0,1)$, $Bx(0)=0$ and the state is stationary.
+\end{proof}
+
+The first two exposure moments therefore do not fix the realized share, and the total ledger does not fix it without relative orientation. A coarse description resolves an observable when it carries the joint exposure distribution, or a certified dispersion bound, together with the relative orientation of contact. Both are finite information.
+
+\paragraph{Memory at finite resolution.} M4 has its own coarse-graining law. On the exactly opposed branch of \cref{cor:exposure} ($\theta=\pi$, $\delta=0$, so $p=1$) with constant memory times $\tau_i$, M4 reads $\tau_i\dot w_i=-w_i$, so $w_i(t)=w_i(0)e^{-k_it}$ with $k_i=1/\tau_i$.
+
+\begin{theorem}[Coarse memory rate]\label{thm:memoryscale}\status{exact identity and inequality}
+Let contacts on this branch carry disjoint nonnegative participation weights $a_i$ with $\sum_ia_iw_i(0)>0$, and set $b_i=a_iw_i(0)/\sum_ja_jw_j(0)$. The normalized weighted compliance
+\begin{equation}
+W(t)=\sum_ib_ie^{-k_it},\qquad W(0)=1,
+\end{equation}
+has the coarse memory rate $\kappa=-d\ln W/dt$. With $r_i(t)=b_ie^{-k_it}/W(t)$, so that $r_i\ge0$ and $\sum_ir_i=1$,
+\begin{equation}
+\kappa=\sum_ir_ik_i,\qquad \dot r_i=r_i(\kappa-k_i),\qquad \dot\kappa=-\operatorname{Var}_r(k)=\kappa^2-\sum_ir_ik_i^2\le0.\label{eq:memoryrate}
+\end{equation}
+A single exponential with constant rate is exact on an interval if and only if all rates with $b_i>0$ are equal. With $\bar k=\sum_ib_ik_i$ and $\sigma_k^2=\sum_ib_i(k_i-\bar k)^2$, for $t\ge0$
+\begin{equation}
+0\le W(t)-e^{-\bar kt}\le\min\bigl(1,\;\tfrac12t^2\sigma_k^2\bigr),\label{eq:memorybound}
+\end{equation}
+and for cells $g$ with weights $B_g$, cell means $\bar k_g$ and within-cell variances $\sigma_g^2$, $0\le W(t)-\sum_gB_ge^{-\bar k_gt}\le\sum_gB_g\min(1,\tfrac12t^2\sigma_g^2)$.
+\end{theorem}
+\begin{proof}
+Differentiate $\ln W$, then $r_i$ and $\kappa$. If $W$ is a single exponential on an interval, $\kappa$ is constant there, so $\operatorname{Var}_r(k)=0$ and every contact with $r_i>0$, that is with $b_i>0$, has the same rate; the converse is immediate. For $t,k\ge0$ the function $f(k)=e^{-tk}$ is convex with $0\le f''\le t^2$: Jensen's inequality gives the lower bound, and Taylor's theorem about $\bar k$ with the Lagrange remainder gives $\tfrac12t^2\sigma_k^2$. Since $e^{-\bar kt}>0$ and $W\le1$, the difference is also below $1$. The grouped form applies the bound in each cell. The complete argument is in \cref{s:memoryscale}.
+\end{proof}
+
+The coarse rate is therefore produced by the joint history, not fitted: the slowly relaxing contacts dominate a coarse history more and more, and the rate falls at the variance of the local rates. A coarse memory that appears scale-dependent is not by itself evidence of a different local law; that law, the local $\tau(\ell)$ relation, is a separate input (\cref{prop:exponent}). The weights $b_i$ are bookkeeping weights of the one history, not energy or exposure weights unless a measure map is stated, and coherent subdivision of a contact into parts with the same rate and total weight leaves $W$ unchanged. When the certificate \eqref{eq:memorybound} is below the tolerance the coarse representative is used; otherwise the rate spread is retained or the weighted law is integrated. The theorem holds for constant local rates and common fixed opposition on the admitted interval. Other M4 histories, changing rates or weights, and the creation of contacts need the general kernel of \cref{thm:m4kernel} with transport. A bound on compliance becomes a bound on an observable only through \cref{thm:retentionbound,thm:groupedm2} or an observable-specific certificate.
+
+\paragraph{Scope of the certificates.} The certificates bound the distance between a fine description and its grouping, and they apply at every scale on which the common transfer representation, the weights and the generators are defined. They take the fine description as data: the admitted histories, their weights and their generators. In AWUT those data are the survivor measure produced by the finite Ka history and the joint directional and contact state used by M5 (\cref{def:m5}). Finite-resolution uncertainty and constitutive information are therefore separate quantities: the first is bounded here, and the second is the content of the M6-to-M5 generator (\cref{sec:bridges}). An observable that changes with the state needs its own modulus of continuity. The bounds are smooth-evolution statements and do not by themselves govern the creation of a contact.
+
+\section{SGH as a transported history}\label{sec:sghtransport}
+
+\Cref{thm:sgh} describes one roster at one grouping. A realized organization also moves, and any description of it is read at some resolution. This section gives the single law that contains both: the transported balance of every native observable, and the exact rule by which that balance changes with the scale at which it is read. The proofs are in \cref{sec:p2-5-transport}.
+
+In a realized spatial chart let material contacts carry disjoint weights $I_i$, positions $X_i$, velocities $V_i=\dot X_i$ and native states $z_i$ (coherent state, phase, compliance, wake and orientation). Let $F_i=F(z_i,X_i,t)$ be any differentiable scalar, vector, tensor or coherent-matrix observable, and $\dot F_i$ its full derivative under M2--M5. For a resolution $s=L^2>0$ let $G_s$ be the normalized Gaussian of variance $s$ in each direction, or its periodic counterpart, and set
+\begin{equation}
+\rho_s=\sum_iI_iG_s(x-X_i),\qquad
+\langle F\rangle_s=\rho_s^{-1}\sum_iI_iG_s(x-X_i)F_i,\qquad
+U_s=\langle V\rangle_s .\label{eq:sghmoments}
+\end{equation}
+The length $L$ is the resolution of the description. It is neither the physical contact scale $\ell_e$ of \cref{def:tauscale} nor a time. Admission and removal enter through $S_F=\sum_i\dot I_iG_sF_i$ and $S_1=\sum_i\dot I_iG_s$, as paired terms of the ledger. The covariance is $\operatorname{Cov}_s(V,F)=\langle V\otimes F\rangle_s-U_s\otimes\langle F\rangle_s$.
+
+\begin{theorem}[Transported SGH balance]\label{thm:sghtransport}\status{exact identity}
+Where $\rho_s>0$,
+\begin{equation}
+\begin{gathered}
+\boxed{\rho_s(\partial_t+U_s\cdot\nabla)\langle F\rangle_s
+=\rho_s\langle\dot F\rangle_s
+-\nabla\cdot[\rho_s\operatorname{Cov}_s(V,F)]
++S_F-\langle F\rangle_sS_1,}\\[4pt]
+\partial_t\rho_s+\nabla\cdot(\rho_sU_s)=S_1 .
+\end{gathered}\label{eq:sghtransport}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $\partial_tG_s(x-X_i)=-V_i\cdot\nabla G_s(x-X_i)$, the extensive moment obeys $\partial_t(\rho_s\langle F\rangle_s)+\nabla\cdot(\rho_s\langle V\otimes F\rangle_s)=\rho_s\langle\dot F\rangle_s+S_F$. The case $F=1$ is continuity. Subtract $\langle F\rangle_s$ times continuity and split $\langle V\otimes F\rangle_s=U_s\otimes\langle F\rangle_s+\operatorname{Cov}_s(V,F)$.
+\end{proof}
+The balance holds for any fixed differentiable smoothing kernel. It assumes no equation of state, no viscosity and no random motion: the covariance is generated by the histories themselves.
+
+One observable at a time, the balance is the law of every organized quantity.
+\begin{itemize}
+\item $F=ZZ^\dagger$, in one comparison frame (\cref{prop:sghframe}): $\dot F=[K,F]$, and separating $[\langle K\rangle_s,\langle F\rangle_s]$ leaves the generator--state correlation of \cref{thm:sgh} together with its transport. Integrated over a closed domain at fixed weights, it returns \cref{thm:sgh}.
+\item $F=V$: momentum balance. The velocity dispersion of the streams is an exact stress; the acceleration comes from the reciprocal work of \cref{sec:m5}.
+\item $F=w$ and, at fixed allocation, $F=m/I$: transported compliance and wake.
+\item $F=(q/I)\,w\,nn^\T$ at fixed allocation: the compatible directional moment that sets the wave coefficient of \cref{sec:m5}.
+\end{itemize}
+Participation, phase, orientation, stress and wake are therefore moments of one history. None of them can be given an independent multiplier at galactic or any other scale.
+
+\paragraph{How the description changes with scale.} The Gaussian obeys $G_{s+h}=G_h*G_s$ and $\partial_sG_s=\tfrac12\nabla^2G_s$. For two components $f,g$ at one physical time let $B_s=\rho_s(\langle fg\rangle_s-\langle f\rangle_s\langle g\rangle_s)$. Then
+\begin{equation}
+(\partial_s-\tfrac12\nabla^2)B_s=\rho_s\nabla\langle f\rangle_s\cdot\nabla\langle g\rangle_s ,\label{eq:sghcovscale}
+\end{equation}
+and, from any $s_0>0$,
+\begin{equation}
+\boxed{B_s=\underbrace{G_{s-s_0}*B_{s_0}}_{\text{inherited history}}
++\underbrace{\int_{s_0}^sG_{s-r}*\bigl(\rho_r\nabla\langle f\rangle_r\cdot\nabla\langle g\rangle_r\bigr)dr}_{\text{gradients, accumulated over scale}} .}\label{eq:sghcovintegral}
+\end{equation}
+The three words of the name are the three parts of this formula. A correlation seen at one \emph{scale} is the smoothed correlation inherited from finer \emph{history}, plus the products of \emph{gradients} met on the way (\cref{fig:transport}). With $f=V_a$ and $g=F_b$ it gives the flux covariance of \eqref{eq:sghtransport}. The inherited part is data: crossing streams, phase correlations and unresolved orientations are carried up in scale and are never set to zero.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{35_transported_sgh.pdf}
+\caption{\FScalc Reading one organization at different scales. Two groups of carriers lie side by side along $x$ (unit length: their separation) and move in opposite directions, $V=\pm1$, each group with a small internal spread of speeds. (A) Resolved velocity $U_s=\langle V\rangle_s$ at three resolutions $L=\sqrt s$: the opposed motion is lost from the mean as $L$ grows. (B) The covariance $B_s$ of the velocity with itself at the midpoint, against resolution, starting from $L_0=0.2$. The motion lost from the mean reappears as covariance: the part inherited from $L_0$ spreads out while the part made by gradients takes over, \eqref{eq:sghcovintegral}. Their sum (dark line) equals the covariance computed directly from the carriers (dots). At large $L$ both fall because the same material is spread over more length.}\label{fig:transport}
+\end{figure}
+
+For the positive compatible weight $W_s=G_s*\Tr M$ and constant $D_0$, the resolved directional tensor $D_s=3D_0(G_s*M)/W_s$ obeys
+\begin{equation}
+\partial_sD_s=\tfrac12\nabla^2D_s+\nabla\ln W_s\cdot\nabla D_s,\qquad
+\frac{d}{ds}\int W_s\norm{D_s-D_\infty}_F^2\,dV=-\int W_s\norm{\nabla D_s}_F^2\,dV\le0,\label{eq:sghDscale}
+\end{equation}
+on a periodic or decaying domain, with $D_\infty=3D_0\int M/\int\Tr M$. Smoothing removes resolved spatial variation of direction. It does not make directions isotropic: $D_\infty$ keeps the anisotropy of the whole population, so a coherently oriented system remains oriented at every scale of description.
+
+\paragraph{History travels with its carrier.} At fixed roster the kernel of \cref{thm:m4kernel} moves with the material. With $\Lambda_i(t,u)=\int_u^td\xi/\tau_i(\xi)$,
+\begin{equation}
+M_s(x,t)=\sum_iG_s(x-X_i(t))\Bigl[e^{-\Lambda_i(t,t_0)}m_i(t_0)+\int_{t_0}^te^{-\Lambda_i(t,u)}\frac{q_i(u)p_i(u)}{\tau_i(u)}\,du\Bigr].\label{eq:sghmaterialwake}
+\end{equation}
+The wake is read at the present position $X_i(t)$, not where the opposition occurred. In twelve checks, three histories at four times, this gives the Fourier components of the wake to $1.6\times10^{-7}$; depositing the wake at its past positions is wrong by up to $1.4\times10^{-2}$. For compliance, the coarse rate contains the covariance of the lag $1-p-w$ with $1/\tau$, so one relaxation time for all scales is not in general the coarse M4 law (\cref{thm:memoryscale}).
+
+\paragraph{A complete reciprocal test.} Twenty-four mobile Purple contacts and four Red contacts on a rotor were coupled to 14 wave modes, with retained share, phase, compliance, wake and orientation all evolving under M1--M4 and all forces derived from one wave energy (\cref{sec:p2-5-paddle}). Over twelve pairs of runs, with the coupling of the Red contacts to the wave on or off, the energy ledger closes to $2.3\times10^{-9}$. Leaving out the work of the changing contacts breaks it by $6.9\times10^{-4}$. The overlap of Purple with the rotor pattern rose in five pairs and fell in seven, so reciprocal transport by itself selects no universal preference for a pattern or its gaps. The geometry, inertias, detunings and memory times of this test are declared values.
+
+Across 60 resolution cases drawn from those histories the weighted tensor flow holds to $2.6\times10^{-7}$, the semigroup to $1.3\times10^{-15}$, and the directional variance falls in every case. The integrated covariance \eqref{eq:sghcovintegral} holds to $1.2\times10^{-7}$ in nine cases, and the coherent rate to $9.3\times10^{-9}$ in fifteen.
+
+\paragraph{What resolution cannot choose.} Under $t\mapsto\lambda t$, $a\mapsto a/\lambda$, $\delta\mapsto\delta/\lambda$, $\tau\mapsto\lambda\tau$ the normalized history is unchanged, and the Gaussian semigroup cannot break that symmetry. A resolution $L$ therefore fixes no clock and does not determine the memory exponent of \cref{def:tauscale}. First geometry and calibration belong to M6, and contacts and work to M5. What \eqref{eq:sghtransport} adds is a constraint: whatever they generate must satisfy one balance at every scale.
+
+\subsection{Common frames and effective propagation}\label{sec:sghframes}
+\begin{proposition}[Common-frame transport]\label{prop:sghframe}\status{exact identity}
+Let $\dot Z_i=K_iZ_i$ with $K_i^\dagger=-K_i$, and let a differentiable unitary $T_i$ carry each local state into one fixed comparison space. Then $\widetilde Z_i=T_iZ_i$ obeys $\dot{\widetilde Z}_i=\widetilde K_i\widetilde Z_i$ with
+\begin{equation}
+\widetilde K_i=\dot T_iT_i^\dagger+T_iK_iT_i^\dagger,\qquad \widetilde K_i^\dagger=-\widetilde K_i .\label{eq:sghframe}
+\end{equation}
+Both are unchanged by any moving local basis $Z_i'=G_iZ_i$, $K_i'=\dot G_iG_i^\dagger+G_iK_iG_i^\dagger$, $T_i'=T_iG_i^\dagger$.
+\end{proposition}
+\begin{proof}
+Differentiate $T_iZ_i$ and insert $Z_i=T_i^\dagger\widetilde Z_i$. For the second statement $T_i'Z_i'=T_iZ_i$, and in $\dot T_i'T_i'^\dagger+T_i'K_i'T_i'^\dagger$ the terms $T_i\dot G_i^\dagger G_iT_i^\dagger$ and $T_iG_i^\dagger\dot G_iT_i^\dagger$ cancel because $G_i^\dagger G_i=\mathbb 1$.
+\end{proof}
+Coherent states may be averaged only after they are carried into one frame. The identification is part of the history (M5), not a free choice of phase; for coordinates that are not unitary, \cref{prop:metric} supplies the metric. In 128 moving-basis cases the invariance holds to $1.2\times10^{-15}$, while averaging without transport changes the result by up to $0.27$.
+
+\begin{proposition}[A mean coefficient is not the effective one]\label{prop:sgheffective}\status{exact identity}
+For a stationary flux $J=d(x)\,\partial_x\chi$ through a layer of thickness $L_b$ with $d>0$, the coefficient that reproduces the response $\Delta\chi$ is the harmonic mean $d_{\rm eff}=\langle1/d\rangle^{-1}\le\langle d\rangle$, with equality only for constant $d$.
+\end{proposition}
+\begin{proof}
+$J$ is constant, so $\Delta\chi=J\int_0^{L_b}dx/d=JL_b\langle1/d\rangle$. The inequality is Cauchy--Schwarz.
+\end{proof}
+Two equal layers with $d=1$ and $d=100$ conduct as $200/101\approx1.98$, not as $50.5$. The moments of \eqref{eq:sghmoments} describe what is present at a resolution. What propagates through it follows from solving M5 with its contacts, and no smoothing changes that microscopic topology.
+
+\section{M5: realized geometry and reciprocal work}\label{sec:m5}
+
+\begin{definition}[Geometry and work map M5]\label{def:m5}
+M5 acts on the coevolving host and native organization established by M6. Its input is pending participation, actual geometry $G$, inherited state and history $\mathcal H$, phases and compliance; its output is accepted, returned and retained participation together with the next geometry and contact relations:
+\begin{equation}
+(T_{\rm pending},G,\mathcal H,\theta,w)\longmapsto(I,O,R,G',B',q',\delta',H'),\qquad I=O+R .\label{eq:m5}
+\end{equation}
+\end{definition}
+
+For first realization and for mature interfaces alike, signed exchange is $\Jc=2\Rea(y^{\dagger} Ax)$, including both incoming and returned amplitudes. Net transfer is its time integral, not a sum of absolute rebound magnitudes. The general turning criterion includes the changing-contact term $\dot A$, and the geometry-work ledger must account for that change.
+
+\subsection{Energy-metric transport}
+
+For a closed normalized state the norm is conserved, but dimensional energy also depends on the physical representation. Let the energy in coordinates $\widetilde Z$ be $E=\widetilde Z^{\dagger} H\widetilde Z$ with positive Hermitian $H$ and generator $\dot{\widetilde Z}=L\widetilde Z$.
+
+\begin{proposition}[Energy-metric transport]\label{prop:metric}\status{exact identity}
+$\dot E=\widetilde Z^{\dagger}\bigl(\dot H+L^{\dagger} H+HL\bigr)\widetilde Z$. If $H=F^{\dagger} F$, $Z=F\widetilde Z$ with invertible differentiable $F$ and $\dot Z=KZ$ with $K^{\dagger}=-K$, then $L=F^{-1}KF-F^{-1}\dot F$ and $\dot H+L^{\dagger} H+HL=0$.
+\end{proposition}
+\begin{proof}
+Differentiate $E$. For the construction, $\dot Z=\dot F\widetilde Z+F\dot{\widetilde Z}=KF\widetilde Z$ gives $L$. Then $HL=F^{\dagger} KF-F^{\dagger}\dot F$ and $L^{\dagger} H=-F^{\dagger} KF-\dot F^{\dagger} F$, whose sum is $-\dot H$.
+\end{proof}
+Choosing such coordinates is not a source of work and does not prescribe $H$. The proposition shows that omitting the coordinate-transport term $-F^{-1}\dot F$ would generally violate the energy ledger. A distinct physical surface energy is included once, with opposite signed transfer, in the complete ledger.
+
+\subsection{Reynolds balance and paired interfaces}
+
+In the realized continuum with density $u$, flux $J$, moving volume $\Omega(t)$, boundary velocity $v_b$ and source $s$,
+\begin{equation}
+\frac{d}{dt}\int_{\Omega(t)}u\,dV=-\int_{\partial\Omega(t)}(J-uv_b)\cdot\nu\,dA+\int_{\Omega(t)}s\,dV .\label{eq:reynolds}
+\end{equation}
+For two interacting domains the paired normal fluxes and explicit interface storage close the budget, for example $Q_{B\to R}+Q_{R\to B}+\dot E_\Sigma=0$ with consistent signs. The condition accounts for exchange without identifying the interior coordinates of distinct tartans and without permitting their ordinary SPACE to pass through one another.
+
+\subsection{Directional wave action and reciprocal force}
+
+For full-rank positive compatible moment $M$ take the declared effective choice $D=3D_0M/W_c$, $D_0>0$, so that isotropic compatibility gives $D=D_0\mathbb 1$. With positive time-side coefficient $C_t$,
+\begin{equation}
+\mathcal L=\tfrac12C_t\dot\chi^2-\tfrac12\nabla\chi^\T D\nabla\chi,\qquad \partial_t(C_t\dot\chi)-\nabla\cdot(D\nabla\chi)=0 .\label{eq:waveaction}
+\end{equation}
+At fixed canonical momentum $\pi=C_t\dot\chi$ the energy density and flux are $u=\pi^2/(2C_t)+\tfrac12\nabla\chi^\T D\nabla\chi$ and $F=-\dot\chi D\nabla\chi$.
+
+\begin{proposition}[Reciprocal work and force]\label{prop:reciprocal}\status{exact identity for supplied coefficients}
+\begin{align}
+\partial_tu+\nabla\cdot F&=-\tfrac12\dot C_t\dot\chi^2+\tfrac12\nabla\chi^\T\dot D\nabla\chi,\\
+\partial_tg_i+\partial_jT_{ij}&=\tfrac12(\partial_iC_t)\dot\chi^2-\tfrac12\nabla\chi^\T(\partial_iD)\nabla\chi,
+\end{align}
+with momentum density $g_i=-\pi\partial_i\chi$ and flux $T_{ij}=\partial_i\chi(D\nabla\chi)_j+\delta_{ij}\mathcal L$. For a declared geometry coordinate $s$ the reciprocal generalized force is
+\begin{equation}
+F_s=-\partial_sE_{\rm wave}\big|_\pi=\int\Bigl[\frac{\pi^2}{2C_t^2}\partial_sC_t-\frac12\nabla\chi^\T(\partial_sD)\nabla\chi\Bigr]dV .\label{eq:Fs}
+\end{equation}
+\end{proposition}
+The material and geometry sector carries the opposite energy and momentum exchange. For a moving domain one adds the Reynolds boundary term instead of counting it again as a coefficient change. In a prescribed anisotropic rotating geometry coupled to 62 real modes and a supplied inertia, the total normalized wave-plus-geometry energy was conserved to $1.9\times10^{-11}$ in six integrations; suppressing the reciprocal torque produced a drift of $2.1\times10^{-2}$. This derives the work pairing for supplied geometry and coefficients. It does not choose the source normalization, the physical inertia, the first geometry or a spontaneous orientation (\cref{fig:boundarywork}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{08_boundary_work.pdf}
+\caption{\FSschematic Moving realized interface. (A) A native organization (Red or Purple) moving in the Blue host: its boundary velocity splits into the normal component $v_n$ and the tangential component $v_t$. On a static harmonic profile, normal (radial) motion leaves the orientation $\hat n$ unchanged, $\dot n=0$, while tangential motion turns it at $\norm{\dot n}=\abs{v_t}/r$ at distance $r$ from the centre (\cref{eq:ndot}). (B) The work done by the geometry and source and the realized action and flux of the Blue field enter the one ledger as opposite signed terms (\cref{prop:reciprocal}).}\label{fig:boundarywork}
+\end{figure}
+
+\subsection{Orientation of a moving boundary}
+
+The scalar catch-up condition $\nabla\chi\cdot v_b=p_{\rm catch}$ is a normal-projection constraint; it is not the M1 opposition fraction. In the realized-gradient representation $n=g/\norm g$ with $g=\nabla\chi\ne0$, the material orientation derivative is
+\begin{equation}
+\dot n=\frac{(\mathbb 1-nn^\T)\bigl(\partial_tg+\Hess\chi\,v_b\bigr)}{\norm g},\qquad X=\frac{\norm{\dot n}}{a\sqrt w}.\label{eq:ndot}
+\end{equation}
+This connects the rotating-rate variable $X$ of \cref{sec:rotating} to actual boundary kinematics without a fitted number. The normal condition alone does not fix the tangential velocity. On a static harmonic $1/r$ profile radial motion produces no orientation change and tangential motion produces $\norm{\dot n}=\norm{v_{b,\rm tan}}/r$. A physical M5 rule therefore needs actual two-sided orientation history as well as normal admissibility and reciprocal work. Equivalent deterministic contacts cannot select a distinguished tangential orientation without a distinguishing inherited state: symmetry is a restriction, not a random allocation rule.
+
+\section{The mature Blue host}\label{sec:matureblue}
+
+Where a compatible realized host varies slowly and the interface is nearly fixed, the small-transfer expansion of \cref{thm:svd} gives $T=hA+O(h^3)$ and $D=\mathbb 1-h^2A^{\dagger} A/2+O(h^4)$. The load-bearing operator is the weighted graph Laplacian $A^{\dagger} A=B^{\dagger} WB$ with $W=\diag(q_ew_e)$.
+
+\subsection{Staggered realization}
+
+On a declared uniform realized rail lattice, a pending-first symplectic split is
+\begin{equation}
+\pi_i^{n+1/4}=\pi_i^{n-3/4}+\sigma\sum_{j\sim i}(\chi_j^n-\chi_i^n),\qquad \chi_i^{n+1}=\chi_i^n+\rho_{\rm rail}\pi_i^{n+1/4}.\label{eq:stagger}
+\end{equation}
+Here $\rho_{\rm rail}$ is a fixed rail compliance coefficient, distinct from the rotating rate $X$, and neither $\sigma$ nor $\rho_{\rm rail}$ is the M4 variable $w_e$. Staggering implements the pending-first sequence by construction; the physical quarter-cycle ordering of \cref{post:quarter} is a separate mapping from this update. A lattice is a realized discretization of the continuous pattern, never an original material support for \TIIME.
+
+\begin{theorem}[Exact local ledger]\label{thm:localledger}\status{exact identity}
+With $\Delta_{ij}\chi=\chi_j-\chi_i$, the quantities
+\begin{align}
+u_i^n&=\frac{\rho_{\rm rail}}2\pi_i^{n+1/4}\pi_i^{n-3/4}+\frac\sigma4\sum_{j\sim i}(\Delta_{ij}\chi^n)^2,\\
+J_{i\to j}^n&=-\frac{\sigma\rho_{\rm rail}}4\bigl(\Delta_{ij}\chi^n+\Delta_{ij}\chi^{n+1}\bigr)\bigl(\pi_i^{n+1/4}+\pi_j^{n+1/4}\bigr)
+\end{align}
+satisfy $u_i^{n+1}-u_i^n+\sum_{j\sim i}J_{i\to j}^n=0$ exactly, and $J_{i\to j}=-J_{j\to i}$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The kinetic difference equals $\rho_{\rm rail}\sigma\pi_i^{n+1/4}\sum_j[\Delta_{ij}\chi^n+\Delta_{ij}\chi^{n+1}]/2$; the potential difference subtracts the corresponding relative-pending piece, leaving the symmetric two-endpoint current. The midpoint spatial difference is required. Full algebra in \cref{s:sgh}.
+\end{proof}
+
+Antisymmetry gives global conservation on a periodic or closed graph. In 72 periodic controls in one, two and three dimensions the local identity closes to $6.2\times10^{-15}$, whereas the beginning-step-only current fails with maximum residual $11.7$ on the same states: global cancellation must not be mistaken for local conservation. Eliminating $\pi$ gives $\chi_i^{n+1}-2\chi_i^n+\chi_i^{n-1}=\rho_{\rm rail}\sigma\sum_j(\chi_j^n-\chi_i^n)$, the exact Euler--Lagrange recursion of the discrete action
+\begin{equation}
+\mathcal A=\sum_n\Bigl[\frac1{2\rho_{\rm rail}}\sum_i(\chi_i^{n+1}-\chi_i^n)^2-\frac\sigma2\sum_{\{ij\}}(\chi_j^n-\chi_i^n)^2\Bigr],
+\end{equation}
+each bond counted once. The common shift symmetry conserves the sum of all pending phases, which is distinct from the quadratic ledger.
+
+\begin{theorem}[Dispersion and strict stability]\label{thm:stability}\status{exact identity}
+In $d$ lattice dimensions with $q_{\rm rail}=\sigma\rho_{\rm rail}$,
+\begin{equation}
+\sin^2(\omega/2)=q_{\rm rail}\sum_{i=1}^d\sin^2(k_i/2).\label{eq:dispersion}
+\end{equation}
+All frequencies are real if and only if $d\,q_{\rm rail}\le1$. At equality the Nyquist mode has a repeated root $-1$ and admits solutions $(A+Bn)(-1)^n$; power-bounded propagation for arbitrary initial data therefore requires the strict inequality $d\,q_{\rm rail}<1$. On the regular branches $\abs{v_g}\le\sqrt{q_{\rm rail}}$ in lattice units.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Fourier substitution gives \eqref{eq:dispersion}; the right side has maximum $dq_{\rm rail}$. At $dq_{\rm rail}=1$ and $k=(\pi,\ldots,\pi)$ the characteristic polynomial is $(\lambda+1)^2$. For the group-speed bound write $x_i=\sin^2(k_i/2)$, $A_k=\sum x_i$, $B_k=\sum x_i^2$, $S_k=m+q_{\rm rail}A_k$ (with $m=0$ here, or $m=g^2/4$ for the massive extension, whose limit is $dq_{\rm rail}+m\le1$); then $\abs{v_g}^2=q_{\rm rail}^2(A_k-B_k)/[S_k(1-S_k)]$ and $B_k\ge A_k^2/d$ yields the bound in the allowed range (\cref{s:sgh}).
+\end{proof}
+
+Equality is therefore a real-frequency boundary, not a power-bounded case; the dispersion relation itself is unaffected. In a 100-cycle Nyquist control the critical solution grows to amplitude $101$, whereas $dq_{\rm rail}=0.9$ with identical initial data stays below $2.24$ in all three tested dimensions (\cref{fig:dispersion}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{09_dispersion.pdf}
+\caption{\FScalc Staggered realization of the mature host (\cref{sec:matureblue}). (A) Frequency per update step (tick) against wavevector magnitude in lattice units for the declared cubic stencil with rail coefficient $q_{\rm rail}=\sigma\rho_{\rm rail}=0.28$ (\cref{eq:dispersion}), along a lattice axis and a body diagonal, with the long-wave (continuum) line. (B) Stability, with $d$ the lattice dimension and $q=q_{\rm rail}$: all frequencies are real for $d\,q_{\rm rail}\le1$, and propagation is power-bounded only for the strict inequality $d\,q_{\rm rail}<1$ (\cref{thm:stability}).}\label{fig:dispersion}
+\end{figure}
+
+\subsection{Continuum limit and units}
+
+For wavelengths long compared with the realized rail spacing $a_r$ and cycle $1/f_B$, with uniform coefficients,
+\begin{equation}
+\partial_t\pi=\sigma'\nabla^2\chi,\quad \partial_t\chi=\rho'\pi,\quad \partial_t^2\chi=c_B^2\nabla^2\chi,\qquad c_B^2=\sigma'\rho'=\sigma\rho_{\rm rail}a_r^2f_B^2,\label{eq:continuum}
+\end{equation}
+with density and current $u=(\dot\chi^2+c_B^2\abs{\nabla\chi}^2)/(2\rho')$, $J=-(c_B^2/\rho')\dot\chi\nabla\chi$ and $\partial_tu+\nabla\cdot J=0$. The normalized lattice coefficients are not joules, metres or hertz. Identifying $c_B$ with the physical vacuum speed requires a common physical rail and clock calibration, and Planck's constant in $E=hf$ is an action, not an energy per uncalibrated tick. At boundaries, ordinary SPACE passage normal to an incompatible neighbouring tartan is excluded, while time-field interaction compliance can remain nonzero; this is why an explicit pending or returning ledger is kept rather than declaring energy lost. The scalar host wave and its gradient current are a host response. They do not automatically encode oriented electromagnetic degrees, spin representations or tensor geometry; those are constructed in \cref{ch:em,ch:atomic,ch:gravity}.
+
+\subsection{Continuous isotropic Blue}
+
+The continuous tartan does not require a literal finite set of rails. For a homogeneous comparison with an even positive normalized direction measure $\mu$ on the unit sphere and declared finite displacement scale $a$, the calibrated scalar finite-shift symbol is
+\begin{equation}
+\lambda_\mu(k)=\frac6{a^2}\int\bigl[1-\cos(a\,k\cdot n)\bigr]\,d\mu(n).
+\end{equation}
+
+\begin{theorem}[Isotropic Blue is unique within the finite-shift class]\label{thm:isotropic}\status{exact identity within the stated class}
+If $\lambda_\mu$ is rotationally invariant at all wavevectors, $\mu$ is the normalized uniform measure, and
+\begin{equation}
+\lambda(k)=\frac6{a^2}\Bigl(1-\frac{\sin(a\abs k)}{a\abs k}\Bigr),\qquad \int(n\cdot e)^{2m}d\mu=\frac1{2m+1}.\label{eq:isotropic}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Rotational invariance of $\lambda_\mu$ for all $k$ makes the characteristic function of the even measure $\mu$ rotationally invariant; by uniqueness of the Fourier transform of a finite measure, $\mu$ is uniform. Direct integration over the sphere gives \eqref{eq:isotropic}.
+\end{proof}
+
+The isotropic symbol is dispersive. In the restricted class of a positive finite-shift term plus a local quadratic generator, $2(1-\cos t)\le t^2$ strictly for $t\ne0$, so exact nondispersive equality to the small-wavevector quadratic symbol at all $k$ excludes every nonzero finite-shift contribution; a local quadratic continuum operator supplies the homogeneous scalar limit directly. This does not impose measured all-orders isotropy, boost invariance or physical $c$ on primitive \TIIME, and does not forbid numerical rail discretizations, finite-resolution corrections or oriented native interactions. In 960 angular checks the uniform-sphere symbol is reproduced to $1.1\times10^{-14}$.
+
+\begin{proposition}[Harmonic uniqueness of the settled exterior]\label{prop:harmonic}\status{exact identity}
+In a settled scalar exterior with prescribed boundary source and zero bulk forcing, the field energy $\tfrac12\sigma'\int\abs{\nabla\chi}^2dV$ is stationary at $\nabla^2\chi=0$; for a homogeneous-boundary perturbation $\eta$ the energy difference is $\tfrac12\sigma'\int\abs{\nabla\eta}^2dV\ge0$. The solution is unique up to an allowable constant, and at spherical boundary data it has the monopole form $A+B/r$.
+\end{proposition}
+Screening, boundary normalization and the material conjugate clock and path response require their own physical coupling, not another arbitrary scalar factor.
+
+\section{Validation, units and observables}\label{sec:sgh_m5-7}
+
+The identities of this chapter are verified in the executable records cited above (\cref{s:sgh,s:records}), and the finite-resolution certificates by the gate and release check of \cref{s:finiteres}. The SGH quantities are dimensionless. M5 introduces the first dimensional energy form through $H$. Observables follow from $\Tr(QC)$ for quadratic operators and from the reciprocal fluxes for work.
+
+\begin{proposition}[Action normalization and units]\label{prop:actionscale}\status{exact identity}
+\begin{enumerate}[label=(\alph*)]
+\item Replacing $(C_t,D)$ by $(\lambda C_t,\lambda D)$, $\lambda>0$, in \eqref{eq:waveaction} leaves every solution $\chi$ and the ratio $D/C_t$ unchanged, and multiplies the energy density, the flux, the work and the force \eqref{eq:Fs} by $\lambda$.
+\item Multiplying the complete action, its geometric and source sectors included, by $\lambda>0$ leaves its classical Euler--Lagrange equations unchanged.
+\item A change of the units of time, length and energy leaves every dimensionless quantity unchanged.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The field equation is homogeneous of degree one in $(C_t,D)$. At a fixed solution $\pi=C_t\dot\chi$ scales by $\lambda$, so $\pi^2/(2C_t)$, $\tfrac12\nabla\chi^\T D\nabla\chi$, $F=-\dot\chi D\nabla\chi$ and both terms of \eqref{eq:Fs} scale by $\lambda$. (b) $\delta(\lambda S)=\lambda\,\delta S$. (c) A dimensionless quantity is a ratio of quantities of the same dimension, and each changes by the same factor.
+\end{proof}
+
+Unit conversion maps dimensionless outputs to dimensional values; it does not set them. A dimensionless coupling such as $\alpha$ or a mass ratio is fixed by the dynamics and the state, and by no choice of units. A common clock, length and energy map is necessary for absolute quantities and does not by itself select relative couplings. The physical calibration of M5 (the energy weight, the rail spacing and cycle that fix $c_B$, and the coupling of boundary sources) is the third named dependency of \cref{sec:bridges}: it supplies the absolute scale, while the relative couplings come from the generated state and the common action.
+
+\paragraph{Dependency links.} \Cref{thm:sgh,thm:hvar} are used in every coarse-grained sector, and \cref{def:finiteres,thm:retentionbound,thm:groupedm2,cor:constantgen} fix the resolution of each coarse description. \Cref{thm:sghtransport} carries both to moving organizations and is used for the clock and light path (\cref{prop:sghclock}), the self-history (\cref{prop:sghkernelcov}) and the throat (\cref{prop:sghthroatresolution}). \Cref{prop:metric,prop:reciprocal} close work at moving interfaces (\cref{ch:matter,ch:em,ch:gravity}). \Cref{thm:localledger,thm:stability} are the propagation substrate for the photon rail and Maxwell-form fields. \Cref{prop:harmonic} is the settled exterior used by the throat (\cref{ch:matter}) and the gravitational wake (\cref{ch:gravity}).

@@ -1,0 +1,84 @@
+\chapter{Native matter and geometry}\label{s:matter}
+
+\cref{ch:matter} proposes the proton as three Red wells around one continually regenerated shared Blue throat; the throat is a region of Blue, not a fourth well, and a well is not automatically a quark. This chapter gives the worked computations behind the routing, throat and return statements. All quantities are dimensionless: lengths in units of the triad radius $a$, potentials in units of $b/a$.
+
+\section{Proof chain}\label{sec:p2-6-1}
+\input{carried/chain_06}
+
+\section{Routing reflection and participation}\label{sec:p2-6-2}
+For $m$ equivalent open contacts, \cref{prop:reflection} gives $S_m=\tfrac2mJ_m-I$. Unit incidence on the first contact leaves with amplitudes $S_me_1=(\tfrac2m-1,\tfrac2m,\dots,\tfrac2m)$, whose inverse participation index is
+\begin{equation}
+\sum_i\abs{z_i}^4=\Big(1-\frac2m\Big)^4+(m-1)\Big(\frac2m\Big)^4 .
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+$m$ & 2 & 3 & 4 & 5 & 6\\\midrule
+amplitudes & $(0,1)$ & $\tfrac13(-1,2,2)$ & $\tfrac12(-1,1,1,1)$ & $\tfrac15(-3,2,2,2,2)$ & $\tfrac13(-2,1,\dots,1)$\\
+index & $1$ & $11/27$ & $1/4$ & $29/125$ & $7/27$\\\bottomrule
+\end{tabular}
+\end{center}
+The values are reproduced exactly by \rec{04_matter_gate.py}. Two contacts give pure transmission; spreading is greatest near $m=5$. The index is a measure of how evenly a reflection spreads, not an energy.
+
+\section{The three-centre potential}\label{sec:p2-6-3}
+Place unit sources at distance $a$ from the axis at angles $\varphi_i=0,2\pi/3,4\pi/3$ in the plane $z=0$, and let $\rho=\abs x$, $r$ the cylindrical radius. The Legendre expansion $\abs{x-a_i}^{-1}=\sum_l\rho^l a^{-l-1}P_l(\cos\gamma_i)$ with $\rho\cos\gamma_i=r\cos(\varphi-\varphi_i)$ gives term by term:
+\begin{itemize}
+\item $l=0$: $3/a$.
+\item $l=1$: $\sum_i\cos(\varphi-\varphi_i)=0$.
+\item $l=2$: $\sum_i\cos^2(\varphi-\varphi_i)=\tfrac32$, so $\sum_iP_2=\tfrac12(\tfrac92r^2/\rho^2-3)$ and the term is $(\tfrac32r^2-3z^2)/(2a^3)=\tfrac{3r^2}{4a^3}-\tfrac{3z^2}{2a^3}$.
+\item $l=3$: $\cos^3x=\tfrac14(3\cos x+\cos3x)$ and $\sum_i\cos3(\varphi-\varphi_i)=3\cos3\varphi$, so $\sum_iP_3=\tfrac52\cdot\tfrac34\cos3\varphi\,r^3/\rho^3$ and the term is $\tfrac{15r^3\cos3\varphi}{8a^4}$.
+\end{itemize}
+This is \eqref{eq:triadexp} of \cref{cor:triad}. The quadratic part gives the Hessian $a^{-3}\diag(\tfrac32,\tfrac32,-3)$: two positive in-plane curvatures and one open axis. For an opposed pair the same computation gives $a^{-3}\diag(4,-2,-2)$, the wrong signature for a single open axis, in agreement with the rank bound of \cref{thm:rank} (at least three centres).
+
+\begin{example*}[Waist of the proton multiview figure]
+\cref{fig:protonmulti} draws the level set $\Phi=c$ with $c=1.00326\,\Phi(0)$ and $\Phi(0)=3/a$. In the plane $z=0$ the quadratic approximation $\Phi\simeq3/a+3r^2/(4a^3)$ gives the waist radius $r=\sqrt{4(c-\Phi_0)a^3/3}=\sqrt{4\times0.00326\times3/a\times a^3/3}=0.114a$. The full calculation (mean over azimuth), which includes the cubic $\cos3\varphi$ term, gives $0.117a$ (script \rec{figures/src/draw_new_2027.py}, record \rec{draw_new_2027_throat.json}). The difference is the expected size of the next term, $15r^3/(8a^4)$ relative to $3r^2/(4a^3)$, about $2.5r/a\approx0.3$ of the quadratic increment, with the sign set by the azimuth.
+\end{example*}
+
+\section{The throat at finite resolution}\label{sec:p2-6-res}
+\begin{restate}{prop:sghthroatresolution}[Source-free resolution keeps the throat]
+Any normalized radial average supported in $\abs x<a$ leaves the central Hessian of the equal triad unchanged, and the compatible directional moment has rank two.
+\end{restate}
+\begin{proof}
+For $\abs x<a$, $\nabla^2\chi=0$, so each $h_{jk}=\partial_j\partial_k\chi$ is harmonic there. Its mean over a sphere $\abs x=r<a$ is $h_{jk}(0)$, and a radial weight $\eta(r)$ with $\int\eta\,dV=1$ gives $\int\eta h_{jk}\,dV=h_{jk}(0)$. Each centre contributes $H_i=a^{-3}(3n_in_i^\T-\mathbb 1)$ with $\sum_in_in_i^\T=\diag(\tfrac32,\tfrac32,0)$, so $\sum_iH_i=a^{-3}\diag(\tfrac32,\tfrac32,-3)$. The directional moment is $\sum_in_in_i^\T$ itself, of rank two.
+\end{proof}
+\paragraph{Gaussian resolution.} A Gaussian of width $L$ turns $1/r$ into $f(r)=\operatorname{erf}(r/(\sqrt2L))/r$. With $\mathsf E=\operatorname{erf}(a/(\sqrt2L))$ and $\mathsf B=\sqrt{2/\pi}\,e^{-a^2/(2L^2)}/L$,
+\[
+f'(a)=\frac{\mathsf B}a-\frac{\mathsf E}{a^2},\qquad f''(a)=-\frac{\mathsf B}{L^2}-\frac{2\mathsf B}{a^2}+\frac{2\mathsf E}{a^3}.
+\]
+One centre contributes $f''n_in_i^\T+(f'/a)(\mathbb 1-n_in_i^\T)$. The sum has eigenvalues $\tfrac32(f''+f'/a)$ twice, in the plane, and $3f'/a$ on the axis. The trace is $3(f''+2f'/a)=-12\pi G_{L^2}(a)$, the smoothed source density at the centre with its factor $-4\pi$. For $L\ll a$ it is negligible and the values are $\tfrac32,\tfrac32,-3$. The in-plane pair vanishes at $L/a=0.467905$:
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$L/a$ & $0.1$ & $0.2$ & $0.3$ & $0.4$ & $0.5$ & $0.6$ & $0.8$\\\midrule
+in-plane, $\times a^3$ & $1.5000$ & $1.4994$ & $1.3119$ & $0.5283$ & $-0.1880$ & $-0.5224$ & $-0.5721$\\
+axial, $\times a^3$ & $-3.0000$ & $-3.0000$ & $-2.9666$ & $-2.6998$ & $-2.2156$ & $-1.7185$ & $-0.9962$\\\bottomrule
+\end{tabular}
+\end{center}
+Seven spherical averages with radii from $0.05a$ to $0.9a$ reproduce the exact Hessian to $2.2\times10^{-12}$, and the trace formula holds to $6.7\times10^{-16}$ (record \rec{sgh_update}). The sign change belongs to point sources read with a Gaussian window. It sets no physical size and does not alter the throat, its acceptance band or its return map.
+
+\section{Throat acceptance under perturbation}\label{sec:p2-6-4}
+For unequal strengths $b_i$ and directions $d_i$ at a critical point, the planar part of $M=\sum_ih_id_id_i^{\T}$ with $h_i=(b_i/r_i^3)/W$ is $\tfrac12I+\tfrac12\begin{psmallmatrix}\operatorname{Re}C_2&\operatorname{Im}C_2\\\operatorname{Im}C_2&-\operatorname{Re}C_2\end{psmallmatrix}$ with $C_2=\sum_ih_ie^{2i\phi_i}$, giving the eigenvalues of \cref{thm:band}, $W(\tfrac{1+3r_2}2,\tfrac{1-3r_2}2,-1)$. The matter gate checks the band on constructed critical triads:
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+opening $\theta$ & $r_2$ & normalized eigenvalues & band & signature\\\midrule
+0.2 & 0.9601 & $(-1,\,-0.9402,\,1.9402)$ & $r_2>1/3$ & not a throat\\
+0.5 & 0.7552 & $(-1,\,-0.6327,\,1.6327)$ & $r_2>1/3$ & not a throat\\
+1.0 & 0.0806 & $(-1,\,0.3791,\,0.6209)$ & $r_2<1/3$ & throat\\\bottomrule
+\end{tabular}
+\end{center}
+Each eigenvalue agrees with $(1\pm3r_2)/2$ to the printed digits. Over 256 constructed critical triads the spectral residual is $6.7\times10^{-16}$ and the band separates 61 throats from 195 non-throats; 128 small perturbations of the equal triad all remain throats (maximum anisotropy $0.057$), as the implicit-function theorem requires. Of 256 random perturbations, 168 have no accepted local stationary root at all: a throat is a structural acceptance, not a generic outcome. Rescaling by factors $10^{\pm30}$ changes the normalized Hessian by at most $6.2\times10^{-15}$ (record \rec{04_matter_gate}).
+
+\section{The signed six-pass return}\label{sec:p2-6-5}
+Take $P$ the cyclic permutation $e_1\to e_2\to e_3\to e_1$ and the declared signed return $T=-P$. Then $T^3=-I$ and $T^6=I$, so $(I-\gamma T)^{-1}=(1-\gamma^6)^{-1}\sum_{m=0}^5\gamma^mT^m$. With $\gamma=3/4$ and $s=e_1$:
+\[
+\sum_{m=0}^5\gamma^mT^me_1=\big(1-\gamma^3,\;-\gamma+\gamma^4,\;\gamma^2-\gamma^5\big)=\Big(\tfrac{37}{64},\,-\tfrac{111}{256},\,\tfrac{333}{1024}\Big),
+\qquad \frac{1-\gamma}{1-\gamma^6}=\frac{1024}{3367}.
+\]
+Since $3367=37\times91$, $x_*=(592,-444,333)/3367=(16,-12,9)/91$. The common mode is the mean $13/273=1/21$; the remainder is $(5,-7,2)/39$. Squared norms are $1/147$ and $2/39$, total $37/637$, so the fractions are $13/111$ and $98/111$. The six-pass amplitude is $\gamma^6=729/4096$ and the quadratic survival $\gamma^{12}=531441/16777216$. All are reproduced in exact arithmetic by \rec{04_matter_gate.py} and \rec{awut2027_effective_shell.py}. The status of \cref{prop:sixpass} is conditional: the recursion is exact, but the sign of $T$ and the value $\gamma=3/4$ are declared properties of the local return model (the latter from the operating point of \cref{sec:p2-3-5}), not derived from M6.
+
+\paragraph{Two-port completion.} With $d_k=\sqrt{1-\gamma_k^2}$ the exchange of \cref{prop:twoport} is orthogonal and $d_k\sqrt{(1-\gamma_k)/(1+\gamma_k)}=\sqrt{(1-\gamma_k)(1+\gamma_k)}\sqrt{(1-\gamma_k)/(1+\gamma_k)}=1-\gamma_k$, which is the source coefficient. The affine recursion is therefore one port of a conservative exchange, with no decay term. Over 256 variable-pass controls the account, product and periodic fixed point agree to $3.6\times10^{-15}$ over 100 periods.
+
+\paragraph{Networks.} The negative control is a nilpotent network: spectral radius $0$ but singular norm $4.0$. The spectral radius alone does not bound transient amplification; finite networks must be judged by their singular values or by an energy, which is why \cref{ch:matter} states network stability with the conservative completion and not with eigenvalues.
+
+\paragraph{Stacked state.} $\cos3(\theta-\pi/3)=\cos(3\theta-\pi)=-\cos3\theta$: a $60^\circ$ rotation of one triad reverses its leading threefold harmonic. Equal strengths cancel; unequal amplitudes leave $(b_1-b_2)\cos3\theta$. This shows how a stacked state can change its centrally retained load without changing its constituents. It does not fix the neutron--proton mass difference; normalizing a nuclear energy scale from that difference is a retired route (\cref{s:historical}).
+
+\section{Executable evidence}\label{sec:p2-6-6}
+\rec{04_matter_gate.py}: reflections, participation indices, perturbed and constructed triads, scale covariance, the exact return and its decomposition, variable-pass products, the network control, the fixed-furl transfer and the equal-contact cosines. \rec{figures/src/draw_new_2027.py}: the multiview throat calculation. Records in \cref{s:records}.

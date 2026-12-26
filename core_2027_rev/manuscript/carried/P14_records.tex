@@ -1,0 +1,94 @@
+\chapter{Test records}\label{s:records}
+
+This chapter reproduces the record of every program run for this edition, as written by the last run. Two edits are made to the copies printed here, and none to the archived originals in \rec{verification/logs/}: long lines are wrapped, and internal build identifiers in headers are replaced by \texttt{[build-id]}. The machine-readable claim register (\rec{claim_register.json}) is archived but not printed.
+
+\section{Gate exits}\label{sec:p2-14-1}
+\logfile{_gate_exits.txt}
+
+\recordbreak
+\section{Current gate programs}\label{sec:p2-14-2}
+\nopagebreak
+\subsection{Upstream ledger and moment controls}
+\logfile{01_upstream_verify.log}
+\recordbreak
+\subsection{Two-sided boundary histories}
+\logfile{boundary_history_gate.log}
+\recordbreak
+\subsection{Recurrence}
+\logfile{recurrence_gate.log}
+\recordbreak
+\subsection{Directional moments}
+\logfile{directional_gate.log}
+\recordbreak
+\subsection{Native matter}
+\logfile{04_matter_gate.log}
+\recordbreak
+\subsection{Oriented electromagnetism}
+\logfile{em_zipper_tests.log}
+\recordbreak
+\subsection{Atomic structure and QED}
+\logfile{awut_atomic_qed_gate.log}
+\recordbreak
+\subsection{Gravitation and cosmology}
+\logfile{05_cosmology_gate.log}
+\recordbreak
+\subsection{Hierarchical aggregation}
+\logfile{06_hierarchy_gate.log}
+\recordbreak
+\subsection{Finite resolution}
+\logfile{sg_h_finite_resolution_gate.log}
+\recordbreak
+\subsection{Replay of the six gate programs}
+\logfile{replay_new_tests.log}
+
+\recordbreak
+\section{Release programs}\label{sec:p2-14-3}
+\nopagebreak
+\subsection{Proof checks}
+\logfile{awut2027_proof_checks.log}
+\recordbreak
+\subsection{Finite-resolution release check}
+\logfile{awut2027_finite_resolution.log}
+\recordbreak
+\subsection{Memory at finite resolution}
+\logfile{awut2027_memory_scale.log}
+\recordbreak
+\subsection{Effective shell and historical regressions}
+\logfile{awut2027_effective_shell.log}
+\recordbreak
+\subsection{Threefold geometry, simplex and paired ledger}
+\logfile{awut2027_c3_geometry.log}
+\recordbreak
+\subsection{Weak gravitational comparator}
+\logfile{awut2027_gravity_shell.log}
+\recordbreak
+\subsection{Transported SGH verification set}
+The record summarizes sixteen programs. Their complete output is in \rec{verification/logs/sgh_update/} and their tables are beside the programs in \rec{verification/sgh_update/}.
+\logfile{sgh_update.log}
+\recordbreak
+\subsection{Throat figure calculation}
+\logfile{draw_new_2027_throat.json}
+\recordbreak
+\subsection{Claim register}
+\logfile{claim_register.log}
+
+\section{Differences from the canonical records}\label{s:envdiff}
+The gate programs were run unchanged in the environment of \cref{s:repro}, which differs from the one in which the canonical records were produced (different numerical libraries and random streams). Every gate passes in both. Values that depend on floating-point order differ in the last digits; values that depend on random draws differ more. The differences larger than roundoff are:
+\begin{center}\small
+\begin{tabular}{@{}p{5.4cm}p{2.7cm}p{2.7cm}p{3.6cm}@{}}\toprule
+Quantity & Canonical & This release & Reason\\\midrule
+Boundary histories: largest M1 opposed budget & $0.957856$ & $0.976729$ & random draws; bound $\le1$ holds\\
+Boundary histories: omitted-covariance control error & $0.52166$ & $0.57720$ & random draws; negative control fails as designed\\
+Boundary histories: M2 flux-derivative residual & $1.1\times10^{-9}$ & $4.8\times10^{-10}$ & finite-difference roundoff\\
+Oriented EM: route reciprocity & $1.6\times10^{-15}$ & $7.4\times10^{-15}$ & roundoff\\
+Oriented EM: midpoint work & $2.0\times10^{-13}$ & $1.5\times10^{-13}$ & roundoff\\
+Atomic: signed continuity & $2.0\times10^{-15}$ & $1.3\times10^{-15}$ & roundoff\\
+Atomic: norm and resolvent residuals & $8.9\times10^{-16}$, $2.3\times10^{-16}$ & $6.7\times10^{-16}$, $2.1\times10^{-16}$ & roundoff\\
+Matter: scale-covariance discrepancy & $5.3\times10^{-15}$ & $6.2\times10^{-15}$ & roundoff\\
+Recurrence: reference $X_0$ & $0.6926771826761$ & $0.6926771826760$ & root-finding tolerance\\
+Finite resolution: covariance identity residual & $6.6\times10^{-16}$ & $1.0\times10^{-15}$ & roundoff\\
+Finite resolution: largest certificate ratio & $0.180286884$ & $0.180286861$ & matrix-exponential roundoff\\
+Finite resolution: trace residual & $6.71\times10^{-14}$ & $6.66\times10^{-14}$ & roundoff\\\bottomrule
+\end{tabular}
+\end{center}
+\Cref{part:core} quotes the values of this release. Where it quotes a canonical value instead, the canonical value is the one in the original record and the release value is in this table. The release check of the local current (\cref{sec:p2-5-4}) uses independent random states and is not a rerun of the canonical control: its beginning-step residual ($30.4$) and the canonical one ($11.7$, reproduced exactly by the release run of \rec{01_upstream_verify.py}) are both large, which is the point of the control. The reference $X_0$ of the proof checks, $0.6926771826764$, is computed by a different quadrature and agrees to $5\times10^{-13}$.

@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\node[inner sep=0,anchor=north west] (i1) at (0,0) {\includegraphics[width=.485\linewidth]{figdata/disk_tensor.png}};
+\node[inner sep=0,anchor=north west] (i2) at ($(i1.north east)+(.32,0)$) {\includegraphics[width=.485\linewidth]{figdata/disk_scalar.png}};
+\node[panel] at (i1.north west) {A\enspace Tensor completion}; \node[panel] at (i2.north west) {B\enspace Scalar completion};
+\begin{axis}[aw,height=5cm,width=.53\linewidth,at={($(i1.south west)+(0,-.75)$)},anchor=outer north west,title={C\enspace Bending beyond first order},xlabel={impact parameter $b/m$},ylabel={$\alpha\,b/4m$},xmode=log,ymode=log,xmin=5,xmax=200,ymin=.95,ymax=7,name=c,ytick={1,2,3,5},yticklabels={1,2,3,5}]
+\addplot[awNavy] table[x=b,y expr={\thisrow{alpha}*\thisrow{b}/4}] {defl_tensor.dat}; \addplot[awRed,dashed] table[x=b,y expr={\thisrow{alpha}*\thisrow{b}/4}] {defl_scalar.dat};
+\node[lab,anchor=west] at (axis cs:17,3.2) {tensor: $1+\frac{15\pi}{16}\frac mb$}; \node[lab,text=awRed,anchor=west] at (axis cs:17,2.4) {scalar: $1+\pi\frac mb$};
+\end{axis}
+\begin{axis}[aw,height=5cm,width=.42\linewidth,at={(c.outer north east)},anchor=outer north west,title={D\enspace Sagittarius A* image size},xlabel={fractional shadow deviation $\delta$},xmin=-.24,xmax=.2,ymin=0,ymax=4,ytick=\empty,axis y line=none]
+\addplot[awNavy,line width=.8pt] coordinates {(0,0)(0,3.4)}; \addplot[awRed,dashed] coordinates {(.0463,0)(.0463,3.4)};
+\addplot[only marks,mark=*,mark size=2.2pt,awGreen,error bars/.cd,x dir=both,x explicit] coordinates {(-.08,2.4)+-(.09,0)(-.04,1.2)+-(.095,0)};
+\node[lab,anchor=south west] at (axis cs:-.235,2.55) {VLTI}; \node[lab,anchor=south west] at (axis cs:-.235,1.35) {Keck}; \node[lab,anchor=west,text=awRed] at (axis cs:.052,3.1) {scalar $+4.6\%$}; \node[lab,anchor=east] at (axis cs:-.006,3.3) {tensor};
+\end{axis}
+\end{tikzpicture}

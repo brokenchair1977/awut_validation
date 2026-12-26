@@ -1,0 +1,224 @@
+\chapter{Native matter and geometry}\label{ch:matter}
+\carriednote{The saddle results are geometric. They do not establish a stable triad, a proton or quarks (Core, Exclusion~\ref{C:nogo:earnshaw}).}
+
+\begin{chapterguide}
+\guideitem{Motivation}{If matter is persistent realization history, a stable particle must be a configuration in which participation is retained at realized interfaces and continually re-supplied by the host. The proton is proposed to be the simplest such configuration with an open shared region: three Red wells and one continually regenerated Blue throat.}
+\guideitem{Results}{The unique orthogonal routing reflection on equivalent contacts; the Hessian rank theorem (a throat signature requires at least three positive centres); the equal-triad Hessian $a^{-3}\diag(3/2,3/2,-3)$ and its local expansion; the resolution at which a throat can be read; the sharp planar acceptance band $r_2<1/3$; orientation-tensor cancellation; the six-pass signed return with its exact rational stationary state and conservative two-port completion; contraction for unequal pass histories; network stability and its nonnormal counterexample; the stacked neutral state and the exact cancellation of its leading threefold harmonic.}
+\guideitem{Dependencies}{Uses the settled exterior (\cref{prop:harmonic}), the cyclic moments (\cref{prop:cyclic}), the operating point (\cref{prop:operating}) and the SGH rules (\cref{ch:sgh}). Supplies the throat to leptons and atoms (\cref{ch:leptons,ch:atomic}), magnetic routing (\cref{ch:em}), nuclei (\cref{ch:nuclear}) and the gravitational source (\cref{ch:gravity}).}
+\end{chapterguide}
+
+\section{Native objects}\label{sec:matter-1}
+
+Matter is persistent realization history. Four native organizations are distinguished from the outset, and none is nested inside another.
+\begin{definition}[Native objects]\label{def:native}
+\begin{enumerate}
+\item A \emph{proton} is proposed to comprise three Red shell-survivor wells around one continually regenerated shared Blue throat. The throat is a region of Blue, not a fourth well and not an empty hole. A well is not automatically a Standard Model quark.
+\item \Purple{} is a separate stretched-body survivor. It is never a mediator between Red wells.
+\item A \emph{charged lepton} is one globally retained lifted Blue state with one half-twist and one fixed, dimensionally realized furl (\cref{ch:leptons}). Its position and orientation may change; the furl does not migrate around an internal body. The lepton is not inside the proton.
+\item A \emph{photon} is a distinct closed time-rail loop (\cref{ch:leptons}).
+\end{enumerate}
+An atomic orbital describes routing around the native structure, not an extended lepton body.
+\end{definition}
+
+Throughout, Red and Purple are drawn as soft gradient contours, never as hard spheres. The throat's apparent boundary is a contour of routing intensity that blends smoothly into ordinary Blue.
+
+\section{Finite routing on equivalent contacts}\label{sec:matter-2}
+
+One contact admits no additional outgoing direction. On $m\ge2$ equivalent open contacts the real linear routing operator invariant under all contact permutations has the form $S_m=aI+bJ_m$, where $J_m$ is the all-ones matrix.
+
+\begin{proposition}[Routing reflection]\label{prop:reflection}\status{exact identity}
+Common-mode preservation and orthogonality select the unique nontrivial branch
+\begin{equation}
+S_m=\frac2mJ_m-I,\qquad S_m^\T S_m=I,\qquad S_m\mathbf 1=\mathbf 1.\label{eq:reflection}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$S_m\mathbf 1=(a+mb)\mathbf 1$ requires $a+mb=1$. On the complement of $\mathbf 1$, $S_m$ acts as $aI$, and orthogonality requires $a^2=1$. The trivial branch $a=1,b=0$ is the identity; the other is $a=-1$, $b=2/m$.
+\end{proof}
+
+\begin{example}[Six and five open contacts]
+For $m=6$, unit incidence at the first contact gives signed amplitudes $(-2,1,1,1,1,1)/3$ and squared shares $(4,1,1,1,1,1)/9$. For $m=5$ the shares are $(9,4,4,4,4)/25$. The inverse participation index $\sum_i\abs{z_i}^4$ of the unit-normalized outgoing amplitudes is $7/27$ and $29/125$ respectively. Closing a contact has \emph{decreased} this index here, so it cannot be a universal monotonic retained-load law; it measures the concentration of already-realized amplitudes.
+\end{example}
+
+The reflection is a reciprocal redistribution of the admitted state: exclusion precedes redistribution. It is not the operator of admission and its symmetry does not set the work of a moving contact. The actual incidence $B$, participations and compliances enter $A=\diag(\sqrt{q_ew_e})B$, and the net local exchange is $\Jc=2\Rea(y^{\dagger} Ax)$, so routing and signed transfer account for admitted pairs, not independent energy sources. Shell and body keep their ancestry labels through redistribution, and a squared routing share is not by itself a survival classification or a binding energy.
+
+\section{The throat from a settled three-dimensional response}\label{sec:throat}
+
+The settled sourceless Blue scalar response is harmonic in the exterior (\cref{prop:harmonic}). In its positive inverse-distance class write
+\begin{equation}
+\Phi(x)=\sum_{i=1}^N\frac{b_i}{\abs{x-c_i}},\qquad b_i>0,\qquad r_i=\abs{x-c_i},\quad d_i=\frac{x-c_i}{r_i}.\label{eq:Phi}
+\end{equation}
+Define positive weights $h_i=b_i/r_i^3$, total $W=\sum_ih_i$ and directional second moment $M=W^{-1}\sum_ih_id_id_i^\T$.
+
+\begin{theorem}[Hessian and rank bound]\label{thm:rank}\status{exact identity}
+Away from the centres,
+\begin{equation}
+\nabla\Phi=-\sum_i\frac{b_i}{r_i^2}d_i,\qquad \Hess\Phi=W(3M-I),\qquad \Tr\Hess\Phi=0.\label{eq:hessian}
+\end{equation}
+At a critical point every positive Hessian eigenvector lies in the span of the $d_i$, whose dimension is at most $N-1$. A waist with two positive curvatures and one open negative-curvature axis therefore requires at least three centres.
+\end{theorem}
+\begin{proof}
+Differentiate $b_i/r_i$ twice: $\partial_a\partial_b(1/r)=(3d_ad_b-\delta_{ab})/r^3$. The trace vanishes because $\Tr M=1$. If $v\perp\mathrm{span}\{d_i\}$ then $v^\T\Hess\Phi\,v=-W\norm v^2<0$, so positive eigenvectors lie in the span. At a critical point $\sum_i(b_i/r_i^2)d_i=0$ is a nontrivial linear relation, so the span has dimension at most $N-1$. Two positive eigenvalues need dimension at least two, hence $N\ge3$.
+\end{proof}
+
+The rank bound holds in $d$ dimensions for any positive radial central model whose Hessian is a positive directional sum minus a positive isotropic term; the harmonic fundamental solution in $d>2$ is proportional to $r^{2-d}$, not to $1/r$ in every dimension.
+
+\begin{corollary}[Pair and triad]\label{cor:triad}\status{exact identity}
+For unit strengths at common distance $a$ from a point, an opposed pair gives $a^{-3}\diag(4,-2,-2)$ at the midpoint, which has the wrong signature for a single open axis. The equilateral triad gives
+\begin{equation}
+H_3=a^{-3}\diag\bigl(\tfrac32,\tfrac32,-3\bigr),\label{eq:H3}
+\end{equation}
+and near its centroid, in cylindrical coordinates $(r,\varphi,z)$,
+\begin{equation}
+\Phi=\frac3a+\frac{3r^2}{4a^3}-\frac{3z^2}{2a^3}+\frac{15r^3\cos3\varphi}{8a^4}+O\bigl((\abs x/a)^4/a\bigr).\label{eq:triadexp}
+\end{equation}
+\end{corollary}
+\begin{proof}
+For the pair, $M=\diag(1,0,0)$ and $W=2/a^3$; for the triad, $M=\diag(\tfrac12,\tfrac12,0)$ and $W=3/a^3$. The expansion follows from the multipole series of the three sources; the cubic term carries the threefold symmetry.
+\end{proof}
+
+\begin{example}[Four coplanar centres]
+Four equal centres on a square have $M=\diag(\tfrac12,\tfrac12,0)$ and $W=4/a^3$ at the centre, so $\Hess\Phi=a^{-3}\diag(2,2,-4)$: also a throat signature. The rank theorem sets a lower bound of three; it does not select three. The proposal that a proton has three wells is an ontological identification tied to the shell-survivor history and is tested by its consequences.
+\end{example}
+
+The threefold asymmetry in \eqref{eq:triadexp} is a local geometric consequence, not a circulation field. A harmonic radial field is not an absolute size selector: under uniform length dilation with fixed strengths $H\mapsto a^{-3}H$, and the same dimensionless response is compatible with every scaled copy. \Cref{fig:triwells} shows the calculated potential, and \cref{fig:protonmulti} gives three coordinated views of the same calculation.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{10_triwells.pdf}
+\caption{\FScalc The settled potential of three equal centres. (A) Three Red wells and the shared Blue axial direction. (B, C) Sections $z=0$ and $x=0$ of the positive inverse-distance potential $\Phi$ (\cref{eq:Phi}) of three equal centres at distance $a$ from the axis, lengths in units of $a$, with illustrative well boundaries. Insets: Hessian eigenvalues (curvatures) of $\Phi$ in units of $a^{-3}$, $(4,-2,-2)$ at the midpoint of an opposed pair and $(3/2,3/2,-3)$ at the centroid of the triad (\cref{cor:triad}). The triad gives two positive in-plane curvatures and one negative axial curvature, a saddle in Blue: no fourth well and no literal flow is implied.}\label{fig:triwells}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{31_proton_multiview.pdf}
+\caption{\FScalc Three views of one calculation for three equal centres at distance $a$ from the axis, with touching well radius $r_w=a\sqrt3/2$. (A) Top section $z=0$: log-potential shading, soft Red wells, and the level set $\Phi=c$ with $c=1.00326\,\Phi(0)$ (amber), whose inner loop is the waist. (B) Side section $y=0$, an exact symmetry plane: gradient lines (no direction implied) pass through the axial region; dotted outline marks the two wells behind the section. (C) Three-dimensional descent lines of $\Phi$ starting beside each well converge to and leave along the axis, with the exact waist ring. The calculated waist radius $0.117a$ agrees with the quadratic prediction $\sqrt{4(c-\Phi(0))a^3/3}=0.114a$. The figure shows the settled response; the throat itself is continually regenerated Blue routing, which a static potential does not depict. }\label{fig:protonmulti}
+\end{figure}
+
+\subsection{Recurrence and the throat}
+
+The cyclic projection of \cref{prop:cyclic} gives a conditional planar moment $P/2$ that reproduces the equal-source Hessian \eqref{eq:H3} only when its three phases are independently mapped to three simultaneously participating wells with equal source weights. Sequential states of a single response are not three separate native bodies. The recurrence result and the throat theorem are therefore independent supports of the triad proposal, and neither substitutes for the other.
+
+
+\subsection{The throat at finite resolution}\label{sec:throatresolution}
+\begin{proposition}[Source-free resolution keeps the throat]\label{prop:sghthroatresolution}\status{exact identity for the settled harmonic model}
+Let $\chi=\sum_{i=1}^3\abs{x-x_i}^{-1}$ be the equal triad of \cref{cor:triad}, with centres at distance $a$. Any normalized radial average supported inside the source-free ball $\abs x<a$ leaves the central Hessian $a^{-3}\diag(\tfrac32,\tfrac32,-3)$ unchanged. The compatible directional moment $\sum_in_in_i^\T=\diag(\tfrac32,\tfrac32,0)$ of the same three wells has rank two at every resolution.
+\end{proposition}
+\begin{proof}
+Every second derivative of $\chi$ is harmonic where there is no source and so equals its average over any sphere about the centre inside the ball. The directions $n_i$ lie in one plane, and averaging in a common frame keeps them there.
+\end{proof}
+The Hessian and the directional moment are different tensors. The first is indefinite with full rank; the second has no inverse in three dimensions, so by itself it cannot serve as the optical metric of a throat (\cref{sec:sghmetric}).
+
+A Gaussian description reaches the wells themselves, and then the picture changes (\cref{fig:throatresolution}). The two confining curvatures at the centre reverse sign at
+\begin{equation}
+L/a=0.467905\ldots ,\label{eq:throatL}
+\end{equation}
+and beyond this width the throat no longer appears in the description. Nothing has happened to the throat: the wells have been blurred into the opening they surround. The number is a rule for choosing a resolution. A proton throat must be read with contacts resolved, or with an average that stays inside the source-free region.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{36_throat_resolution.pdf}
+\caption{\FScalc A throat read at different resolutions (\cref{prop:sghthroatresolution}). Three equal wells lie at distance $a$ from the centre. (A) Curvatures of the settled response at the centre, in units of $a^{-3}$, against the Gaussian width $L$ of the description: the two equal in-plane curvatures (blue) start at $+\tfrac32$ and change sign at $L/a=0.4679$; the axial curvature (amber) starts at $-3$ and stays negative. Dashed lines: any average kept inside the source-free ball, which preserves both exactly. (B) The response along the in-plane line through the centre perpendicular to the direction of one well, relative to its central value: a valley at $L=0.2a$, a hill at $L=0.6a$. Only the description differs.}\label{fig:throatresolution}
+\end{figure}
+
+\section{A sharp throat condition}\label{sec:band}
+
+Exact equilateral symmetry need not hold at every realized event. Suppose the centres and the critical point share a plane, with centre-direction angles $\phi_i$, and define
+\begin{equation}
+C_2=\frac1W\sum_ih_ie^{2\ii\phi_i},\qquad r_2=\abs{C_2}.
+\end{equation}
+
+\begin{theorem}[Throat acceptance band]\label{thm:band}\status{exact identity}
+The Hessian eigenvalues at the critical point are exactly
+\begin{equation}
+W\Bigl(\frac{1+3r_2}{2},\ \frac{1-3r_2}{2},\ -1\Bigr),\qquad r_2<\frac13\iff\text{two positive, one negative (throat) signature}.\label{eq:band}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The planar block of $M$ is $\tfrac12I$ plus $\tfrac12$ times the traceless symmetric matrix with entries $(\Rea C_2,\Ima C_2;\Ima C_2,-\Rea C_2)$, whose eigenvalues are $\pm r_2$. The perpendicular entry of $M$ is zero. Insert into $W(3M-I)$.
+\end{proof}
+
+At $r_2=1/3$ the quadratic test is degenerate. The inequality is a finite structural acceptance criterion, not a mean count or a tolerance fitted to data. Small perturbations of the equal triad ($r_2=0$) preserve its nondegenerate critical point and signature by the implicit-function theorem and continuity of eigenvalues, while strong anisotropies can leave the throat class even when three positive centres are present. SGH thus permits perturbations in a \emph{derived} band rather than arbitrary geometric imperfections (\cref{fig:band}). The opposed pair has $r_2=1$, consistent with \cref{cor:triad}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{11_throat_band.pdf}
+\caption{\FScalc Throat acceptance. (A) Equal touching triad: wells of radius $r_w$ whose centres lie at distance $a$ from the axis touch when $a/r_w=2/\sqrt3$. (B) Hessian eigenvalues at the critical point, divided by the total weight $W$, against the directional anisotropy $r_2=\abs{C_2}$ (\cref{sec:band}): in-plane $\lambda_\pm/W=(1\pm3r_2)/2$ and axial $\lambda_z/W=-1$. Two positive and one negative eigenvalue, the throat signature, hold exactly for $r_2<1/3$ (\cref{thm:band}), under the stated planar positive-source assumptions.}\label{fig:band}
+\end{figure}
+
+\paragraph{Ensembles and orientation.} For a weighted ensemble in a common frame, sum the unnormalized $W_jM_j$ and $W_j$ before forming the directional ratio. A distribution of differently oriented throats requires the full three-dimensional tensor: three equally weighted, orthogonally oriented copies of $H_3$ have identically zero mean Hessian although each copy has a local throat. It is therefore incorrect to replace local geometry by a scalar mean, to average the magnitudes of $C_2$, or to infer an open throat from a vanishing mean direction. This is the spatial counterpart of the SGH rule to sum additive moments before forming nonlinear observables. The spatial directions $d_i$ are not automatically the abstract transfer direction of the rank-one realization; their correspondence is set by the contact map.
+
+\section{Recurrent shared-throat routing}\label{sec:return}
+
+The throat is continually regenerated. A conditional model of this regeneration is a signed return around the three wells. Let $P$ be the cyclic permutation on a three-well contact and take the inherited signed unit-return model $T=-P$; the sign is an assumption of the local return law, distinct from measured spin or a spatial rotation of the wells.
+
+\begin{proposition}[Six-pass return]\label{prop:sixpass}\status{exact identity for the declared recursion}
+$P^3=I$, $T^3=-I$, $T^6=I$, and the eigenvalues of $T$ are $-1$, $e^{\pm\ii\pi/3}$. For $x_{k+1}=\gamma Tx_k+(1-\gamma)s$ with constant $s$ and $0\le\gamma<1$, the unique stable stationary state is
+\begin{equation}
+x_*=(1-\gamma)(I-\gamma T)^{-1}s=\frac{1-\gamma}{1-\gamma^6}\sum_{m=0}^5\gamma^mT^ms .\label{eq:xstar}
+\end{equation}
+With $\gamma=3/4$ and $s=e_1$,
+\begin{equation}
+x_*=\frac{(16,-12,9)}{91}=\frac{(1,1,1)}{21}+\frac{(5,-7,2)}{39},\label{eq:rational}
+\end{equation}
+whose orthogonal summands carry fractions $13/111$ and $98/111$ of the squared norm.
+\end{proposition}
+\begin{proof}
+$T^6=P^6=I$ gives $(I-\gamma T)^{-1}=(1-\gamma^6)^{-1}\sum_{m=0}^5\gamma^mT^m$. Evaluate with $\gamma=3/4$ in exact rational arithmetic; the decomposition separates the common period-two mode $(1,1,1)$ (eigenvalue $-1$ of $T$) from the conjugate phase class.
+\end{proof}
+
+These are response phases, not magnetic circulation. A static scalar boundary gradient has zero closed-loop integral, and an equivariant linear instantaneous map from common-mode-free three-well amplitudes to three oriented triangle edges also has zero face circulation. The oriented Blue law of \cref{ch:em} must generate the edge and time history explicitly: no averaging of scalar well phases creates electromagnetic circulation.
+
+The six-pass factor $\gamma^6=729/4096$ is an \emph{amplitude} factor at this conditional operating point, and $\gamma^{12}=531441/16777216$ is the survival of quadratic ledger for the homogeneous routed component alone. Neither is a nuclear binding energy. The operating point of \cref{prop:operating} fixes $\gamma=3/4$ as a response example only if the relevant detuning relation holds; a compliance value is not generally an amplitude transfer. Likewise the touching-triad length ratio $2/\sqrt3$ with the inverse-square relaxation model gives the $4:3$ rate ratio of \cref{cond:fourthirds}, whereas a four-Blue/three-Red cadence recurrence would require a separate frequency relation.
+
+\subsection{Conservative completion and unequal histories}
+
+The affine recursion contains a source and is not by itself an isolated conservative system. Its accounting is completed without a decay term. At pass $k$ put $d_k=\sqrt{1-\gamma_k^2}$ and let $y_k$ be the incoming realized reservoir state.
+
+\begin{proposition}[Two-port completion]\label{prop:twoport}\status{exact identity}
+The orthogonal exchange
+\begin{equation}
+\begin{pmatrix}x_{k+1}\\ z_k\end{pmatrix}=\begin{pmatrix}\gamma_kI&d_kI\\-d_kI&\gamma_kI\end{pmatrix}\begin{pmatrix}Tx_k\\ y_k\end{pmatrix}
+\end{equation}
+gives $\norm{x_{k+1}}^2+\norm{z_k}^2=\norm{x_k}^2+\norm{y_k}^2$, and the choice $y_k=\sqrt{(1-\gamma_k)/(1+\gamma_k)}\,s_k$ reproduces the affine recursion including its source coefficient.
+\end{proposition}
+\begin{proof}
+The block matrix is orthogonal and $T$ is orthogonal. Then $d_k\sqrt{(1-\gamma_k)/(1+\gamma_k)}=1-\gamma_k$.
+\end{proof}
+
+The physical incoming state and outgoing reservoir belong to the same finite history and cannot be regenerated as free sources on every pass. For any six pass amplitudes $\gamma_k\in[0,1]$ the scalars commute with $T$, and one six-pass block gives exactly
+\begin{equation}
+x_6=\Gamma x_0+F,\qquad \Gamma=\prod_{k=0}^5\gamma_k,\qquad F=\sum_{j=0}^5\Bigl[(1-\gamma_j)\prod_{k=j+1}^5\gamma_k\Bigr]T^{5-j}s_j .
+\end{equation}
+If the six-pass conditions repeat with $\Gamma<1$ the unique periodic solution starts at $F/(1-\Gamma)$; if they differ by cycle, the difference of two solutions driven by the same histories contracts by the product of the actual $\Gamma$ values. The collective statistic that matters is the product of actual pass factors, not a power of their arithmetic mean. Phase slips that change $T$ require the ordered operator product (\cref{fig:return}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{13_return.pdf}
+\caption{\FScalc Recurrent shared-throat routing. (A) Signed amplitude on wells 1--3 over return passes 0--6 under the declared signed return $T=-P$, with $P$ the cyclic permutation of the wells (\cref{prop:sixpass}): at each pass the amplitude moves to the next well and changes sign, and after six passes it is restored ($T^6=I$). (B) Reservoir completion (\cref{prop:twoport}): an orthogonal two-port maps the returned amplitude $Tx_k$ and the reservoir input $y_k$ to the next amplitude $x_{k+1}$ and the reservoir output $z_k$, conserving $\norm{x_{k+1}}^2+\norm{z_k}^2=\norm{x_k}^2+\norm{y_k}^2$. The labels describe a conditional return operator, not successive spatial movements of the wells.}\label{fig:return}
+\end{figure}
+
+\subsection{Networks}
+
+For a finite contact network $G$, the conditional routing equation $X_{k+1}=\gamma(G\otimes T)X_k+(1-\gamma)S$ has a unique stable fixed point $X_*=(1-\gamma)[I-\gamma(G\otimes T)]^{-1}S$ if $0\le\gamma<1$ and $\rho(G)\le1$, since the eigenvalues are products of those of $G$ and $T$. This is asymptotic stability, not instantaneous norm contraction.
+\begin{example}[Nonnormal amplification]
+$G=\left(\begin{smallmatrix}0&4\\0&0\end{smallmatrix}\right)$ has spectral radius zero yet amplifies a unit vector fourfold in one step. A conservative implementation needs the full reservoir and flux account, or a norm contraction with reciprocal completion; spectral radius alone is insufficient. Networks cannot grow energy by subdividing a route.
+\end{example}
+
+\section{The stacked neutral state}\label{sec:neutron}
+
+The neutron is proposed as a stacked state: a proton triad and an upper neutral triad rotated by $\pi/3$, coupled through one shared Blue throat. It is a second throat-loading state of the same native structure, not a new Red species.
+
+\begin{proposition}[Threefold cancellation]\label{prop:stacked}\status{exact identity}
+$\cos\bigl(3(\theta-\pi/3)\bigr)=-\cos3\theta$. For equal anisotropy strengths the two leading threefold harmonics cancel while their axisymmetric terms add; unequal amplitudes $b_1,b_2$ leave the residual $(b_1-b_2)\cos3\theta$.
+\end{proposition}
+
+Relative orientation perturbations must keep the complex third moment. The structural cancellation shows how the stacked state can change its centrally retained load without changing its constituent species. It does not set the neutron--proton mass difference, its charge or its weak-decay law; those are tests of the full charged-interface and throat work (\cref{fig:stacked}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{21_stacked.pdf}
+\caption{\FSmodel Stacked neutral state (\cref{sec:neutron}). (A) The proposed stacked state: a proton triad and an upper triad rotated by $\pi/3$ about the common Blue axial direction. (B) Leading threefold ($C_3$) harmonic of each triad against the azimuth $\varphi$: the lower triad gives $\cos3\varphi$ and the rotated upper triad $\cos3(\varphi-\pi/3)=-\cos3\varphi$, so for equal strengths the sum cancels (\cref{prop:stacked}). The depiction does not establish nuclear binding.}\label{fig:stacked}
+\end{figure}
+
+\section{Validation, units and observables}\label{sec:matter-7}
+
+All diagnostics of this chapter are dimensionless and were frozen before external particle data were consulted. The executable records (\cref{s:matter,s:records}) check the routing reflections for $m=2,\ldots,6$; the Hessians of perturbed and anisotropic critical points; scale covariance; orientation-tensor cancellation across locally intact throat axes; the signed return and its decomposition in exact rational arithmetic; variable six-pass products and reservoir completion; and the spectral-radius negative control. The proton-multiview calculation reports its waist level and radius in a machine-readable log.
+
+Lengths in this chapter are in units of the triad radius $a$, and the potential in units of $b/a$. Physical size, mass and binding require the dimensional work map: geometry determines the mode dependence of the response, while physical stress sets its units. The observables to be computed are the proton's charge radius, magnetic moment, form factors and excitation spectrum, together with the constraints of \cref{sec:qcd}.
+
+\paragraph{Dependency links.} \Cref{prop:sghthroatresolution} fixes how that throat may be averaged. \Cref{thm:rank,thm:band} define the throat used by bound leptons (\cref{ch:atomic}). \Cref{prop:sixpass,prop:twoport} underlie magnetic routing (\cref{ch:em}) and nuclear contacts (\cref{ch:nuclear}). \Cref{prop:stacked} is the structural basis of the neutron discussion in \cref{ch:nuclear}.

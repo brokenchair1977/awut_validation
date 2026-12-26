@@ -1,0 +1,226 @@
+[
+ {
+  "old_label": "post:quarter",
+  "old_title": "Quarter-cycle ordering",
+  "disposition": "demoted",
+  "reason": "now a consequence of transfer at fixed participation",
+  "successor": "Proposition 3.2"
+ },
+ {
+  "old_label": "post:ledger",
+  "old_title": "Finite universe and ledger",
+  "disposition": "retained",
+  "reason": "stated with disjoint budgets",
+  "successor": "Premise A1"
+ },
+ {
+  "old_label": "post:space",
+  "old_title": "SPACE as restoring relationship",
+  "disposition": "interpretation only",
+  "reason": "no result of the Core uses it",
+  "successor": ""
+ },
+ {
+  "old_label": "prop:remainder",
+  "old_title": "Terminal remainder",
+  "disposition": "retained, reworded",
+  "reason": "a turning point under the transfer law; reaching it is an initial datum",
+  "successor": "Corollary 3.5"
+ },
+ {
+  "old_label": "prop:sdot",
+  "old_title": "M1 load derivative and guardrail",
+  "disposition": "superseded",
+  "reason": "capacity follows from disjoint budgets",
+  "successor": "Theorem 3.1"
+ },
+ {
+  "old_label": "thm:norm",
+  "old_title": "M2 conservation",
+  "disposition": "retained",
+  "reason": "the ledger, not the energy",
+  "successor": "Theorem 3.4"
+ },
+ {
+  "old_label": "thm:m4kernel",
+  "old_title": "M4 kernel",
+  "disposition": "retained",
+  "reason": "",
+  "successor": "Theorem 3.3"
+ },
+ {
+  "old_label": "prop:operating",
+  "old_title": "Operating points and fold",
+  "disposition": "retained, extended",
+  "reason": "energy and stability added",
+  "successor": "Theorem 3.3"
+ },
+ {
+  "old_label": "cond:fourthirds",
+  "old_title": "Triad memory ratio 4/3",
+  "disposition": "not used",
+  "reason": "rests on an adopted compliance scale",
+  "successor": ""
+ },
+ {
+  "old_label": "thm:ringdown",
+  "old_title": "Exclusive ring-down",
+  "disposition": "retained",
+  "reason": "",
+  "successor": "Proposition 3.7"
+ },
+ {
+  "old_label": "thm:twosided",
+  "old_title": "Two-sided exchange",
+  "disposition": "retained",
+  "reason": "the circulation-free case; with circulation the turn lies below R = 1",
+  "successor": "Corollary 3.5"
+ },
+ {
+  "old_label": "prop:Rstar",
+  "old_title": "Persistent equilibrium",
+  "disposition": "retained, qualified",
+  "reason": "fixed-rate turning is unstable",
+  "successor": "Proposition 3.8"
+ },
+ {
+  "old_label": "cond:leastreturn",
+  "old_title": "Least return",
+  "disposition": "not used",
+  "reason": "a selection rule without derivation",
+  "successor": ""
+ },
+ {
+  "old_label": "thm:sgh",
+  "old_title": "SGH identity",
+  "disposition": "retained",
+  "reason": "",
+  "successor": "Equation 6"
+ },
+ {
+  "old_label": "prop:sgheffective",
+  "old_title": "Mean is not effective",
+  "disposition": "retained, extended",
+  "reason": "exact checkerboard test added",
+  "successor": "Figure 7"
+ },
+ {
+  "old_label": "thm:isotropic",
+  "old_title": "Isotropic Blue is unique",
+  "disposition": "retained, qualified",
+  "reason": "unique within one class of finite-shift symbols; now gives a length bound",
+  "successor": "Proposition 4.3"
+ },
+ {
+  "old_label": "prop:harmonic",
+  "old_title": "Harmonic exterior",
+  "disposition": "retained",
+  "reason": "standard potential theory",
+  "successor": "Equation 15"
+ },
+ {
+  "old_label": "cor:triad",
+  "old_title": "Pair and triad",
+  "disposition": "retained",
+  "reason": "",
+  "successor": "Proposition 5.1"
+ },
+ {
+  "old_label": "hyp:restmass",
+  "old_title": "Rest energy is retained realization",
+  "disposition": "hypothesis, not used",
+  "reason": "no energy map",
+  "successor": "Section 3.8"
+ },
+ {
+  "old_label": "hyp:family",
+  "old_title": "Families differ in retained depth",
+  "disposition": "hypothesis, not used",
+  "reason": "no mass is calculated",
+  "successor": "Section 5.3"
+ },
+ {
+  "old_label": "corr:koide",
+  "old_title": "Lepton mass relation",
+  "disposition": "not used",
+  "reason": "empirical relation, not derived",
+  "successor": ""
+ },
+ {
+  "old_label": "prop:maxwell",
+  "old_title": "Maxwell form",
+  "disposition": "retained, qualified",
+  "reason": "identity plus assumed quadratic energy",
+  "successor": "Proposition 5.4"
+ },
+ {
+  "old_label": "thm:hydrogen",
+  "old_title": "Hydrogenic spectrum",
+  "disposition": "correspondence",
+  "reason": "standard theory with measured inputs",
+  "successor": "Correspondence 5.5"
+ },
+ {
+  "old_label": "cond:K3",
+  "old_title": "Boundary-work minimum",
+  "disposition": "not used",
+  "reason": "no energy in MeV",
+  "successor": ""
+ },
+ {
+  "old_label": "hyp:gravity",
+  "old_title": "Gravitation is realized routing",
+  "disposition": "replaced",
+  "reason": "explicit response hypothesis",
+  "successor": "Hypothesis 6.1"
+ },
+ {
+  "old_label": "prop:metricinverse",
+  "old_title": "Metric inverse without shift",
+  "disposition": "extended",
+  "reason": "full tensor including shift",
+  "successor": "Theorem 4.2"
+ },
+ {
+  "old_label": "prop:weak",
+  "old_title": "Weak potentials",
+  "disposition": "retained, extended",
+  "reason": "anisotropic stiffness",
+  "successor": "Equation 11"
+ },
+ {
+  "old_label": "cond:deflection",
+  "old_title": "Light deflection with free split",
+  "disposition": "strengthened",
+  "reason": "the split is fixed at one for isolated static bodies",
+  "successor": "Theorem 6.2"
+ },
+ {
+  "old_label": "hyp:aggregatelens",
+  "old_title": "Aggregate lensing",
+  "disposition": "hypothesis",
+  "reason": "the density is an input",
+  "successor": "Section 7"
+ },
+ {
+  "old_label": "cond:rotlens",
+  "old_title": "Joint rotation and lensing",
+  "disposition": "retained",
+  "reason": "now a solver",
+  "successor": "Figure 17"
+ },
+ {
+  "old_label": "corr:rar",
+  "old_title": "Pressure-balance law",
+  "disposition": "correspondence",
+  "reason": "performs as simple MOND",
+  "successor": "Equation 19"
+ },
+ {
+  "old_label": "prop:hubble",
+  "old_title": "Expansion kinematics",
+  "disposition": "retained",
+  "reason": "kinematics only",
+  "successor": ""
+ }
+]

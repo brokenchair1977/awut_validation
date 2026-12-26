@@ -1,0 +1,31 @@
+\chapter{Audit of the earlier edition}\label{s:audit}\label{s:repro}
+\section{Material received}
+The archive \rec{AWUT_2027_Core_20261222.zip} contains 341 files listed in its own manifest; all SHA-256 values agree. The separately supplied \rec{AWUT_2027.pdf} has 218 pages and is \emph{not} the document inside the archive, which has 217 pages and a different hash. The revision follows the archive source. Full hashes are in \rec{baseline/MANIFEST.json}. The canonical source was read and never modified.
+
+\section{Numerical reproduction}
+All seventeen gate and release programs, and the \rec{sgh_update} suite, were run again under Python 3.13. Every program finished with exit code 0. Of 42 records, 15 are byte-identical. In the other 27 the text is identical and only digits differ. All differences are at rounding level except these:
+\begin{itemize}
+\item the norm of a diverging root that the program rejects ($8.4\times10^{65}$ against $3.8\times10^{64}$), printed as evidence of divergence;
+\item one diagnostic quadrature error, $1.25\times10^{-4}$ against $1.50\times10^{-4}$;
+\item residuals of order $10^{-9}$ that measure rounding itself.
+\end{itemize}
+No physical number quoted in the earlier edition changes. Its figures and document were not rebuilt.
+
+\section{Coverage of the reading}
+Every chapter of Part I and Part II of the earlier edition, and both appendices, were read in source form. The generated dependency chains and checksum tables were not read line by line. All 36 figure plates were inspected as reduced contact sheets, not at full page size; six pages of the earlier PDF were inspected at page level. The rest of that PDF was not proofread as typeset. The new Core and Part A of this Supplement were inspected page by page; Part B was checked for layout on reduced contact sheets only.
+
+\section{Findings}
+\begin{enumerate}
+\item \textbf{Algebra.} No false identity was found. Two results needed narrower wording: ``Isotropic Blue is unique'' holds within one class of symbols, and the ``Maxwell form'' needs an assumed quadratic energy.
+\item \textbf{Overstatement.} Four phrases claimed more than was shown: ``exact reductions of M1--M4'' (PSCE requires special contacts, SGH is an identity about averages), ``a unique isotropic limit'', ``the full Maxwell structure'', and ``a complete conditional mathematical exposition''. None survives in the Core.
+\item \textbf{Logic of the reversal.} The terminal condition $O_{\rm in}=0$ was said to force the change of branch. With the transfer law it is a turning point, as the earlier two-sided theorem shows; that the ledger arrives there with the required sign is an initial datum, not a consequence of finiteness and conservation.
+\item \textbf{Normalized stiffness.} Dividing the second moment by its trace discards the contact content.
+\item \textbf{Gravity.} The weak comparator was correct and left $k_s$ free. Second order was not examined, although it excludes linear superposition.
+\item \textbf{Galaxies.} The table used unit mass-to-light ratios and squared negative gas contributions. The changes are quantified in \cref{s:data}.
+\item \textbf{Structure.} The conclusions, the validation matrix and Part II repeated the same statements several times. The cosmogenic introduction compressed premises and results into one narrative.
+\end{enumerate}
+\section{Files mentioned but not received}
+The revision instructions mention development programs for a closure study and a set of 660 projected deflections. Neither was in the archive. Nothing here reproduces them or relies on them, and no replacement has been given their names.
+
+\section{Rebuilding}
+\texttt{make numbers} recomputes all results and figure data in about 20 seconds (add \texttt{{-}{-}sparc DIR} for the galaxy data, which \rec{code/fetch_data.py} downloads and verifies). \texttt{make test} runs 28 tests. \texttt{make} builds both documents, and \texttt{make registers} checks the registers against the compiled Core.

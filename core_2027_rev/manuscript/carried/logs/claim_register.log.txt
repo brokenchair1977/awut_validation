@@ -1,0 +1,5 @@
+claims: 125 {'definition': 18, 'postulate': 3, 'exact': 76, 'conditiona
+  l': 9, 'hypothesis': 5, 'correspondence': 14}
+completeness: all 125 numbered claims of the document are in the regist
+  er
+PASS: no claim is declared stronger than its weakest parent.

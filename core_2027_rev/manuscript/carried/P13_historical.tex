@@ -1,0 +1,43 @@
+\chapter{Historical constructions and retired routes}\label{s:historical}
+
+Earlier stages of AWUT produced numerical constructions and mechanisms that the present edition does not use. They are kept here, with the reason each is set aside, so that no result can quietly re-enter through them. Nothing in this chapter is evidence for the present proposal. Arithmetic that can be replayed is replayed; a number that cannot be reproduced from its stated inputs is identified.
+
+\section{Historical numerical chain}\label{sec:p2-13-1}
+\paragraph{Contact counts and the fine-structure formula.} With the historical conditional cadence ratio $\chi_{\rm well}=3/4$, $(1+\chi_{\rm well})/(1-\chi_{\rm well})=7$ exactly. With $\Delta\chi=1/4$, $\Pi_P=7/26$ and an icosahedral count, the earlier snap series gave $N_{\rm snap}=18655553/1098240$ and the phase-gate series $N_{\rm gate}=339199/19968$; the difference is $-49/137280$. The historical formula $\alpha^{-1}=(2\pi N+1)\sqrt\phi$, $\phi=(1+\sqrt5)/2$, with the self-tug proxy $\eta=9/56$, gives
+\[
+\alpha^{-1}_{\rm snap}=137.0331464964,\qquad\alpha^{-1}_{\rm gate}=137.0359991785 .
+\]
+Both are replayed exactly by \rec{awut_atomic_qed_gate.py} (record lines 1--3, with the historical throat proxy $27/896$ and span $7$) and by \rec{awut2027_effective_shell.py}. The two counts are different, and choosing the one closer to the measured value would be selection by agreement, which is not a derivation. Neither the cadence ratio, the proxy $9/56$ (or the related $\eta_0/48$) nor the count is produced by the present M5--M6 parent, and Planck Stop is a boundary of admissibility, not a counter of slots. Status: historical regression.
+
+\paragraph{Proton rest energy from the radius.} A historical relation $m_pc^2=4\hbar c/r_p$ gives $937.860808$~MeV with $r_p=0.8416045478$~fm and $938.814061$~MeV with the CODATA 2022 radius, against the measured $938.27208943$~MeV \cite{codata2022}. A printed historical value $938.2672$~MeV does not follow from the stated inputs: neither radius reproduces it. The relation has no derivation in the present framework. Status: historical regression.
+
+\paragraph{Population diagnostics.} An earlier geometric gate-counting construction gave normalized diagnostics $\Pi_P=7/26$, $\Pi_B=0.6817$ and $\Pi_R=1-\Pi_B-\Pi_P$. They are not a derived census, not cosmological density parameters and not the exposure shares of the present recurrence (\cref{sec:history}). Status: historical.
+
+\paragraph{Lepton-mass, proton-moment, Lamb and hyperfine calibrations.} Earlier correction bases for the lepton masses and the proton radius and moment, and calibrations of the Lamb shift and hyperfine interval through a tick-threading construction, used inputs that the present parent does not produce. They cannot be combined with the present normalization as if those inputs had been derived. The present treatment of these quantities is the effective shell of \cref{s:shell}, which uses measured inputs and is labelled as such.
+
+\section{The galactic comparison}\label{s:sparc}
+An earlier comparison of the pressure-balance law with 165 galaxies of the SPARC sample \cite{lelli2016} reported a median rotation-curve RMS of $21.6$~km\,s$^{-1}$, against $33.5$~km\,s$^{-1}$ for the baryons alone, with gains concentrated below $120$~km\,s$^{-1}$, degraded performance between $120$ and $260$~km\,s$^{-1}$ and partial recovery above that on a small sample. The numbers are the result of that earlier analysis. The full rotation-curve tables are public \cite{lelli2016} and are not redistributed here, and the sample cuts of the earlier analysis are not part of the archived record. A rerun uses the public SPARC tables, a cut list declared before fitting, the mass-to-light treatment stated in advance, and held-out galaxies.
+
+\section{Retired mechanisms}\label{sec:p2-13-3}
+Each entry gives the route and the reason it has no standing in the present edition.
+\begin{description}
+\item[Moving furl.] The charged lepton has exactly one fixed furl at its interface (\cref{ch:leptons}). A furl that moves around an internal body requires a body, a path and a transit time, none of which is assigned.
+\item[Hidden lepton circumference or transit.] No radius, circumference, internal speed or orbital path is assigned to the lifted state. Time dilation and length contraction follow from the effective Lorentz coordinate map (\cref{sec:p2-8-3}), not from a hidden circumference.
+\item[Family selection by loop harmonics.] Electron, muon and tau share one topology. The selector is the stable retained global state at the one interface (\cref{hyp:family}), not a chosen harmonic of an invented internal circumference.
+\item[Random-occupancy PSCE.] The realization engine is deterministic and phase coherent (M1--M4). The joint law of \cref{thm:joint} transports a declared measure; it does not assign contacts at random. Symmetry among equivalent contacts is a restriction, not a random allocation rule (\cref{sec:m5}).
+\item[Universal $1/N_{\rm eff}$ suppression.] Exact hierarchical coarse-graining preserves the ledger and the covariance and gives no automatic suppression of correlated load (record \rec{06_hierarchy_gate}, final line; \cref{sec:p2-5-2}). Retained load depends on allocated inventory and correlations (\cref{rem:slip}).
+\item[Fixed proxies as authority.] $\eta_0/48$ and $9/56$ are historical inputs to the numerical chain above. Their use as authority would make the result depend on an input that the present parent does not produce.
+\item[Fitted lepton masses.] Masses are outputs of the stationary retained spectrum. Fitting them would remove the only test of that spectrum; the Koide relation is used only as an external discriminator (\cref{sec:p2-7-3}).
+\item[Neutron--proton gap normalization.] Fixing a nuclear energy scale from the measured mass difference back-solves the scale from data. Binding is the difference of one conserved functional (\cref{def:binding}), and the stacked state does not fix the gap (\cref{sec:p2-6-5}).
+\item[Gaussian nuclear contact law.] An assumed contact profile is not the two-sided work law at a living aperture; the stress must be generated, not chosen (\cref{sec:p2-9-3}).
+\item[Spatial current ring for $g=2$.] A classical current loop with matching charge and mass distributions has $g=1$, and the construction requires the forbidden hidden circumference. $g=2$ follows from the spinor kinetic form with minimal coupling (\cref{sec:p2-7-5}).
+\end{description}
+
+\section{Corrected statements}\label{sec:p2-13-4}
+Four earlier statements are corrected in this edition; each correction is a matter of mathematics, not of physical choice.
+\begin{description}
+\item[Settled load.] $m_e=q_e(1-w_e)$ holds only at fixed $q_e$ with consistent initialization. In general $g=m_e-q_e(1-w_e)$ obeys $\dot g=-g/\tau_e-\dot q_e(1-w_e)$ (\cref{sec:gravity-2}).
+\item[Static pending profile.] A static pending profile proportional to $1/r$ is not a settled exterior: it writes a changing $\chi$. Settled means $\pi_\chi=0$ with $\chi$ harmonic (\cref{sec:p2-10-3}).
+\item[Nyquist boundary.] At $dq_{\rm rail}=1$ the Nyquist mode has the repeated root $-1$ and grows linearly; the stability condition is strict (\cref{thm:stability}; \cref{sec:p2-5-4}).
+\item[Boundedness and quantization.] Boundedness alone does not select discrete frequencies: $\sin(kr)/r$ is bounded for every $k$. Normalizability is the spectral condition (\cref{rem:helmholtz}).
+\end{description}

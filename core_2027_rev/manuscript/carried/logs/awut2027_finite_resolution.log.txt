@@ -1,0 +1,37 @@
+R' = -2 R tanh u and R'' = 4R - 6R^2: verified symbolically
+R'' on 0 <= R <= 1 ranges over [-2, 2/3], so |R''| <= 2: verified exact
+  ly
+max |R'| = 4/(3 sqrt 3) = 0.769800358920 at |tanh u| = 1/sqrt 3: verifi
+  ed exactly
+Sharpness on U >= 0: for U = {0, 2s} (mean s, variance s^2), <R(U)> - R
+  (s) = -s^2 + (14/3) s^4 + O(s^6), so |error| / s^2 -> 1 as s -> 0+
+Grouped retention: 512 ensembles of 1-8 groups; all bounds respected
+  max error / variance = 0.998933; max error / Lipschitz bound = 0.2897
+  82
+  max grouped error / within-group variance = 0.998933 (<= 1); within-g
+  roup <= total variance in every case
+  U = {0, 0.1}: error 2.4710153478e-03, variance 2.5e-03, ratio 0.98840
+  61391
+  U = {0, 0.01}: error 2.4997083516e-05, variance 2.5e-05, ratio 0.9998
+  833407
+  U = {0, 0.001}: error 2.4999970833e-07, variance 2.5e-07, ratio 0.999
+  9988333
+Grouped M2, time-dependent generators: 48 ensembles of 6 histories (3 p
+  ending, 2 realized), DOP853 rtol 1e-12
+  max covariance identity residual = 9.22e-16
+  max error / (2 int sigma_K sigma_rho) = 0.409496 (<= 1)
+  max |trace - 1| = 4.17e-14; max |Tr(QE)| / (|Q|_F |E|_F) = 0.480365 (
+  <= 1)
+Constant generators: 128 ensembles of 2-19 histories (2 pending, 3 real
+  ized), t = 0.1, 0.7, 2.0
+  max error / certificate = 0.343023 (<= 1); max (sigma_rho(t) - sigma_
+  rho(0)) / (2 t sigma_K) = 0.245031 (<= 1)
+Moment control: both exposure laws have mean 1 and variance 1/4 exactly
+  ; mean retention 0.48357719 and 0.44881211
+Orientation control: B = (1,0) gives O = 0.708073418274 = sin^2 1; B = 
+  (0,1) gives O = 0.0
+Euler-Lagrange operator of lambda*L equals lambda times that of L: veri
+  fied symbolically
+Coefficient scaling (C_t, D) -> 3.7 (C_t, D): max trajectory difference
+   5.6e-16; energy ratio 3.700000000000
+PASS: finite-resolution release checks (no measured inputs)
